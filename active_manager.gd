@@ -1,7 +1,7 @@
 extends Node
 
-@onready var current_player = %Player1
-@export var players: Array[CharacterBody2D] = []
+@onready var current_player = %Player1 # When the game starts the character that can be moved
+@export var players: Array[CharacterBody2D] = [] # All characters on screen
 
 func _ready():
 	current_player.is_active_player = true
@@ -35,7 +35,8 @@ func get_closest_character():
 		var sprite = current_player.animated_sprite
 		sprite.play("throwing")
 		set_active_player(closest_player)
-		
+
+# checks if you're in a zone where you can throw
 func can_throw():
 	var throwing_zones = %ThrowingZones.get_children()
 	var is_in_zone = false

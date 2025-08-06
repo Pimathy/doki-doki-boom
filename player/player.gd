@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@onready var active_manager = get_parent()
-var is_active_player:bool = false
+@onready var active_manager = get_parent() #the thing that says which character should move
+var is_active_player = false
 
 @onready var animated_sprite = $AnimatedSprite2D
 
