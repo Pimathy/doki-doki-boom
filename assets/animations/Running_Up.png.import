@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cio1pr3cuokoe"
-path="res://.godot/imported/throwing.png-88762d83ac54404fe7688629745f8c79.ctex"
+uid="uid://cj4lvyh7sn4i3"
+path="res://.godot/imported/Running_Up.png-aaf6b93e9bf4ee58b789df0762958e07.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/throwing.png"
-dest_files=["res://.godot/imported/throwing.png-88762d83ac54404fe7688629745f8c79.ctex"]
+source_file="res://assets/animations/Running_Up.png"
+dest_files=["res://.godot/imported/Running_Up.png-aaf6b93e9bf4ee58b789df0762958e07.ctex"]
 
 [params]
 
