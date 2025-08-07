@@ -1,8 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://johqtjkra235"]
+[gd_scene load_steps=30 format=3 uid="uid://johqtjkra235"]
 
 [ext_resource type="Script" uid="uid://cge3gdxj6rp5w" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://be1i36ggd1bof" path="res://assets/animations/Running_Right.png" id="2_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://cj054t6nlnb0y" path="res://assets/animations/Running_Down.png" id="2_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://c3fjp3aii8lnr" path="res://assets/icon.svg" id="3_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://bq3qiyfelr0xn" path="res://assets/animations/Throwing_Animation.png" id="3_yw30f"]
 [ext_resource type="Texture2D" uid="uid://cj4lvyh7sn4i3" path="res://assets/animations/Running_Up.png" id="5_g6k8r"]
 
@@ -21,6 +22,10 @@ region = Rect2(64, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_e7oew"]
 atlas = ExtResource("2_qjkh3")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7qer"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
 atlas = ExtResource("2_g1dw6")
@@ -107,6 +112,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_s7qer")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_bomb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_g1dw6")
 }, {
 "duration": 1.0,
@@ -179,7 +197,7 @@ script = ExtResource("1_rkbax")
 position = Vector2(9.53674e-07, -4.76837e-07)
 scale = Vector2(0.94, 1)
 sprite_frames = SubResource("SpriteFrames_boad6")
-animation = &"down"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_rgyib")
