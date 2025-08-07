@@ -41,8 +41,3 @@ func can_throw():
 			is_in_zone = true
 	
 	return is_in_zone
-
-
-func _on_button_body_entered(body: Node2D) -> void:
-	%Door.visible = false
-	%Door/CollisionShape2D.set_deferred("disabled", true)
