@@ -1,10 +1,11 @@
-[gd_scene load_steps=17 format=4 uid="uid://um3mbmjam38p"]
+[gd_scene load_steps=18 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://o3qm45fp6k1x" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Texture2D" uid="uid://gf4c07tpuiju" path="res://assets/button.png" id="1_qk73h"]
 [ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
 [ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
+[ext_resource type="Script" uid="uid://u0qte7br1m17" path="res://tutorial/area_2d.gd" id="4_p47bv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ridmi"]
 texture = ExtResource("1_qk73h")
@@ -85,6 +86,7 @@ unique_name_in_owner = true
 
 [node name="Area2D" type="Area2D" parent="ThrowingZones"]
 position = Vector2(216, 256)
+script = ExtResource("4_p47bv")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ThrowingZones/Area2D"]
@@ -132,10 +134,10 @@ visible = false
 polygon = PackedVector2Array(208, 272, 176, 272, 176, 304, 64, 304, 64, 208, 175, 208, 176, 208, 176, 240, 256, 240, 256, 144, 304, 144, 304, 240, 320, 240, 320, 256, 528, 256, 528, 224, 560, 224, 560, 256, 592, 256, 592, 96, 416, 96, 416, 64, 336, 64, 336, 16, 0, 16, 0, 361, 640, 361, 640, 0, 0, 0, 0, 16, 336, 16, 624, 17, 624, 288, 256, 288, 256, 272)
 
 [node name="ActiveManager" type="Node" parent="."]
+unique_name_in_owner = true
 script = ExtResource("2_ehuit")
 
 [node name="Player1" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-unique_name_in_owner = true
 position = Vector2(102, 277)
 
 [node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
@@ -165,4 +167,5 @@ offset_bottom = 2.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
 shape = SubResource("RectangleShape2D_811q2")
 
+[connection signal="body_entered" from="ThrowingZones/Area2D" to="ThrowingZones/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Button" to="." method="_on_button_body_entered"]

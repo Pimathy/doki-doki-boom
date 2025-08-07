@@ -3,10 +3,11 @@ extends CharacterBody2D
 @onready var active_manager = get_parent() #the thing that says which character should move
 var is_active_player = false
 var movement_input_disabled = false # disables the movement inputs when at true
+var can_throw = false
 
 @export var speed = 150
 @export var acceleration = 0.5
-@export var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
+var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
 
 func _ready():
 	active_manager.players.append(self)
@@ -23,7 +24,7 @@ func _physics_process(delta):
 	return
 
 func _input(event):	
-	if Input.is_action_just_pressed("throw") and is_active_player and active_manager.can_throw() and not movement_input_disabled:
+	if Input.is_action_just_pressed("throw") and is_active_player and can_throw and not movement_input_disabled:
 		_throw_bomb()
 
 func _throw_bomb():
