@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
 [ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
-[ext_resource type="Script" uid="uid://u0qte7br1m17" path="res://tutorial/area_2d.gd" id="4_p47bv"]
+[ext_resource type="Script" uid="uid://u0qte7br1m17" path="res://area_2d.gd" id="4_p47bv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ridmi"]
 texture = ExtResource("1_qk73h")

@@ -6,7 +6,7 @@ var players: Array[CharacterBody2D] = [] # All characters on screen
 func _ready():
 	current_player.is_active_player = true
 
-func set_active_player(player):
+func _set_active_player(player):
 	current_player.is_active_player = false
 	
 	current_player = player
@@ -27,4 +27,4 @@ func get_closest_character():
 			closest_player = player
 
 	if closest_player:
-		set_active_player(closest_player)
+		_set_active_player(closest_player)
