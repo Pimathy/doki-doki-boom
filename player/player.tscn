@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g6k8r")
 }],
-"loop": true,
+"loop": false,
 "name": &"throwing",
 "speed": 5.0
 }]
@@ -66,3 +66,5 @@ animation = &"throwing"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_rgyib")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

@@ -1,7 +1,7 @@
 extends Node
 
 @onready var current_player = %Player1 # When the game starts the character that can be moved
-@export var players: Array[CharacterBody2D] = [] # All characters on screen
+var players: Array[CharacterBody2D] = [] # All characters on screen
 
 func _ready():
 	current_player.is_active_player = true
@@ -11,11 +11,6 @@ func set_active_player(player):
 	
 	current_player = player
 	current_player.is_active_player = true
-	
-
-func _input(event):	
-	if Input.is_action_just_pressed("throw") and can_throw():
-		get_closest_character()
 
 
 func get_closest_character():
@@ -32,8 +27,6 @@ func get_closest_character():
 			closest_player = player
 
 	if closest_player:
-		var sprite = current_player.animated_sprite
-		sprite.play("throwing")
 		set_active_player(closest_player)
 
 # checks if you're in a zone where you can throw
@@ -48,3 +41,8 @@ func can_throw():
 			is_in_zone = true
 	
 	return is_in_zone
+
+
+func _on_button_body_entered(body: Node2D) -> void:
+	%Door.visible = false
+	%Door/CollisionShape2D.set_deferred("disabled", true)
