@@ -132,7 +132,6 @@ shape = SubResource("RectangleShape2D_5mrt3")
 [node name="StaticBody2D4" type="StaticBody2D" parent="."]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
-visible = false
 polygon = PackedVector2Array(208, 272, 176, 272, 176, 304, 64, 304, 64, 208, 175, 208, 176, 208, 176, 240, 256, 240, 256, 144, 304, 144, 304, 240, 320, 240, 320, 256, 528, 256, 528, 224, 560, 224, 560, 256, 592, 256, 592, 96, 416, 96, 416, 64, 336, 64, 336, 16, 0, 16, 0, 361, 640, 361, 640, 0, 0, 0, 0, 16, 336, 16, 624, 17, 624, 288, 256, 288, 256, 272)
 
 [node name="ActiveManager" type="Node" parent="."]

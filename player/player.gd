@@ -8,8 +8,8 @@ var movement_input_disabled = false # disables the movement inputs when at true
 var can_throw = false
 var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
 
-@export var speed = 150
-@export var acceleration = 0.5
+@export var speed = 120
+@export var acceleration = 0.7
 
 func _ready():
 	active_manager.players.append(self)
@@ -34,7 +34,7 @@ func _physics_process(delta):
 			sprite.stop()
 		
 		velocity.x = lerp(velocity.x, horizontal_direction * speed * inversed_controls, acceleration)		
-		velocity.y = lerp(velocity.y, vertical_direction * speed * inversed_controls, acceleration)
+		velocity.y = lerp(velocity.y, vertical_direction * (speed-20) * inversed_controls, acceleration)
 		
 		move_and_slide()
 	
