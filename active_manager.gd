@@ -12,7 +12,7 @@ func set_active_player(player):
 	current_player = player
 	current_player.is_active_player = true
 
-
+# gets the closest character to switch
 func get_closest_character():
 	var closest_player = null
 	var min_distance = INF
