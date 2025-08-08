@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://keaon8jg4vhr"]
+
+[ext_resource type="Script" uid="uid://q52al2avc2q2" path="res://bomb/bomb.gd" id="1_en0bh"]
+[ext_resource type="Texture2D" uid="uid://fu1gpgmiu1il" path="res://assets/animations/Bomb.png" id="1_fduqh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utm0r"]
+atlas = ExtResource("1_fduqh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4la11"]
+atlas = ExtResource("1_fduqh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw2au"]
+atlas = ExtResource("1_fduqh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykfga"]
+atlas = ExtResource("1_fduqh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oaxvm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utm0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4la11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw2au")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykfga")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xd4g4"]
+size = Vector2(10, 10)
+
+[node name="Bomb" type="Area2D"]
+script = ExtResource("1_en0bh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oaxvm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_xd4g4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
