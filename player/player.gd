@@ -76,7 +76,7 @@ func _update_animation(horizontal_direction, vertical_direction):
 func _throw_bomb():
 	sprite.stop()
 	movement_input_disabled = true
-	print(direction)
+	
 	if direction == %Down:
 		sprite.play("throwing_down")
 	elif direction == %Up:
