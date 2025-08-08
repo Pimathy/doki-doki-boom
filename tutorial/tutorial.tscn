@@ -231,6 +231,7 @@ visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_tifc7")
+autoplay = true
 
 [connection signal="body_entered" from="Left/Area2D" to="Left/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Left/Area2D" to="." method="_on_area_2d_body_exited"]
