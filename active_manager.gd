@@ -6,14 +6,22 @@ var players: Array[CharacterBody2D] = [] # All characters on screen
 func _ready():
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
+	current_player.sprite.play("down_bombdzzd")
 
 func _set_active_player(player):
 	current_player.is_active_player = false
 	current_player.holds_bomb = false
+	current_player.can_throw = false
+	current_player.direction = null
 	
 	current_player = player
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
+	current_player.can_throw = false
+	current_player.direction = null
+
+func _set_animation_player(player):
+	player.sprite.play("down_bomb")
 
 # gets the closest character to switch
 func get_closest_character():
@@ -31,3 +39,4 @@ func get_closest_character():
 
 	if closest_player:
 		_set_active_player(closest_player)
+		_set_animation_player(closest_player)

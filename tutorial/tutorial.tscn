@@ -1,11 +1,11 @@
-[gd_scene load_steps=19 format=4 uid="uid://um3mbmjam38p"]
+[gd_scene load_steps=22 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://o3qm45fp6k1x" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Texture2D" uid="uid://gf4c07tpuiju" path="res://assets/button.png" id="1_qk73h"]
 [ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
 [ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
-[ext_resource type="Script" uid="uid://u0qte7br1m17" path="res://area_2d.gd" id="4_p47bv"]
+[ext_resource type="Script" uid="uid://ckppfp4fecgae" path="res://area_2d.gd" id="4_p47bv"]
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="7_811q2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ridmi"]
@@ -35,14 +35,23 @@ texture = ExtResource("1_kcami")
 sources/1 = SubResource("TileSetAtlasSource_burua")
 sources/0 = SubResource("TileSetAtlasSource_ridmi")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tifc7"]
+size = Vector2(9, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3npmm"]
+size = Vector2(12, 32)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kcami"]
-size = Vector2(47, 32)
+size = Vector2(16, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vy6qu"]
-size = Vector2(45, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcm07"]
+size = Vector2(18, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb1ct"]
-size = Vector2(32, 48)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t57g5"]
+size = Vector2(32, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7d2fe"]
+size = Vector2(32, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7n6eb"]
 size = Vector2(32, 32)
@@ -82,61 +91,105 @@ metadata/_edit_lock_ = true
 tile_map_data = PackedByteArray("AAAEABAAAQAAAAEAAAAEABEAAQAAAAIAAAAEAA4AAQAAAAEAAAAEAA8AAQAAAAIAAAAEAA0AAQAAAAAAAAAEABIAAQAAAAMAAAAFABIAAQABAAMAAAAGABIAAQACAAMAAAAHABIAAQABAAMAAAAIABIAAQABAAMAAAAJABIAAQACAAMAAAAFAA0AAQABAAAAAAAGAA0AAQACAAAAAAAHAA0AAQABAAAAAAAIAA0AAQABAAAAAAAJAA0AAQACAAAAAAAKAA0AAQADAAAAAAAKABIAAQADAAMAAAAKABEAAQADAAIAAAAKAA4AAQADAAEAAAALAA8AAQACAAAAAAALABAAAQACAAMAAAAFAA4AAQACAAEAAAAGAA4AAQACAAEAAAAHAA4AAQACAAEAAAAIAA4AAQACAAEAAAAJAA4AAQACAAEAAAAJAA8AAQACAAEAAAAIAA8AAQACAAEAAAAHAA8AAQACAAEAAAAGAA8AAQACAAEAAAAFAA8AAQACAAEAAAAFABAAAQACAAEAAAAFABEAAQACAAEAAAAGABEAAQACAAEAAAAHABEAAQACAAEAAAAIABEAAQACAAEAAAAJABEAAQACAAEAAAAJABAAAQACAAEAAAAIABAAAQACAAEAAAAHABAAAQACAAEAAAAGABAAAQACAAEAAAAKAA8AAQACAAEAAAAKABAAAQACAAEAAAAMABAAAQADAAMAAAAMAA8AAQADAAAAAAAPABAAAQAAAAMAAAAPAA8AAQAAAAAAAAAQABEAAQAAAAMAAAAQAA4AAQAAAAEAAAAQAA0AAQAAAAEAAAAQAAwAAQAAAAEAAAAQAAsAAQAAAAEAAAAQAAoAAQAAAAEAAAAQAAkAAQAAAAAAAAARAAkAAQABAAAAAAASAAkAAQADAAAAAAASAAoAAQADAAEAAAASAAsAAQADAAEAAAASAAwAAQADAAEAAAASAA0AAQADAAEAAAASAA4AAQADAAEAAAATAA8AAQADAAAAAAAUABAAAQACAAAAAAAVABAAAQACAAAAAAAWABAAAQACAAAAAAAXABAAAQACAAAAAAAYABAAAQACAAAAAAAZABAAAQACAAAAAAAaABAAAQACAAAAAAAbABAAAQACAAAAAAAcABAAAQACAAAAAAAdABAAAQADAAAAAAAdABEAAQADAAMAAAAcABEAAQACAAMAAAAbABEAAQACAAMAAAAaABEAAQACAAMAAAAZABEAAQACAAMAAAAYABEAAQACAAMAAAAXABEAAQACAAMAAAAWABEAAQACAAMAAAAVABEAAQACAAMAAAAUABEAAQACAAMAAAATABEAAQACAAMAAAASABEAAQACAAMAAAARABEAAQACAAMAAAARAAsAAQABAAEAAAARAAwAAQABAAEAAAARAA0AAQABAAEAAAARAA4AAQABAAEAAAARAA8AAQABAAEAAAARABAAAQABAAEAAAAQABAAAQABAAEAAAAQAA8AAQABAAEAAAASAA8AAQABAAEAAAASABAAAQABAAEAAAATABAAAQABAAEAAAAgABAAAQAAAAAAAAAgABEAAQAAAAMAAAAhAA4AAQAAAAAAAAAhAA8AAQAAAAEAAAAiAA4AAQADAAAAAAAiAA8AAQADAAEAAAAjABAAAQACAAAAAAAkABAAAQACAAAAAAAlAA8AAQAAAAEAAAAlAA4AAQAAAAEAAAAlAA0AAQAAAAEAAAAlAAwAAQAAAAEAAAAlAAsAAQAAAAEAAAAlAAoAAQAAAAEAAAAlAAkAAQAAAAEAAAAlAAgAAQAAAAAAAAAmAAgAAQADAAAAAAAmAAkAAQADAAEAAAAmAAoAAQADAAEAAAAmAAsAAQADAAEAAAAmAAwAAQADAAEAAAAmAA0AAQADAAEAAAAmAA4AAQADAAEAAAAmAA8AAQADAAEAAAAmABAAAQADAAEAAAAmABEAAQADAAMAAAAlABEAAQACAAMAAAAkABEAAQACAAMAAAAjABEAAQACAAMAAAAiABEAAQACAAMAAAAhABEAAQACAAMAAAAhABAAAQABAAEAAAAiABAAAQABAAEAAAAlABAAAQABAAEAAAAmAAUAAQADAAMAAAAkAAUAAQABAAMAAAAlAAUAAQACAAMAAAAiAAUAAQABAAMAAAAjAAUAAQACAAMAAAAgAAUAAQABAAMAAAAhAAUAAQACAAMAAAAeAAUAAQABAAMAAAAfAAUAAQACAAMAAAAcAAUAAQACAAMAAAAdAAUAAQACAAMAAAAbAAUAAQABAAMAAAAaAAUAAQAAAAMAAAAaAAQAAQAAAAIAAAAZAAMAAQABAAMAAAAYAAMAAQABAAMAAAAXAAMAAQABAAMAAAAWAAMAAQABAAMAAAAVAAMAAQAAAAMAAAAVAAEAAQAAAAAAAAAVAAIAAQAAAAEAAAAWAAEAAQABAAAAAAAXAAEAAQABAAAAAAAYAAEAAQABAAAAAAAZAAEAAQABAAAAAAAaAAEAAQABAAAAAAAbAAEAAQABAAAAAAAcAAEAAQABAAAAAAAdAAEAAQABAAAAAAAeAAEAAQABAAAAAAAfAAEAAQABAAAAAAAgAAEAAQABAAAAAAAhAAEAAQABAAAAAAAiAAEAAQABAAAAAAAjAAEAAQABAAAAAAAkAAEAAQABAAAAAAAlAAEAAQABAAAAAAAmAAEAAQADAAAAAAAWAAIAAQACAAEAAAAXAAIAAQACAAEAAAAYAAIAAQACAAEAAAAZAAIAAQACAAEAAAAaAAIAAQACAAEAAAAbAAIAAQACAAEAAAAcAAIAAQACAAEAAAAdAAIAAQACAAEAAAAeAAIAAQACAAEAAAAfAAIAAQACAAEAAAAgAAIAAQACAAEAAAAhAAIAAQACAAEAAAAiAAIAAQACAAEAAAAjAAIAAQACAAEAAAAkAAIAAQACAAEAAAAlAAIAAQACAAEAAAAmAAIAAQADAAEAAAAmAAQAAQADAAIAAAAlAAQAAQACAAEAAAAkAAQAAQACAAEAAAAjAAQAAQACAAEAAAAiAAQAAQACAAEAAAAhAAQAAQACAAEAAAAgAAQAAQACAAEAAAAfAAQAAQACAAEAAAAeAAQAAQACAAEAAAAdAAQAAQACAAEAAAAcAAQAAQACAAEAAAAbAAQAAQACAAEAAAAbAAMAAQACAAEAAAAaAAMAAQACAAEAAAAcAAMAAQACAAEAAAAdAAMAAQACAAEAAAAeAAMAAQACAAEAAAAfAAMAAQACAAEAAAAgAAMAAQACAAEAAAAhAAMAAQACAAEAAAAiAAMAAQACAAEAAAAjAAMAAQACAAEAAAAkAAMAAQACAAEAAAAlAAMAAQACAAEAAAAmAAMAAQADAAEAAAARAAoAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_vy6qu")
 
-[node name="ThrowingZones" type="Node" parent="."]
+[node name="Left" type="Node" parent="."]
 unique_name_in_owner = true
 
-[node name="Area2D" type="Area2D" parent="ThrowingZones"]
-position = Vector2(216, 256)
+[node name="Area2D" type="Area2D" parent="Left"]
+position = Vector2(248, 256)
 script = ExtResource("4_p47bv")
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ThrowingZones/Area2D"]
-position = Vector2(7.5, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left/Area2D"]
+position = Vector2(-3.5, 0)
+shape = SubResource("RectangleShape2D_tifc7")
+metadata/_edit_lock_ = true
+
+[node name="Area2D2" type="Area2D" parent="Left"]
+position = Vector2(517, 272)
+script = ExtResource("4_p47bv")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left/Area2D2"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_3npmm")
+metadata/_edit_lock_ = true
+
+[node name="Right" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Area2D" type="Area2D" parent="Right"]
+position = Vector2(200, 256)
+script = ExtResource("4_p47bv")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right/Area2D"]
 shape = SubResource("RectangleShape2D_kcami")
+metadata/_edit_lock_ = true
 
-[node name="Area2D2" type="Area2D" parent="ThrowingZones"]
-position = Vector2(494, 272)
+[node name="Area2D2" type="Area2D" parent="Right"]
+position = Vector2(471, 272)
 script = ExtResource("4_p47bv")
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ThrowingZones/Area2D2"]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_vy6qu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right/Area2D2"]
+shape = SubResource("RectangleShape2D_rcm07")
 metadata/_edit_lock_ = true
 
-[node name="Area2D3" type="Area2D" parent="ThrowingZones"]
-position = Vector2(608, 113)
+[node name="Down" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Area2D" type="Area2D" parent="Down"]
+position = Vector2(608, 89)
 script = ExtResource("4_p47bv")
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ThrowingZones/Area2D3"]
-position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_yb1ct")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down/Area2D"]
+shape = SubResource("RectangleShape2D_t57g5")
+metadata/_edit_lock_ = true
+
+[node name="Up" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Area2D" type="Area2D" parent="Up"]
+position = Vector2(608, 137)
+script = ExtResource("4_p47bv")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up/Area2D"]
+shape = SubResource("RectangleShape2D_7d2fe")
 metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(224, 256)
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_7n6eb")
+metadata/_edit_lock_ = true
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 position = Vector2(496, 272)
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
 shape = SubResource("RectangleShape2D_ehuit")
+metadata/_edit_lock_ = true
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
 position = Vector2(608, 112)
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
 shape = SubResource("RectangleShape2D_5mrt3")
+metadata/_edit_lock_ = true
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
 visible = false
 polygon = PackedVector2Array(208, 272, 176, 272, 176, 304, 64, 304, 64, 208, 175, 208, 176, 208, 176, 240, 256, 240, 256, 144, 304, 144, 304, 240, 320, 240, 320, 256, 528, 256, 528, 224, 560, 224, 560, 256, 592, 256, 592, 96, 416, 96, 416, 64, 336, 64, 336, 16, 0, 16, 0, 361, 640, 361, 640, 0, 0, 0, 0, 16, 336, 16, 624, 17, 624, 288, 256, 288, 256, 272)
+metadata/_edit_lock_ = true
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true
@@ -146,10 +199,10 @@ script = ExtResource("2_ehuit")
 position = Vector2(102, 277)
 
 [node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(250, 256)
+position = Vector2(259, 256)
 
 [node name="Player3" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(521, 272)
+position = Vector2(530, 272)
 
 [node name="Player4" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
 position = Vector2(608, 86)
@@ -175,10 +228,16 @@ shape = SubResource("RectangleShape2D_811q2")
 [node name="Bomb" parent="." instance=ExtResource("7_811q2")]
 visible = false
 
-[connection signal="body_entered" from="ThrowingZones/Area2D" to="ThrowingZones/Area2D" method="_on_body_entered"]
-[connection signal="body_exited" from="ThrowingZones/Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="body_entered" from="ThrowingZones/Area2D2" to="ThrowingZones/Area2D2" method="_on_body_entered"]
-[connection signal="body_exited" from="ThrowingZones/Area2D2" to="." method="_on_area_2d_body_exited"]
-[connection signal="body_entered" from="ThrowingZones/Area2D3" to="ThrowingZones/Area2D3" method="_on_body_entered"]
-[connection signal="body_exited" from="ThrowingZones/Area2D3" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Left/Area2D" to="Left/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Left/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Left/Area2D2" to="Left/Area2D2" method="_on_body_entered"]
+[connection signal="body_exited" from="Left/Area2D2" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Right/Area2D" to="Right/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Right/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Right/Area2D2" to="Right/Area2D2" method="_on_body_entered"]
+[connection signal="body_exited" from="Right/Area2D2" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Down/Area2D" to="Down/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Down/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Up/Area2D" to="Up/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Up/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Button" to="." method="_on_button_body_entered"]

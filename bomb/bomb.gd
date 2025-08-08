@@ -5,6 +5,7 @@ extends Area2D
 signal character_entered_bomb(body, sender)
 
 var first_time_pickup = true
+@onready var player = %ActiveManager.current_player
 
 func _ready() -> void:
 	var level = get_parent()
@@ -12,7 +13,7 @@ func _ready() -> void:
 	
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.get_parent() == %ActiveManager and (body == %ActiveManager.current_player):
+	if body.get_parent() == %ActiveManager and (body == player):
 		if first_time_pickup:
 			first_time_pickup = false
 		else :
@@ -21,4 +22,4 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_body_exited(body: Node2D) -> void:
 	await get_tree().create_timer(1.0).timeout
-	%ActiveManager.current_player.sprite.flip_h = false
+	player.sprite.flip_h = false
