@@ -1,12 +1,13 @@
-[gd_scene load_steps=22 format=4 uid="uid://um3mbmjam38p"]
+[gd_scene load_steps=23 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://o3qm45fp6k1x" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Texture2D" uid="uid://gf4c07tpuiju" path="res://assets/button.png" id="1_qk73h"]
 [ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
-[ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://active_manager.gd" id="2_ehuit"]
+[ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://player/active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
 [ext_resource type="Script" uid="uid://ckppfp4fecgae" path="res://area_2d.gd" id="4_p47bv"]
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="7_811q2"]
+[ext_resource type="AudioStream" uid="uid://258sgymg4wn4" path="res://assets/musics/tutorial.wav" id="8_tifc7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ridmi"]
 texture = ExtResource("1_qk73h")
@@ -227,6 +228,9 @@ shape = SubResource("RectangleShape2D_811q2")
 
 [node name="Bomb" parent="." instance=ExtResource("7_811q2")]
 visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_tifc7")
 
 [connection signal="body_entered" from="Left/Area2D" to="Left/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Left/Area2D" to="." method="_on_area_2d_body_exited"]

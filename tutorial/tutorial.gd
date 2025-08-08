@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player = $ActiveManager.current_player
 
+
 func get_bomb():
 	return $Bomb
 
@@ -21,16 +22,19 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	player.can_throw = false
 
 func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
+	player = $ActiveManager.current_player
 	if sender.overlaps_body(body) and not player.holds_bomb:
 		player.holds_bomb = true
 		player.can_throw = false
-		player.sprite.flip_h = true
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
+		player.update_animation()
 		
 func drop_bomb():
+	player = $ActiveManager.current_player
 	$Bomb.global_position = player.global_position
 	$Bomb.visible = true
 	$Bomb.sprite.play("default")
+	player.update_animation()
 	player.holds_bomb = false
 	player.can_throw = false
