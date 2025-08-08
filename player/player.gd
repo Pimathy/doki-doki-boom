@@ -27,29 +27,33 @@ func _physics_process(delta):
 		move_and_slide()
 	
 	else:
-		sprite.play("idle")
+		sprite.play("idle_right")
 
 func _update_animation(horizontal, vertical):
-	if horizontal == 0 and vertical == 0:
-		sprite.play("idle_bomb")
-		return
+	#if horizontal == 0 and vertical == 0:
+	#	sprite.play("idle_bomb")
+	#	return
 	
 	if horizontal != 0 and vertical !=0 :
-		sprite.flip_h = (horizontal == -1)
-		sprite.play("side")
+		if horizontal < 0 :
+			sprite.play("left_bomb")
+		else :
+			sprite.play("right_bomb")
 		return
 	
 	if horizontal != 0:
-		sprite.flip_h = (horizontal == -1)
-		sprite.play("side")
-	elif horizontal == 0 and sprite.animation == "side":
+		if horizontal < 0 :
+			sprite.play("left_bomb")
+		else :
+			sprite.play("right_bomb")
+	elif horizontal == 0 and (sprite.animation == "left_bomb" or sprite.animation == "right_bomb"):
 		sprite.stop()
 	
 	if vertical > 0:
-		sprite.play("down")
+		sprite.play("down_bomb")
 	elif vertical < 0:
-		sprite.play("up")
-	elif vertical == 0 and (sprite.animation == "down" or sprite.animation == "up"):
+		sprite.play("up_bomb")
+	elif vertical == 0 and (sprite.animation == "down_bomb" or sprite.animation == "up_bomb"):
 		sprite.stop()
 
 func _input(event):	
