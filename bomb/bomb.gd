@@ -1,9 +1,10 @@
 extends Area2D
 
 @onready var sprite = $AnimatedSprite2D
-var is_pickable = false
 
 signal character_entered_bomb(body, sender)
+
+var first_time_pickup = true
 
 func _ready() -> void:
 	var level = get_parent()
@@ -12,10 +13,12 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.get_parent() == %ActiveManager and (body == %ActiveManager.current_player):
-		emit_signal("character_entered_bomb", body, self)
+		if first_time_pickup:
+			first_time_pickup = false
+		else :
+			emit_signal("character_entered_bomb", body, self)
 	
 
 func _on_body_exited(body: Node2D) -> void:
 	await get_tree().create_timer(1.0).timeout
-	is_pickable = true
 	%ActiveManager.current_player.sprite.flip_h = false

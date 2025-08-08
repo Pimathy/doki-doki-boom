@@ -23,4 +23,3 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 		$ActiveManager.current_player.sprite.flip_h = true
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
-		$Bomb.is_pickable = false
