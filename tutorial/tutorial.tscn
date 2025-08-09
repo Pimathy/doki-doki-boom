@@ -281,7 +281,7 @@ size = Vector2(32, 32)
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5mrt3"]
-size = Vector2(32, 32)
+size = Vector2(32, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_811q2"]
 size = Vector2(32, 4)

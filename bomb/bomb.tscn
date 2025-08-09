@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://keaon8jg4vhr"]
+[gd_scene load_steps=14 format=3 uid="uid://keaon8jg4vhr"]
 
-[ext_resource type="Script" uid="uid://q52al2avc2q2" path="res://bomb/bomb.gd" id="1_en0bh"]
+[ext_resource type="Script" uid="uid://cs3hp3blbcr0f" path="res://bomb/bomb.gd" id="1_en0bh"]
 [ext_resource type="Texture2D" uid="uid://dytxjj54opkmg" path="res://assets/animations/Bomb.png" id="1_fduqh"]
+[ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="2_f3ig0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_en0bh"]
 atlas = ExtResource("1_fduqh")
@@ -72,6 +73,11 @@ size = Vector2(10, 10)
 
 [node name="Bomb" type="Area2D"]
 script = ExtResource("1_en0bh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 7)
+scale = Vector2(0.960001, 1)
+texture = ExtResource("2_f3ig0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_oaxvm")
