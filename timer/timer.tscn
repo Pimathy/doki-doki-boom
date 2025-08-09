@@ -9,6 +9,7 @@ script = ExtResource("1_qmwag")
 wait_time = 47.0
 
 [node name="Label" type="Label" parent="."]
+z_index = 30
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Placeholder"

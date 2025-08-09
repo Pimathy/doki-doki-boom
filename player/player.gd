@@ -19,6 +19,7 @@ var vertical_direction = 0
 
 func _ready():
 	sprite.play("down")
+	var level = get_parent().get_parent()
 
 func _physics_process(delta):
 	
@@ -35,7 +36,7 @@ func _physics_process(delta):
 		
 		move_and_slide()
 	
-	elif not is_active_player:
+	elif not is_active_player and not sprite.animation == "happy":
 		sprite.play("idle")
 
 func _input(event: InputEvent) -> void:
@@ -91,7 +92,7 @@ func _throw_bomb():
 	elif direction == %Right:
 		sprite.play("throwing")
 	else:
-		sprite.play("happy")
+		play_end_level()
 	
 
 # when the animation is done you switch characters and you enable the input to be treated again
@@ -101,3 +102,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		active_manager.get_closest_character()
 	
 	return
+
+func play_end_level():
+	active_manager.play_end()

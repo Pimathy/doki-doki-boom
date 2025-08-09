@@ -13,16 +13,15 @@ func get_bomb():
 # when the player steps on the button, the door opens
 func _on_button_body_entered(body: Node2D) -> void:
 	$Button/AnimatedSprite2D.play("on")
-	$Door.visible = false
+	$Door/AnimatedSprite2D.play("open")
 	$Door/CollisionShape2D.set_deferred("disabled", true)
 
 
 func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
-	if sender.overlaps_body(body) and player.holds_bomb:		
+	if sender.overlaps_body(body) and player.holds_bomb:
 		player.direction = sender.get_parent()
 		player.can_throw = true
-		print(player.can_throw)
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	player = $ActiveManager.current_player

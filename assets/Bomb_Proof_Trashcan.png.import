@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcpxdwl3am5gq"
-path="res://.godot/imported/doors.png-8a5bd8c7e0fb30a3507f6016eae30c32.ctex"
+uid="uid://8rn4ge8ohqm4"
+path="res://.godot/imported/Bomb_Proof_Trashcan.png-bb5c63c69caac0c3946c9f975033da49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/doors.png"
-dest_files=["res://.godot/imported/doors.png-8a5bd8c7e0fb30a3507f6016eae30c32.ctex"]
+source_file="res://assets/Bomb_Proof_Trashcan.png"
+dest_files=["res://.godot/imported/Bomb_Proof_Trashcan.png-bb5c63c69caac0c3946c9f975033da49.ctex"]
 
 [params]
 

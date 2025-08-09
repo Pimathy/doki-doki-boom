@@ -39,3 +39,9 @@ func get_closest_character():
 	if closest_player:
 		_set_active_player(closest_player)
 		_set_animation_player(closest_player)
+
+func play_end():
+	%Trashcan/Area2D/AnimatedSprite2D.play("full")
+	for p in players:
+		p.movement_input_disabled = true
+		p.sprite.play("happy")
