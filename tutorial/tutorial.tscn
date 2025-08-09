@@ -1,7 +1,7 @@
 [gd_scene load_steps=57 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kcami"]
-[ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
+[ext_resource type="Script" uid="uid://brvv4p1rt2egt" path="res://tutorial/tutorial.gd" id="1_ridmi"]
 [ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_3npmm"]
 [ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://player/active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
@@ -344,6 +344,7 @@ animations = [{
 }]
 
 [node name="Tutorial" type="Node2D"]
+process_mode = 1
 script = ExtResource("1_ridmi")
 
 [node name="Background" type="AnimatedSprite2D" parent="."]
@@ -485,6 +486,7 @@ z_index = 25
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
+visible = false
 polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 224, 528, 224, 528, 256, 320, 256, 320, 240, 304, 240, 304, 144, 256, 144, 256, 240, 176, 240, 176, 208, 64, 208, 64, 304, 176, 304, 176, 272, 256, 272, 256, 288, 624, 288, 624, 0, 640, 0, 640, 360, 0, 360, 0, 0)
 
 [node name="ActiveManager" type="Node" parent="."]

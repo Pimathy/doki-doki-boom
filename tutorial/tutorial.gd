@@ -3,6 +3,7 @@ extends Node2D
 @onready var player = $ActiveManager.current_player
 
 func _ready():
+	get_parent().max_time = 40
 	$Background.play("background")
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
