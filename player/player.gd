@@ -28,14 +28,16 @@ func _physics_process(delta):
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
 		
-				
 		velocity.x = lerp(velocity.x, horizontal_direction * speed * inversed_controls, acceleration)		
 		velocity.y = lerp(velocity.y, vertical_direction * (speed-20) * inversed_controls, acceleration)
+		
+		# Diagonal speed not twice as fast
 		if velocity.length() > 1: 
 			velocity.normalized()
 		
 		move_and_slide()
 	
+	# Animation plays if you are not the playable character and the party is not won
 	elif not is_active_player and not sprite.animation == "happy":
 		sprite.play("idle")
 
@@ -48,25 +50,25 @@ func _input(event: InputEvent) -> void:
 
 func update_animation():
 	if holds_bomb:
-		if sprite.flip_h:
+		if sprite.flip_h: # Disables the flip that happens when you pick up the bomb
 			sprite.flip_h = false
 		
-		if horizontal_direction != 0:
+		if horizontal_direction != 0: # Moving left or right
 			if horizontal_direction < 0:
 				sprite.play("left_bomb")
 			else:
 				sprite.play("right_bomb")
-		elif vertical_direction != 0:
+		elif vertical_direction != 0: # Moving up and down
 			if vertical_direction > 0:
 				sprite.play("down_bomb")
 			else:
 				sprite.play("up_bomb")
-		else:
+		else: # If you don't move
 			if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
 				sprite.stop()
 	else:	
 		if horizontal_direction != 0 or (horizontal_direction != 0 and vertical_direction != 0):
-			sprite.flip_h = (horizontal_direction == -1)
+			sprite.flip_h = (horizontal_direction == -1) # Flips the sprite depending on which side you face
 			sprite.play("side")
 		
 		if vertical_direction > 0:
@@ -80,9 +82,11 @@ func update_animation():
 
 
 func _throw_bomb():
-	movement_input_disabled = true
+	movement_input_disabled = true # makes sure you can't move while the throwing happens
 	sprite.stop()
 	
+	# Gets the direction you're throwing towards
+	# The direction is the parent node of the throwing zone
 	if direction == %Down:
 		sprite.play("throwing_down")
 	elif direction == %Up:
@@ -91,17 +95,19 @@ func _throw_bomb():
 		sprite.play("throwing")
 	elif direction == %Right:
 		sprite.play("throwing")
-	else:
+	elif direction == %Trashcan: # If the parent is the trashcan node it means it's the end of the level
 		play_end_level()
 	
 
 # when the animation is done you switch characters and you enable the input to be treated again
+## this activates when the "throwing" animations end
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if movement_input_disabled :
-		movement_input_disabled = false
-		active_manager.get_closest_character()
+		movement_input_disabled = false 
+		active_manager.get_closest_character() 
 	
 	return
 
+## Makes sure the level ends
 func play_end_level():
 	active_manager.play_end()

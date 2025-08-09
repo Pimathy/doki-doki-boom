@@ -3,31 +3,35 @@ extends Node2D
 @onready var player = $ActiveManager.current_player
 
 func _ready():
-	get_parent().max_time = 40
+	get_parent().max_time = 40 # Sets the time for this level
 	$Background.play("background")
+	# Resets the animations
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
 
+# Allows other nodes to get the bomb easily
 func get_bomb():
 	return $Bomb
 
-# when the player steps on the button, the door opens
+## when the player steps on the button, the door opens
 func _on_button_body_entered(body: Node2D) -> void:
 	$Button/AnimatedSprite2D.play("on")
 	$Door/AnimatedSprite2D.play("open")
 	$Door/CollisionShape2D.set_deferred("disabled", true)
 
-
+## When the player enters a throwing zone
 func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
 	if sender.overlaps_body(body) and player.holds_bomb:
 		player.direction = sender.get_parent()
 		player.can_throw = true
 
+## When the player exits a throwing zone, they can't throw anymore
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	player = $ActiveManager.current_player
 	player.can_throw = false
 
+## To pick up the bomb
 func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
 	if sender.overlaps_body(body) and not player.holds_bomb:
@@ -36,7 +40,7 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
 		player.update_animation()
-		
+
 func drop_bomb():
 	player = $ActiveManager.current_player
 	$Bomb.global_position = player.global_position
