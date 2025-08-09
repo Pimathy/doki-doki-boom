@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f3cepe8f3ncj"
-path="res://.godot/imported/doki doki boom.png-9bf3d7ca47f66acf3a48cadd03d61cd1.ctex"
+uid="uid://dcpxdwl3am5gq"
+path="res://.godot/imported/doors.png-8a5bd8c7e0fb30a3507f6016eae30c32.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://doki doki boom.png"
-dest_files=["res://.godot/imported/doki doki boom.png-9bf3d7ca47f66acf3a48cadd03d61cd1.ctex"]
+source_file="res://assets/doors.png"
+dest_files=["res://.godot/imported/doors.png-8a5bd8c7e0fb30a3507f6016eae30c32.ctex"]
 
 [params]
 

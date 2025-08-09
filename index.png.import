@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d282rorxumi2i"
-path="res://.godot/imported/doki doki boom.apple-touch-icon.png-2249f4d2a082d4c5b3c1229c06c25f61.ctex"
+uid="uid://cg45uh6h7b7w"
+path="res://.godot/imported/index.png-5122033cac747157decad52589e2295c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://doki doki boom.apple-touch-icon.png"
-dest_files=["res://.godot/imported/doki doki boom.apple-touch-icon.png-2249f4d2a082d4c5b3c1229c06c25f61.ctex"]
+source_file="res://index.png"
+dest_files=["res://.godot/imported/index.png-5122033cac747157decad52589e2295c.ctex"]
 
 [params]
 

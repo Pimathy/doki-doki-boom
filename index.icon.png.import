@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7jtwoapc7m8y"
-path="res://.godot/imported/doki doki boom.icon.png-38e993924ce3ddcdb649778ab6d7ddf0.ctex"
+uid="uid://bagmakqpmueq4"
+path="res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://doki doki boom.icon.png"
-dest_files=["res://.godot/imported/doki doki boom.icon.png-38e993924ce3ddcdb649778ab6d7ddf0.ctex"]
+source_file="res://index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"]
 
 [params]
 

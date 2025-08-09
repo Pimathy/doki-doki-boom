@@ -2,12 +2,17 @@ extends Node2D
 
 @onready var player = $ActiveManager.current_player
 
+func _ready():
+	$Background.play("background")
+	$Button/AnimatedSprite2D.play("off")
+	$Door/AnimatedSprite2D.play("close")
 
 func get_bomb():
 	return $Bomb
 
 # when the player steps on the button, the door opens
 func _on_button_body_entered(body: Node2D) -> void:
+	$Button/AnimatedSprite2D.play("on")
 	$Door.visible = false
 	$Door/CollisionShape2D.set_deferred("disabled", true)
 

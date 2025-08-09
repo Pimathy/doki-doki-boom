@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var active_manager = get_parent() #the thing that says which character should move
 @onready var sprite = $AnimatedSprite2D
-@onready var direction = get_parent()
+@onready var direction = %Right
 
 var is_active_player = false # is what says which character is controlled
 var movement_input_disabled = false # disables the movement inputs when at true
@@ -22,7 +22,7 @@ func _ready():
 
 func _physics_process(delta):
 	
-	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw") and not Input.is_action_just_pressed("drop"):
+	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
 		update_animation()
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
