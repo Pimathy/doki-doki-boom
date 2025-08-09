@@ -35,6 +35,6 @@ func drop_bomb():
 	$Bomb.global_position = player.global_position
 	$Bomb.visible = true
 	$Bomb.sprite.play("default")
-	player.update_animation()
 	player.holds_bomb = false
 	player.can_throw = false
+	player.update_animation()

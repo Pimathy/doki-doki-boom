@@ -24,5 +24,3 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	player = %ActiveManager.current_player
 	await get_tree().create_timer(1.0).timeout
-	if player.sprite.flip_h:
-		player.sprite.flip_h = false

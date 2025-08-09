@@ -4,10 +4,10 @@ extends CharacterBody2D
 @onready var sprite = $AnimatedSprite2D
 @onready var direction = %Down
 
-var is_active_player = false
+var is_active_player = false # is what says which character is controlled
 var movement_input_disabled = false # disables the movement inputs when at true
-var holds_bomb = false
-var can_throw = false
+var holds_bomb = false # decides which animation is played
+var can_throw = false # has to be in a throwing zone and hold the bomb
 var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
 
 var horizontal_direction = 0
@@ -22,14 +22,17 @@ func _ready():
 	sprite.play("down")
 
 func _physics_process(delta):
+	update_animation()
+	
 	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
 		
-		update_animation()
 				
 		velocity.x = lerp(velocity.x, horizontal_direction * speed * inversed_controls, acceleration)		
 		velocity.y = lerp(velocity.y, vertical_direction * (speed-20) * inversed_controls, acceleration)
+		if velocity.length() > 1: 
+			velocity.normalized()
 		
 		move_and_slide()
 	
@@ -38,27 +41,31 @@ func _physics_process(delta):
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
+		movement_input_disabled = true
 		get_parent().get_parent().drop_bomb()
-	
+		movement_input_disabled = false
+		
 	if Input.is_action_just_pressed("throw") and is_active_player and can_throw and not movement_input_disabled:
 		_throw_bomb()
 
 func update_animation():
 	if holds_bomb:
-		if vertical_direction > 0:
-			sprite.play("down_bomb")
-		elif vertical_direction < 0:
-			sprite.play("up_bomb")
-		elif vertical_direction == 0 and (sprite.animation == "down_bomb" or sprite.animation == "up_bomb"):
-			sprite.stop()
-	
+		if sprite.flip_h:
+			sprite.flip_h = false
+		
 		if horizontal_direction != 0:
-			if horizontal_direction < 0 or (horizontal_direction < 0 and vertical_direction != 0):
+			if horizontal_direction < 0:
 				sprite.play("left_bomb")
-			elif horizontal_direction > 0 or (horizontal_direction > 0 and vertical_direction != 0) :
+			else:
 				sprite.play("right_bomb")
-		elif horizontal_direction == 0 and (sprite.animation == "left_bomb" or sprite.animation == "right_bomb"):
-			sprite.stop()
+		elif vertical_direction != 0:
+			if vertical_direction > 0:
+				sprite.play("down_bomb")
+			else:
+				sprite.play("up_bomb")
+		else:
+			if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
+				sprite.stop()
 	else:	
 		if horizontal_direction != 0 or (horizontal_direction != 0 and vertical_direction != 0):
 			sprite.flip_h = (horizontal_direction == -1)
