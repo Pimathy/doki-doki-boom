@@ -1,7 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=3 format=3 uid="uid://c16w6xlxckv3b"]
 
+[ext_resource type="PackedScene" uid="uid://d16il0hc4wvl8" path="res://timer/timer.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://um3mbmjam38p" path="res://tutorial/tutorial.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D"]
 
 [node name="Tutorial" parent="." instance=ExtResource("3_feb5d")]
+
+[node name="Node" parent="." instance=ExtResource("2_e2o6t")]

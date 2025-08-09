@@ -1,24 +1,23 @@
 extends Node
 
 @onready var current_player = $Player1 # When the game starts the character that can be moved
-var players: Array[CharacterBody2D] = [] # All characters on screen
+@onready var players = get_children() # All characters on screen
 
 func _ready():
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
 	current_player.sprite.play("down_bomb")
+	
 
 func _set_active_player(player):
 	current_player.is_active_player = false
 	current_player.holds_bomb = false
-	current_player.can_throw = false
-	current_player.direction = null
 	
 	current_player = player
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
-	current_player.can_throw = false
-	current_player.direction = null
+	current_player.can_throw = true
+	
 
 func _set_animation_player(player):
 	player.sprite.play("down_bomb")

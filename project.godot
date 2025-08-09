@@ -15,6 +15,10 @@ run/main_scene="uid://c16w6xlxckv3b"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://assets/icon.svg"
 
+[audio]
+
+buses/default_bus_layout=""
+
 [display]
 
 window/size/viewport_width=640

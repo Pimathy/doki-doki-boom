@@ -52,7 +52,7 @@ size = Vector2(18, 32)
 size = Vector2(32, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7d2fe"]
-size = Vector2(32, 18)
+size = Vector2(32, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7n6eb"]
 size = Vector2(32, 32)
@@ -152,7 +152,7 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 
 [node name="Area2D" type="Area2D" parent="Up"]
-position = Vector2(608, 137)
+position = Vector2(608, 141)
 script = ExtResource("4_p47bv")
 metadata/_edit_lock_ = true
 
@@ -200,13 +200,13 @@ script = ExtResource("2_ehuit")
 position = Vector2(102, 277)
 
 [node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(259, 256)
+position = Vector2(257, 256)
 
 [node name="Player3" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(530, 272)
+position = Vector2(529, 272)
 
 [node name="Player4" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(608, 86)
+position = Vector2(608, 83)
 
 [node name="Button" type="Area2D" parent="."]
 position = Vector2(280, 168)

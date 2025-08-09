@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var active_manager = get_parent() #the thing that says which character should move
 @onready var sprite = $AnimatedSprite2D
-@onready var direction = %Down
+@onready var direction = get_parent()
 
 var is_active_player = false # is what says which character is controlled
 var movement_input_disabled = false # disables the movement inputs when at true
@@ -18,13 +18,12 @@ var vertical_direction = 0
 @export var acceleration = 0.8
 
 func _ready():
-	active_manager.players.append(self)
 	sprite.play("down")
 
 func _physics_process(delta):
-	update_animation()
 	
-	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
+	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw") and not Input.is_action_just_pressed("drop"):
+		update_animation()
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
 		
@@ -41,9 +40,7 @@ func _physics_process(delta):
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
-		movement_input_disabled = true
 		get_parent().get_parent().drop_bomb()
-		movement_input_disabled = false
 		
 	if Input.is_action_just_pressed("throw") and is_active_player and can_throw and not movement_input_disabled:
 		_throw_bomb()
@@ -82,8 +79,8 @@ func update_animation():
 
 
 func _throw_bomb():
-	sprite.stop()
 	movement_input_disabled = true
+	sprite.stop()
 	
 	if direction == %Down:
 		sprite.play("throwing_down")
@@ -93,6 +90,8 @@ func _throw_bomb():
 		sprite.play("throwing")
 	elif direction == %Right:
 		sprite.play("throwing")
+	else:
+		sprite.play("happy")
 	
 
 # when the animation is done you switch characters and you enable the input to be treated again

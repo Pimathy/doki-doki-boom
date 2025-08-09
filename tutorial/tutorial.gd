@@ -17,8 +17,10 @@ func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	if sender.overlaps_body(body) and player.holds_bomb:		
 		player.direction = sender.get_parent()
 		player.can_throw = true
+		print(player.can_throw)
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
+	player = $ActiveManager.current_player
 	player.can_throw = false
 
 func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
