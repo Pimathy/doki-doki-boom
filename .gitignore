@@ -16,4 +16,6 @@ mono_crash.*.json
 
 /android/
 
-*.zip
+index.zip
+index.html
+index.pck
