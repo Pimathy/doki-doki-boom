@@ -16,10 +16,5 @@ mono_crash.*.json
 
 /android/
 
-index.zip
-index.html
-index.pck
-*.png.import
-assets/*.png.import
-assets/animations/*.png.import
-assets/musics/*.wav.import
+*.import
+index.*
