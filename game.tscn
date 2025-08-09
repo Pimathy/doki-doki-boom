@@ -28,14 +28,6 @@ script = ExtResource("1_e2o6t")
 [node name="Timer" type="Timer" parent="Time"]
 wait_time = 30.0
 
-[node name="Label" type="Label" parent="Time"]
-visible = false
-z_index = 30
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Placeholder"
-
 [node name="ProgressBar" type="ProgressBar" parent="Time"]
 offset_left = 32.0
 offset_top = 21.0

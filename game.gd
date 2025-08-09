@@ -1,7 +1,6 @@
 extends Node2D
 
 @onready var time = $Time/Timer
-@onready var label = $Time/Label
 @onready var bar = $Time/ProgressBar
 
 const TUTORIAL = preload("res://tutorial/tutorial.tscn")
@@ -24,3 +23,6 @@ func _on_timer_timeout() -> void:
 	time.stop()
 	$CanvasLayer.visible = true
 	get_tree().paused = true
+
+func remove_time(seconds):
+	time.start(time.time_left - seconds)
