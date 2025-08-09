@@ -1,19 +1,19 @@
 [gd_scene load_steps=57 format=4 uid="uid://um3mbmjam38p"]
 
-[ext_resource type="Texture2D" uid="uid://o3qm45fp6k1x" path="res://assets/floor.png" id="1_kcami"]
+[ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Script" uid="uid://hafyfq400vsg" path="res://tutorial/tutorial.gd" id="1_ridmi"]
-[ext_resource type="Texture2D" uid="uid://d1m1mlqxpsgo2" path="res://assets/animations/Background.png" id="2_3npmm"]
+[ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_3npmm"]
 [ext_resource type="Script" uid="uid://bq31d0h5xoimr" path="res://player/active_manager.gd" id="2_ehuit"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="3_5mrt3"]
-[ext_resource type="Texture2D" uid="uid://ciybdjfdihqqf" path="res://assets/buttons.png" id="3_tifc7"]
+[ext_resource type="Texture2D" uid="uid://08tqjf53mryd" path="res://assets/buttons.png" id="3_tifc7"]
 [ext_resource type="Script" uid="uid://ckppfp4fecgae" path="res://area_2d.gd" id="4_p47bv"]
-[ext_resource type="Texture2D" uid="uid://c744flesl0ts3" path="res://assets/walls.png" id="5_t57g5"]
-[ext_resource type="Texture2D" uid="uid://c58huvx7txtiv" path="res://assets/Small_Shadow.png" id="6_00b0i"]
+[ext_resource type="Texture2D" uid="uid://dkhxvm5g154b0" path="res://assets/walls.png" id="5_t57g5"]
+[ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="6_00b0i"]
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="7_811q2"]
-[ext_resource type="Texture2D" uid="uid://8rn4ge8ohqm4" path="res://assets/Bomb_Proof_Trashcan.png" id="7_nrgr8"]
-[ext_resource type="Texture2D" uid="uid://c2l8kljiew2ef" path="res://assets/Door_closed_sprite.png" id="8_rcm07"]
-[ext_resource type="AudioStream" uid="uid://258sgymg4wn4" path="res://assets/musics/tutorial.wav" id="8_tifc7"]
-[ext_resource type="Texture2D" uid="uid://c18pwafbee2qo" path="res://assets/Door_Open_Sprite.png" id="9_t57g5"]
+[ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="7_nrgr8"]
+[ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="8_rcm07"]
+[ext_resource type="AudioStream" uid="uid://1l5e6vdbpl0p" path="res://assets/musics/tutorial.wav" id="8_tifc7"]
+[ext_resource type="Texture2D" uid="uid://bf7xld3loosgw" path="res://assets/Door_Open_Sprite.png" id="9_t57g5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7d2fe"]
 atlas = ExtResource("2_3npmm")
@@ -485,9 +485,7 @@ z_index = 25
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
-visible = false
-polygon = PackedVector2Array(208, 272, 176, 272, 176, 304, 64, 304, 64, 208, 175, 208, 176, 208, 176, 240, 256, 240, 256, 144, 304, 144, 304, 240, 320, 240, 320, 256, 528, 256, 528, 224, 560, 224, 560, 256, 592, 256, 592, 96, 416, 96, 416, 64, 336, 64, 336, 16, 0, 16, 0, 361, 640, 361, 640, 0, 0, 0, 0, 16, 336, 16, 624, 17, 624, 288, 256, 288, 256, 272)
-metadata/_edit_lock_ = true
+polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 224, 528, 224, 528, 256, 320, 256, 320, 240, 304, 240, 304, 144, 256, 144, 256, 240, 176, 240, 176, 208, 64, 208, 64, 304, 176, 304, 176, 272, 256, 272, 256, 288, 624, 288, 624, 0, 640, 0, 640, 360, 0, 360, 0, 0)
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true
