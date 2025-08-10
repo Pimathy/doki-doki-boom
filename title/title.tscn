@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://wdlaya1jtjyo"]
+
+[ext_resource type="Texture2D" uid="uid://dnxep85vcaqsc" path="res://assets/Dokidokiboom_title_screen_1.png" id="1_yx5l7"]
+
+[node name="Title" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(320, 180)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("1_yx5l7")

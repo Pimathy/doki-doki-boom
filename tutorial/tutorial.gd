@@ -8,6 +8,7 @@ func _ready():
 	$AudioStreamPlayer.play()
 	
 	# Resets the animations
+	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
 
