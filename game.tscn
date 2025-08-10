@@ -161,16 +161,17 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_feb5d")
 max_value = 0.0
 show_percentage = false
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameOver" type="CanvasLayer" parent="."]
 process_mode = 3
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="GameOver"]
 offset_right = 640.0
 offset_bottom = 359.0
 color = Color(0, 0, 0, 0.729412)
 
 [node name="Background" type="AnimatedSprite2D" parent="."]
+process_mode = 1
 position = Vector2(320, 180)
 sprite_frames = SubResource("SpriteFrames_feb5d")
 animation = &"background"

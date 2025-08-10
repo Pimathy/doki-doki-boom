@@ -25,8 +25,11 @@ var lvl5
 var max_time
 
 func _ready():
-	title = LEVEL_1.instantiate()
+	title = TITLE_SCREEN.instantiate()
 	add_child(title)
+	
+	await get_tree().create_timer(5.0).timeout
+	switch_level()
 	
 
 func switch_level():
@@ -35,10 +38,10 @@ func switch_level():
 			title.queue_free()
 			tuto = TUTORIAL.instantiate()
 			add_child(tuto)
-		#1:
-			#remove_child(tuto)
-			#lvl1 = LEVEL_1.instantiate()
-			#add_child(lvl1)
+		1:
+			tuto.queue_free()
+			lvl1 = LEVEL_1.instantiate()
+			add_child(lvl1)
 		#2:
 			#remove_child(lvl1)
 			#lvl2 = LEVEL_2.instantiate()
@@ -58,17 +61,20 @@ func switch_level():
 	
 	current_scene += 1
 	
-	if current_scene > 5:
+	if current_scene > 1:
 			# remove_child(lvl5)
+			current_scene = 0
+			lvl1.queue_free()
 			tuto = TUTORIAL.instantiate()
 			
 	$Background.play("background")
 	
-	bar.visible = true
-	time.wait_time = max_time # The timer's total time that's going to be counted down
-	bar.max_value = max_time # Total time for the bar
-	bar.value = max_time # The timer's bar starts at this value
-	time.start()
+	if current_scene != 0:
+		bar.visible = true
+		time.wait_time = max_time # The timer's total time that's going to be counted down
+		bar.max_value = max_time # Total time for the bar
+		bar.value = max_time # The timer's bar starts at this value
+		time.start()
 
 func _process(delta):
 	if not time.is_stopped():
@@ -76,9 +82,29 @@ func _process(delta):
 
 
 func _on_timer_timeout() -> void:
+	bar.visible = false
 	time.stop()
-	$CanvasLayer.visible = true # Shows game over screen
+	$GameOver.visible = true # Shows game over screen
 	get_tree().paused = true # The rest of the game is paused
+	
+	match current_scene:
+		1:
+			tuto.get_node("AudioStreamPlayer").stop()
+		2:
+			lvl1.get_node("AudioStreamPlayer").stop()
+		#2:
+			#lvl2.get_node("AudioStreamPlayer").stop()
+		#3:
+			#lvl3.get_node("AudioStreamPlayer").stop()
+		#4:
+			#lvl4.get_node("AudioStreamPlayer").stop()
+		#5:
+			#lvl5.get_node("AudioStreamPlayer").stop()
+	
+	await get_tree().create_timer(5.0).timeout
+	switch_level()
+	$GameOver.visible = false
+	get_tree().paused = false
 
 func remove_time(seconds):
 	time.start(time.time_left - seconds)

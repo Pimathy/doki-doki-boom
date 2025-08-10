@@ -3,6 +3,7 @@ extends Node2D
 @onready var player = $ActiveManager.current_player
 
 func _ready():
+	$AudioStreamPlayer.play()
 	get_parent().max_time = 40
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	for obstacle in [$Orange, $Red, $Blue, $Green]:
@@ -18,7 +19,7 @@ func _on_button_pressed(body, sender):
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	player = $ActiveManager.current_playerd
+	player = $ActiveManager.current_player
 	player.can_throw = false
 
 ## When the player enters a throwing zone

@@ -23,6 +23,5 @@ func _on_body_entered(body: Node2D) -> void:
 			emit_signal("character_entered_bomb", body, self)
 	
 ## Allows for a short cooldown to not pick up the bomb as soon as it's down
-func _on_body_exited(body: Node2D) -> void: 
-	player = %ActiveManager.current_player
+func _on_body_exited(body: Node2D) -> void:
 	await get_tree().create_timer(1.0).timeout
