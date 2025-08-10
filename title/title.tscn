@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=3 format=3 uid="uid://wdlaya1jtjyo"]
 
 [ext_resource type="Texture2D" uid="uid://dnxep85vcaqsc" path="res://assets/Dokidokiboom_title_screen_1.png" id="1_yx5l7"]
+[ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
 
 [node name="Title" type="Node2D"]
 
@@ -8,3 +9,6 @@
 position = Vector2(320, 180)
 scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("1_yx5l7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_crako")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=4 uid="uid://b1tv3ypjf83mg"]
+[gd_scene load_steps=69 format=4 uid="uid://b1tv3ypjf83mg"]
 
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kw4bk"]
 [ext_resource type="Script" uid="uid://b20y1mkbvc8c6" path="res://level_1/level_1.gd" id="1_u1mx0"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="11_6qdp0"]
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="12_kc2v0"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="12_r8kyd"]
+[ext_resource type="AudioStream" uid="uid://c18j8v3k3mrd2" path="res://assets/musics/Dokidoki-Boom-Level-Theme.wav" id="14_grs0h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u1mx0"]
 texture = ExtResource("1_kw4bk")
@@ -688,6 +689,9 @@ offset_top = -16.0
 offset_right = 39.0
 offset_bottom = 16.0
 color = Color(0.819608, 0.286275, 0.286275, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_grs0h")
 
 [connection signal="body_entered" from="Orange/Button" to="Orange/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Red/Button" to="Red/Button" method="_on_body_entered"]

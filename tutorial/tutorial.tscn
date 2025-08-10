@@ -11,8 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="7_811q2"]
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="7_nrgr8"]
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="8_rcm07"]
-[ext_resource type="AudioStream" uid="uid://1l5e6vdbpl0p" path="res://assets/musics/tutorial.wav" id="8_tifc7"]
 [ext_resource type="Texture2D" uid="uid://bf7xld3loosgw" path="res://assets/Door_Open_Sprite.png" id="9_t57g5"]
+[ext_resource type="AudioStream" uid="uid://cq3vbhkfnsc5x" path="res://assets/musics/Dokibird-tutorial-Level.wav" id="13_3e0vf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_burua"]
 texture = ExtResource("1_kcami")
@@ -404,7 +404,7 @@ visible = false
 z_index = 25
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_tifc7")
+stream = ExtResource("13_3e0vf")
 volume_db = 1.0
 
 [node name="Button" type="Area2D" parent="."]

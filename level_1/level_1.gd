@@ -18,7 +18,7 @@ func _on_button_pressed(body, sender):
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	player = $ActiveManager.current_player
+	player = $ActiveManager.current_playerd
 	player.can_throw = false
 
 ## When the player enters a throwing zone
