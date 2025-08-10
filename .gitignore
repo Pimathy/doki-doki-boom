@@ -18,7 +18,7 @@ mono_crash.*.json
 /android/
 
 *.import
-! /musics/*.import
+!musics/*.import
 index.*
 doki_doki_boom.*
 *.uid
