@@ -633,6 +633,7 @@ animations = [{
 size = Vector2(22, 23)
 
 [node name="Player" type="CharacterBody2D"]
+z_index = 25
 script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

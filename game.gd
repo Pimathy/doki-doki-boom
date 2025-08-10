@@ -4,27 +4,75 @@ extends Node2D
 @onready var bar = $Time/ProgressBar
 
 # The scenes to switch levels
-const TITLE_SCREEN = null
+const TITLE_SCREEN = preload("res://title/title.tscn")
 const TUTORIAL = preload("res://tutorial/tutorial.tscn")
-const LEVEL_1 = null
+const LEVEL_1 = preload("res://level_1/level_1.tscn")
 const LEVEL_2 = null
 const LEVEL_3 = null
 const LEVEL_4 = null
 const LEVEL_5 = null
 
+var current_scene = 0
+
+var title
+var tuto
+var lvl1
+var lvl2
+var lvl3
+var lvl4
+var lvl5
+
 var max_time
 
 func _ready():
+	title = LEVEL_1.instantiate()
+	add_child(title)
+	
+
+func switch_level():
+	match current_scene:
+		0:
+			title.queue_free()
+			tuto = TUTORIAL.instantiate()
+			add_child(tuto)
+		#1:
+			#remove_child(tuto)
+			#lvl1 = LEVEL_1.instantiate()
+			#add_child(lvl1)
+		#2:
+			#remove_child(lvl1)
+			#lvl2 = LEVEL_2.instantiate()
+			#add_child(lvl2)
+		#3:
+			#remove_child(lvl2)
+			#lvl3 = LEVEL_3.instantiate()
+			#add_child(lvl3)
+		#4:
+			#remove_child(lvl3)
+			#lvl4 = LEVEL_4.instantiate()
+			#add_child(lvl4)
+		#5:
+			#remove_child(lvl4)
+			#lvl5 = LEVEL_5.instantiate()
+			#add_child(lvl5)
+	
+	current_scene += 1
+	
+	if current_scene > 5:
+			# remove_child(lvl5)
+			tuto = TUTORIAL.instantiate()
+			
 	$Background.play("background")
-	var tuto = TUTORIAL.instantiate()
-	add_child(tuto)
+	
+	bar.visible = true
 	time.wait_time = max_time # The timer's total time that's going to be counted down
 	bar.max_value = max_time # Total time for the bar
 	bar.value = max_time # The timer's bar starts at this value
 	time.start()
 
 func _process(delta):
-	bar.value = time.time_left # every second the bar's value is updated
+	if not time.is_stopped():
+		bar.value = time.time_left # every second the bar's value is updated
 
 
 func _on_timer_timeout() -> void:

@@ -150,6 +150,7 @@ script = ExtResource("1_e2o6t")
 wait_time = 30.0
 
 [node name="ProgressBar" type="ProgressBar" parent="Time"]
+visible = false
 offset_left = 32.0
 offset_top = 21.0
 offset_right = 288.0
