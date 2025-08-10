@@ -15,6 +15,7 @@ const LEVEL_5 = null
 var max_time
 
 func _ready():
+	$Background.play("background")
 	var tuto = TUTORIAL.instantiate()
 	add_child(tuto)
 	time.wait_time = max_time # The timer's total time that's going to be counted down

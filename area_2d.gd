@@ -2,6 +2,7 @@ extends Area2D
 
 # When the player enters the zone, it sends itself and the player
 signal character_entered(body, sender)
+var already_enterred = false # Checks if the first zone has already been enterred to display a text_box for the tutorial
 
 func _ready() -> void:
 	var level = get_parent().get_parent()
@@ -11,3 +12,5 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:	
 	if body.get_parent() == %ActiveManager and (body == %ActiveManager.current_player or body == get_parent().get_parent().get_bomb()):
 		emit_signal("character_entered", body, self)
+	if not already_enterred:
+		already_enterred = true

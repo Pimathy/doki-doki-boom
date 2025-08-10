@@ -3,8 +3,10 @@ extends Node2D
 @onready var player = $ActiveManager.current_player
 
 func _ready():
-	get_parent().max_time = 40 # Sets the time for this level
-	$Background.play("background")
+	get_parent().max_time = 40 # Sets the timer for this level
+	
+	$AudioStreamPlayer.play()
+	
 	# Resets the animations
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
@@ -25,6 +27,11 @@ func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	if sender.overlaps_body(body) and player.holds_bomb:
 		player.direction = sender.get_parent()
 		player.can_throw = true
+	
+	if sender.already_enterred:
+		$Label.visible = true
+		await get_tree().create_timer(1.0).timeout
+		$Label2.visible = true
 
 ## When the player exits a throwing zone, they can't throw anymore
 func _on_area_2d_body_exited(body: Node2D) -> void:

@@ -2,13 +2,14 @@ extends CharacterBody2D
 
 @onready var active_manager = get_parent() #the thing that says which character should move
 @onready var sprite = $AnimatedSprite2D
-@onready var direction = %Right
+@onready var direction = null
 
 var is_active_player = false # is what says which character is controlled
 var movement_input_disabled = false # disables the movement inputs when at true
 var holds_bomb = false # decides which animation is played
 var can_throw = false # has to be in a throwing zone and hold the bomb
 var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
+var throw_offset = Vector2.ZERO
 
 var horizontal_direction = 0
 var vertical_direction = 0
@@ -22,6 +23,10 @@ func _ready():
 	var level = get_parent().get_parent()
 
 func _physics_process(delta):
+	if movement_input_disabled:
+		sprite.position = throw_offset
+	else:
+		sprite.position = Vector2.ZERO
 	
 	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
 		update_animation()
@@ -82,19 +87,27 @@ func update_animation():
 
 
 func _throw_bomb():
-	movement_input_disabled = true # makes sure you can't move while the throwing happens
-	sprite.stop()
+	
+	if direction:
+		
+		movement_input_disabled = true # makes sure you can't move while the throwing happens
+		sprite.stop()
 	
 	# Gets the direction you're throwing towards
 	# The direction is the parent node of the throwing zone
 	if direction == %Down:
 		sprite.play("throwing_down")
+		throw_offset = Vector2(0, 9)
 	elif direction == %Up:
 		sprite.play("throwing")
 	elif direction == %Left:
-		sprite.play("throwing")
+		sprite.flip_h = true
+		throw_offset = Vector2(-31, -16)
+		sprite.play("throwing_side")
 	elif direction == %Right:
-		sprite.play("throwing")
+		throw_offset = Vector2(31, -16)
+		sprite.play("throwing_side")
+		
 	elif direction == %Trashcan: # If the parent is the trashcan node it means it's the end of the level
 		play_end_level()
 	
@@ -103,6 +116,7 @@ func _throw_bomb():
 ## this activates when the "throwing" animations end
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if movement_input_disabled :
+		throw_offset = Vector2.ZERO
 		movement_input_disabled = false 
 		active_manager.get_closest_character() 
 	
