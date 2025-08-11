@@ -37,7 +37,7 @@ func _physics_process(delta):
 		velocity.y = lerp(velocity.y, vertical_direction * (speed-20) * inversed_controls, acceleration)
 		
 		# Diagonal speed not twice as fast
-		if velocity.length() > 1: 
+		if velocity.length() > 0: 
 			velocity.normalized()
 		
 		move_and_slide()
@@ -93,9 +93,12 @@ func update_animation():
 func _throw_bomb():
 	
 	if direction:
-		
 		movement_input_disabled = true # makes sure you can't move while the throwing happens
 		sprite.stop()
+		
+	# these make sure the animation is always played in front of the other players to avoid overlaps
+	sprite.z_as_relative = false
+	sprite.set_z_index(26) 
 	
 	# Gets the direction you're throwing towards
 	# The direction is the parent node of the throwing zone
@@ -112,9 +115,11 @@ func _throw_bomb():
 	elif direction == %Right:
 		throw_offset = Vector2(31, -16)
 		sprite.play("throwing_side")
-		
 	elif direction == %Trashcan: # If the parent is the trashcan node it means it's the end of the level
-		play_end_level()
+		active_manager.play_end()
+		
+	sprite.z_as_relative = true
+	sprite.set_z_index(25)
 	
 
 # when the animation is done you switch characters and you enable the input to be treated again
@@ -126,7 +131,3 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		active_manager.get_closest_character() 
 	
 	return
-
-## Makes sure the level ends
-func play_end_level():
-	active_manager.play_end()
