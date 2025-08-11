@@ -361,6 +361,7 @@ polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true
+process_mode = 1
 script = ExtResource("2_ehuit")
 
 [node name="Player4" parent="ActiveManager" instance=ExtResource("3_5mrt3")]

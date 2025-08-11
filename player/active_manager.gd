@@ -16,6 +16,7 @@ func _ready():
 func _set_active_player(player):
 	current_player.is_active_player = false
 	current_player.holds_bomb = false
+	current_player.can_throw = false
 	current_player.sprite.z_index = 0
 	
 	current_player = player

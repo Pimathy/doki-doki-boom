@@ -4,7 +4,7 @@ extends Node2D
 
 func _ready():
 	$AudioStreamPlayer.play()
-	get_parent().max_time = 60
+	get_parent().max_time = 50
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	for obstacle in [$Orange, $Red, $Blue, $Green]:
 		obstacle.get_node("Door").get_node("AnimatedSprite2D").play("close")

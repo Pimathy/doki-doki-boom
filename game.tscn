@@ -150,6 +150,7 @@ script = ExtResource("1_e2o6t")
 wait_time = 30.0
 
 [node name="ProgressBar" type="ProgressBar" parent="Time"]
+visible = false
 offset_left = 427.0
 offset_top = 330.0
 offset_right = 627.0
@@ -166,7 +167,7 @@ visible = false
 
 [node name="ColorRect" type="ColorRect" parent="GameOver"]
 offset_right = 640.0
-offset_bottom = 359.0
+offset_bottom = 360.0
 color = Color(0, 0, 0, 0.729412)
 
 [node name="Label" type="Label" parent="GameOver"]

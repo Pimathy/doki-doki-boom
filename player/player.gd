@@ -19,6 +19,8 @@ var vertical_direction = 0
 @export var acceleration = 0.8
 
 func _ready():
+	holds_bomb = true
+	can_throw = false
 	sprite.play("down")
 	var level = get_parent().get_parent()
 
@@ -50,7 +52,7 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
 		get_parent().get_parent().drop_bomb()
 		
-	if Input.is_action_just_pressed("throw") and is_active_player and can_throw and not movement_input_disabled:
+	if Input.is_action_just_pressed("throw") and is_active_player and holds_bomb and can_throw and not movement_input_disabled:
 		_throw_bomb()
 
 func update_animation():
