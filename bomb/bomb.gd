@@ -16,12 +16,12 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	player = %ActiveManager.current_player
-	if body.get_parent() == %ActiveManager and (body == player): # Makes sure the player is the one picking it up so that it doesn't interact with the floor
+	if body == player: # Makes sure the player is the one picking it up so that it doesn't interact with the floor
 		if first_time_pickup:
+			await get_tree().create_timer(1.0).timeout # Allows for a short cooldown to not pick up the bomb as soon as it's down
 			first_time_pickup = false
 		else :
 			emit_signal("character_entered_bomb", body, self)
+			first_time_pickup = true
+			global_position = get_parent().global_position
 	
-## Allows for a short cooldown to not pick up the bomb as soon as it's down
-func _on_body_exited(body: Node2D) -> void:
-	await get_tree().create_timer(1.0).timeout

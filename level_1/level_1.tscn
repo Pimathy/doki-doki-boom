@@ -381,6 +381,7 @@ size = Vector2(45, 30)
 size = Vector2(78, 32)
 
 [node name="Level1" type="Node2D"]
+process_mode = 1
 script = ExtResource("1_u1mx0")
 
 [node name="Bomb" parent="." instance=ExtResource("11_6qdp0")]

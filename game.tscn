@@ -170,6 +170,15 @@ offset_right = 640.0
 offset_bottom = 359.0
 color = Color(0, 0, 0, 0.729412)
 
+[node name="Label" type="Label" parent="GameOver"]
+offset_left = 92.0
+offset_top = 144.0
+offset_right = 585.0
+offset_bottom = 219.0
+text = "This is just a placeholder screen
+There is no win for now, just a game over when timer  ends 
+If you wait a few seconds the next level should start"
+
 [node name="Background" type="AnimatedSprite2D" parent="."]
 process_mode = 1
 position = Vector2(320, 180)

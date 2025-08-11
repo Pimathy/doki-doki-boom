@@ -339,54 +339,41 @@ metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 z_index = 25
-position = Vector2(224, 256)
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(224, 256)
 shape = SubResource("RectangleShape2D_7n6eb")
 metadata/_edit_lock_ = true
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
-z_index = 25
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(496, 272)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
 shape = SubResource("RectangleShape2D_ehuit")
 metadata/_edit_lock_ = true
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="."]
-z_index = 25
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(608, 112)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
 shape = SubResource("RectangleShape2D_5mrt3")
 metadata/_edit_lock_ = true
 
-[node name="StaticBody2D4" type="StaticBody2D" parent="."]
-z_index = 25
-metadata/_edit_lock_ = true
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
-visible = false
-polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 224, 528, 224, 528, 256, 320, 256, 320, 240, 304, 240, 304, 144, 256, 144, 256, 240, 176, 240, 176, 208, 64, 208, 64, 304, 176, 304, 176, 272, 256, 272, 256, 288, 624, 288, 624, 0, 640, 0, 640, 360, 0, 360, 0, 0)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 224, 528, 224, 528, 256, 320, 256, 320, 240, 304, 240, 304, 144, 256, 144, 256, 240, 176, 240, 176, 208, 64, 208, 64, 304, 176, 304, 176, 272, 256, 272, 256, 288, 624, 288, 624, 0, 336, 0, 336, -16, 640, -16, 640, 360, 0, 360, 0, 0)
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("2_ehuit")
 
+[node name="Player4" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
+position = Vector2(608, 79)
+
 [node name="Player1" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
 position = Vector2(102, 277)
-
-[node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(256, 256)
 
 [node name="Player3" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
 position = Vector2(529, 273)
 
-[node name="Player4" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(608, 83)
+[node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
+position = Vector2(256, 256)
 
 [node name="Door" type="StaticBody2D" parent="."]
 z_index = 25

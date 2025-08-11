@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=4 format=3 uid="uid://wdlaya1jtjyo"]
 
+[ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
 [ext_resource type="Texture2D" uid="uid://dnxep85vcaqsc" path="res://assets/Dokidokiboom_title_screen_1.png" id="1_yx5l7"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
 
 [node name="Title" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_nx56k")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(320, 180)
@@ -12,3 +15,13 @@ texture = ExtResource("1_yx5l7")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_crako")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 84.0
+offset_top = 57.0
+offset_right = 560.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "No those buttons are not real, this is just a placeholder image
+Wait a few seconds and game will start"

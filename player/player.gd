@@ -99,7 +99,8 @@ func _throw_bomb():
 		sprite.play("throwing_down")
 		throw_offset = Vector2(0, 9)
 	elif direction == %Up:
-		sprite.play("throwing")
+		throw_offset = Vector2(0, -39)
+		sprite.play("throwing_up")
 	elif direction == %Left:
 		sprite.flip_h = true
 		throw_offset = Vector2(-31, -16)

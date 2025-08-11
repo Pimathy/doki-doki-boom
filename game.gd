@@ -7,7 +7,7 @@ extends Node2D
 const TITLE_SCREEN = preload("res://title/title.tscn")
 const TUTORIAL = preload("res://tutorial/tutorial.tscn")
 const LEVEL_1 = preload("res://level_1/level_1.tscn")
-const LEVEL_2 = null
+const LEVEL_2 = preload("res://level_2/level_2.tscn")
 const LEVEL_3 = null
 const LEVEL_4 = null
 const LEVEL_5 = null
@@ -25,17 +25,18 @@ var lvl5
 var max_time
 
 func _ready():
-	title = TITLE_SCREEN.instantiate()
+	title = LEVEL_2.instantiate()
 	add_child(title)
 	
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
+	#await get_tree().create_timer(5.0).timeout
+	#switch_level()
 	
 
 func switch_level():
 	match current_scene:
 		0:
-			title.queue_free()
+			if title:
+				title.queue_free()
 			tuto = TUTORIAL.instantiate()
 			add_child(tuto)
 		1:
@@ -61,11 +62,11 @@ func switch_level():
 	
 	current_scene += 1
 	
-	if current_scene > 1:
-			# remove_child(lvl5)
+	if current_scene > 2:
 			current_scene = 0
 			lvl1.queue_free()
-			tuto = TUTORIAL.instantiate()
+			title = TITLE_SCREEN.instantiate()
+			add_child(title)
 			
 	$Background.play("background")
 	
@@ -75,6 +76,9 @@ func switch_level():
 		bar.max_value = max_time # Total time for the bar
 		bar.value = max_time # The timer's bar starts at this value
 		time.start()
+	else:
+		await get_tree().create_timer(5.0).timeout
+		switch_level()
 
 func _process(delta):
 	if not time.is_stopped():

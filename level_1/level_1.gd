@@ -46,11 +46,3 @@ func drop_bomb():
 	player.holds_bomb = false
 	player.can_throw = false
 	player.update_animation()
-
-
-func _on_area_2d_2_body_exited(body: Node2D) -> void:
-	pass # Replace with function body.
-
-
-func _on_area_2d_3_body_exited(body: Node2D) -> void:
-	pass # Replace with function body.

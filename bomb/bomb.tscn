@@ -72,6 +72,7 @@ animations = [{
 size = Vector2(10, 10)
 
 [node name="Bomb" type="Area2D"]
+z_index = 25
 script = ExtResource("1_en0bh")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -86,4 +87,3 @@ sprite_frames = SubResource("SpriteFrames_oaxvm")
 shape = SubResource("RectangleShape2D_xd4g4")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_exited" from="." to="." method="_on_body_exited"]
