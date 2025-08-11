@@ -6,6 +6,12 @@ var sender_button2
 @onready var player = $ActiveManager.current_player
 
 func _ready():
+	$Label.visible = false
+	$Label2.visible = false
+	$AudioStreamPlayer.play()
+	get_parent().max_time = 90
+	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
+	
 	for double_buttons in [$Orange, $Blue, $Purple]:
 		double_buttons.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
 		double_buttons.get_node("Door").get_node("AnimatedSprite2D").play("close")
@@ -16,6 +22,7 @@ func _ready():
 		simple_buttons.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
 		simple_buttons.get_node("Door").get_node("AnimatedSprite2D").play("close")
 		simple_buttons.get_node("Button").get_node("AnimatedSprite2D").play("off")
+	
 
 func _on_button_left(body, sender):
 	if sender == sender_button1:
@@ -45,7 +52,10 @@ func check_two_buttons():
 	if not sender_button1.is_on or not sender_button2.is_on:
 		return
 	
+	
 	if sender_button1.get_parent() == sender_button2.get_parent():
+		if sender_button1.get_parent() == get_node("Blue"):
+			$Label2.visible = true
 		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
 		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
 		sender_button1.get_node("AnimatedSprite2D").play("on")

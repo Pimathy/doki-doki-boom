@@ -150,11 +150,10 @@ script = ExtResource("1_e2o6t")
 wait_time = 30.0
 
 [node name="ProgressBar" type="ProgressBar" parent="Time"]
-visible = false
-offset_left = 32.0
-offset_top = 21.0
-offset_right = 288.0
-offset_bottom = 40.0
+offset_left = 427.0
+offset_top = 330.0
+offset_right = 627.0
+offset_bottom = 349.0
 theme_override_constants/outline_size = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_e2o6t")
 theme_override_styles/fill = SubResource("StyleBoxFlat_feb5d")

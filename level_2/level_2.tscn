@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=4 uid="uid://ym7ek6b0esio"]
+[gd_scene load_steps=68 format=4 uid="uid://ym7ek6b0esio"]
 
 [ext_resource type="Script" uid="uid://lrxeam08vfdk" path="res://level_2/level_2.gd" id="1_nd0fu"]
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="2_hs8la"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://d2dufxoy74j5i" path="res://area_2d.gd" id="12_n3u2w"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="13_cjp30"]
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="14_2aad0"]
+[ext_resource type="AudioStream" uid="uid://c18j8v3k3mrd2" path="res://assets/musics/Dokidoki-Boom-Level-Theme.wav" id="15_2aad0"]
+[ext_resource type="PackedScene" uid="uid://0k14bb4vk8nj" path="res://Fire/fire.tscn" id="16_4slv8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3u2w"]
 texture = ExtResource("2_w6h6m")
@@ -408,6 +410,7 @@ size = Vector2(38, 35)
 size = Vector2(20, 24)
 
 [node name="Level2" type="Node2D"]
+process_mode = 1
 script = ExtResource("1_nd0fu")
 metadata/_edit_lock_ = true
 
@@ -627,7 +630,7 @@ position = Vector2(71, 159)
 position = Vector2(128, 256)
 
 [node name="Player3" parent="ActiveManager" instance=ExtResource("8_tktbf")]
-position = Vector2(338, 304)
+position = Vector2(335, 304)
 
 [node name="Player4" parent="ActiveManager" instance=ExtResource("8_tktbf")]
 position = Vector2(304, 159)
@@ -737,6 +740,49 @@ shape = SubResource("RectangleShape2D_4slv8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trashcan/Area2D/StaticBody2D"]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_tvung")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_2aad0")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 117.0
+offset_top = 322.0
+offset_right = 222.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 10
+text = "Press \"E\" to drop the 
+bomb on the ground"
+
+[node name="Fire" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(379, 93)
+
+[node name="Fire2" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(462, 147)
+
+[node name="Fire3" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(463, 113)
+
+[node name="Fire4" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(517, 57)
+
+[node name="Fire5" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(423, 249)
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 465.0
+offset_top = 179.0
+offset_right = 570.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 10
+text = "Don't walk in the fire !
+The bomb will explode sooner"
+horizontal_alignment = 1
+
+[node name="Fire6" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(579, 37)
+
+[node name="Fire7" parent="." instance=ExtResource("16_4slv8")]
+position = Vector2(500, 303)
 
 [connection signal="body_entered" from="Orange/Button2" to="Orange/Button2" method="_on_body_entered"]
 [connection signal="body_exited" from="Orange/Button2" to="Orange/Button2" method="_on_body_exited"]

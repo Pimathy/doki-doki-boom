@@ -9,16 +9,20 @@ func _ready():
 	current_player.holds_bomb = true
 	current_player.sprite.play("down_bomb")
 	
+	current_player.sprite.z_index = 30
+	
 
 ## Switch which character is the active one
 func _set_active_player(player):
 	current_player.is_active_player = false
 	current_player.holds_bomb = false
+	current_player.sprite.z_index = 0
 	
 	current_player = player
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
 	current_player.can_throw = true
+	current_player.sprite.z_index = 30
 	
 
 func _set_animation_player(player):

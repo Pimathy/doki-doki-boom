@@ -95,10 +95,7 @@ func _throw_bomb():
 	if direction:
 		movement_input_disabled = true # makes sure you can't move while the throwing happens
 		sprite.stop()
-		
-	# these make sure the animation is always played in front of the other players to avoid overlaps
-	sprite.z_as_relative = false
-	sprite.set_z_index(26) 
+
 	
 	# Gets the direction you're throwing towards
 	# The direction is the parent node of the throwing zone
@@ -117,9 +114,7 @@ func _throw_bomb():
 		sprite.play("throwing_side")
 	elif direction == %Trashcan: # If the parent is the trashcan node it means it's the end of the level
 		active_manager.play_end()
-		
-	sprite.z_as_relative = true
-	sprite.set_z_index(25)
+	
 	
 
 # when the animation is done you switch characters and you enable the input to be treated again

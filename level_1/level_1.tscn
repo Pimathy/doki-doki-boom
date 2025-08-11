@@ -606,6 +606,7 @@ shape = SubResource("RectangleShape2D_gmj0w")
 
 [node name="Area2D3" type="Area2D" parent="Right"]
 position = Vector2(298, 80)
+script = ExtResource("10_rqqjs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right/Area2D3"]
 shape = SubResource("RectangleShape2D_bx1sm")
@@ -692,6 +693,7 @@ offset_bottom = 16.0
 color = Color(0.819608, 0.286275, 0.286275, 1)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+process_mode = 1
 stream = ExtResource("14_grs0h")
 
 [connection signal="body_entered" from="Orange/Button" to="Orange/Button" method="_on_body_entered"]
@@ -708,6 +710,8 @@ stream = ExtResource("14_grs0h")
 [connection signal="body_exited" from="Right/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Right/Area2D2" to="Right/Area2D2" method="_on_body_entered"]
 [connection signal="body_exited" from="Right/Area2D2" to="." method="_on_area_2d_2_body_exited"]
+[connection signal="body_entered" from="Right/Area2D3" to="Right/Area2D3" method="_on_body_entered"]
+[connection signal="body_exited" from="Right/Area2D3" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Up/Area2D" to="Up/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Up/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Down/Area2D" to="Down/Area2D" method="_on_body_entered"]

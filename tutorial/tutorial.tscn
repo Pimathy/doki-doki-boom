@@ -388,7 +388,6 @@ animation = &"close"
 
 [node name="Bomb" parent="." instance=ExtResource("7_811q2")]
 visible = false
-z_index = 25
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_3e0vf")

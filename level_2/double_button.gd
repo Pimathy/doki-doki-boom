@@ -12,6 +12,8 @@ func _ready() -> void:
 
 ## Checks what enterred and sends a signal if what enterred is the player or the bomb 
 func _on_body_entered(body: Node2D) -> void:	
+	if get_parent() == get_parent().get_parent().get_node("Blue"):
+		get_parent().get_parent().get_node("Label").visible = true
 	if not is_on and body == %ActiveManager.current_player or body == get_parent().get_parent().get_node("Bomb"):
 		emit_signal("button_pressed", body, self)
 		$AnimatedSprite2D.play("on")

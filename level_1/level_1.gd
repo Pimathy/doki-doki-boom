@@ -4,13 +4,12 @@ extends Node2D
 
 func _ready():
 	$AudioStreamPlayer.play()
-	get_parent().max_time = 40
+	get_parent().max_time = 60
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	for obstacle in [$Orange, $Red, $Blue, $Green]:
 		obstacle.get_node("Door").get_node("AnimatedSprite2D").play("close")
 		obstacle.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
 		obstacle.get_node("Button").get_node("AnimatedSprite2D").play("off")
-	return
 
 func _on_button_pressed(body, sender):
 	sender.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
