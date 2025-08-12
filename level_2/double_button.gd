@@ -18,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 		emit_signal("button_pressed", body, self)
 		$AnimatedSprite2D.play("on")
 		is_on = true
+		$AudioStreamPlayer.play()
 
 func _on_body_exited(body: Node2D) -> void:
 	var bomb = get_parent().get_parent().get_node("Bomb")

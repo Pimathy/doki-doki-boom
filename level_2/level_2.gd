@@ -56,6 +56,7 @@ func check_two_buttons():
 	if sender_button1.get_parent() == sender_button2.get_parent():
 		if sender_button1.get_parent() == get_node("Blue"):
 			$Label2.visible = true
+		sender_button1.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
 		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
 		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
 		sender_button1.get_node("AnimatedSprite2D").play("on")
@@ -67,9 +68,14 @@ func check_two_buttons():
 	
 	
 func _on_simple_button_pressed(body, sender):
+	sender.get_node("AnimatedSprite2D").play("on")
+	if not sender.already_pressed:
+		sender.get_node("AudioStreamPlayer").play()
+	await get_tree().create_timer(0.5).timeout
+	if not sender.already_pressed:
+		sender.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
 	sender.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
 	sender.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
-	sender.get_node("AnimatedSprite2D").play("on")
 	
 func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player

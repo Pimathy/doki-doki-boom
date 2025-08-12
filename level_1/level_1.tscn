@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=4 uid="uid://b1tv3ypjf83mg"]
+[gd_scene load_steps=71 format=4 uid="uid://b1tv3ypjf83mg"]
 
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kw4bk"]
 [ext_resource type="Script" uid="uid://b20y1mkbvc8c6" path="res://level_1/level_1.gd" id="1_u1mx0"]
@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="3_kw4bk"]
 [ext_resource type="Texture2D" uid="uid://bf7xld3loosgw" path="res://assets/Door_Open_Sprite.png" id="4_10lpg"]
 [ext_resource type="Script" uid="uid://b7qujajfmbxs5" path="res://level_1/button.gd" id="6_kwhby"]
+[ext_resource type="AudioStream" uid="uid://cii6wvnoekjxk" path="res://assets/sfx/Door Open sfx.wav" id="7_6e674"]
 [ext_resource type="Script" uid="uid://rd0bhebh21t4" path="res://player/active_manager.gd" id="8_ifsuo"]
+[ext_resource type="AudioStream" uid="uid://cd11is7wjhqn4" path="res://assets/sfx/pressure plate sfx.wav" id="9_qi5g4"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="9_vrrqt"]
 [ext_resource type="Script" uid="uid://d2dufxoy74j5i" path="res://area_2d.gd" id="10_rqqjs"]
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="11_6qdp0"]
@@ -407,6 +409,9 @@ metadata/_edit_lock_ = true
 shape = SubResource("RectangleShape2D_ifsuo")
 metadata/_edit_lock_ = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Orange/Door"]
+stream = ExtResource("7_6e674")
+
 [node name="Button" type="Area2D" parent="Orange"]
 script = ExtResource("6_kwhby")
 metadata/_edit_lock_ = true
@@ -419,6 +424,9 @@ animation = &"off"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Orange/Button"]
 position = Vector2(450, 276)
 shape = SubResource("RectangleShape2D_rqqjs")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Orange/Button"]
+stream = ExtResource("9_qi5g4")
 
 [node name="Red" type="Node" parent="."]
 
@@ -451,6 +459,9 @@ metadata/_edit_lock_ = true
 shape = SubResource("RectangleShape2D_kc2v0")
 metadata/_edit_lock_ = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Red/Door"]
+stream = ExtResource("7_6e674")
+
 [node name="Button" type="Area2D" parent="Red"]
 position = Vector2(64, 265)
 script = ExtResource("6_kwhby")
@@ -461,6 +472,9 @@ animation = &"off"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Red/Button"]
 shape = SubResource("RectangleShape2D_r8kyd")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Red/Button"]
+stream = ExtResource("9_qi5g4")
 
 [node name="Blue" type="Node" parent="."]
 
@@ -476,6 +490,9 @@ metadata/_edit_lock_ = true
 shape = SubResource("RectangleShape2D_6qdp0")
 metadata/_edit_lock_ = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Door"]
+stream = ExtResource("7_6e674")
+
 [node name="Button" type="Area2D" parent="Blue"]
 position = Vector2(506, 87)
 script = ExtResource("6_kwhby")
@@ -490,6 +507,9 @@ metadata/_edit_lock_ = true
 shape = SubResource("RectangleShape2D_c3k6u")
 metadata/_edit_lock_ = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Button"]
+stream = ExtResource("9_qi5g4")
+
 [node name="Green" type="Node" parent="."]
 
 [node name="Door" type="StaticBody2D" parent="Green"]
@@ -501,6 +521,9 @@ animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Green/Door"]
 shape = SubResource("RectangleShape2D_28rm5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Green/Door"]
+stream = ExtResource("7_6e674")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Green"]
 position = Vector2(241, 103)
@@ -524,6 +547,9 @@ animation = &"on"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Green/Button"]
 shape = SubResource("RectangleShape2D_grs0h")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Green/Button"]
+stream = ExtResource("9_qi5g4")
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true

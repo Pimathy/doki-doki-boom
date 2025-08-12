@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=4 uid="uid://ym7ek6b0esio"]
+[gd_scene load_steps=70 format=4 uid="uid://ym7ek6b0esio"]
 
 [ext_resource type="Script" uid="uid://lrxeam08vfdk" path="res://level_2/level_2.gd" id="1_nd0fu"]
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="2_hs8la"]
@@ -8,9 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://08tqjf53mryd" path="res://assets/buttons.png" id="4_7wblf"]
 [ext_resource type="Script" uid="uid://d0n1jia0rrl4x" path="res://level_2/double_button.gd" id="4_wgdog"]
 [ext_resource type="PackedScene" uid="uid://keaon8jg4vhr" path="res://bomb/bomb.tscn" id="6_wgdog"]
+[ext_resource type="AudioStream" uid="uid://cii6wvnoekjxk" path="res://assets/sfx/Door Open sfx.wav" id="7_0s0te"]
 [ext_resource type="Script" uid="uid://rd0bhebh21t4" path="res://player/active_manager.gd" id="7_smeo2"]
 [ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="8_tktbf"]
 [ext_resource type="Script" uid="uid://bh4vm2dvvu1xx" path="res://level_2/button.gd" id="9_r8tqj"]
+[ext_resource type="AudioStream" uid="uid://cd11is7wjhqn4" path="res://assets/sfx/pressure plate sfx.wav" id="9_tvung"]
 [ext_resource type="Script" uid="uid://d2dufxoy74j5i" path="res://area_2d.gd" id="12_n3u2w"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="13_cjp30"]
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="14_2aad0"]
@@ -435,6 +437,9 @@ animation = &"close"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Orange/Door"]
 shape = SubResource("RectangleShape2D_n3u2w")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Orange/Door"]
+stream = ExtResource("7_0s0te")
+
 [node name="StaticBody2D" type="StaticBody2D" parent="Orange"]
 position = Vector2(389, 246)
 
@@ -464,6 +469,9 @@ animation = &"off"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Orange/Button2"]
 shape = SubResource("RectangleShape2D_w6h6m")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Orange/Button2"]
+stream = ExtResource("9_tvung")
+
 [node name="Button1" type="Area2D" parent="Orange"]
 position = Vector2(71, 44)
 script = ExtResource("4_wgdog")
@@ -474,6 +482,9 @@ animation = &"off"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Orange/Button1"]
 shape = SubResource("RectangleShape2D_w6h6m")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Orange/Button1"]
+stream = ExtResource("9_tvung")
 
 [node name="Green" type="Node" parent="."]
 
@@ -489,6 +500,9 @@ animation = &"off"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Green/Button"]
 shape = SubResource("RectangleShape2D_2aad0")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Green/Button"]
+stream = ExtResource("9_tvung")
+
 [node name="Door" type="StaticBody2D" parent="Green"]
 position = Vector2(248, 31)
 
@@ -500,6 +514,9 @@ animation = &"open"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Green/Door"]
 position = Vector2(-6, 0)
 shape = SubResource("RectangleShape2D_7qo8s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Green/Door"]
+stream = ExtResource("9_tvung")
 
 [node name="Blue" type="Node" parent="."]
 
@@ -513,6 +530,9 @@ animation = &"close"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blue/Door"]
 shape = SubResource("RectangleShape2D_7wblf")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Door"]
+stream = ExtResource("9_tvung")
+
 [node name="Button1" type="Area2D" parent="Blue"]
 position = Vector2(83, 296)
 script = ExtResource("4_wgdog")
@@ -524,6 +544,9 @@ animation = &"off"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blue/Button1"]
 shape = SubResource("RectangleShape2D_th2oh")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Button1"]
+stream = ExtResource("9_tvung")
+
 [node name="Button2" type="Area2D" parent="Blue"]
 position = Vector2(185, 296)
 script = ExtResource("4_wgdog")
@@ -534,6 +557,9 @@ animation = &"off"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blue/Button2"]
 shape = SubResource("RectangleShape2D_th2oh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Button2"]
+stream = ExtResource("9_tvung")
 
 [node name="Red" type="Node" parent="."]
 
@@ -548,6 +574,9 @@ animation = &"off"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Red/Button"]
 shape = SubResource("RectangleShape2D_r8tqj")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Red/Button"]
+stream = ExtResource("9_tvung")
+
 [node name="Door" type="StaticBody2D" parent="Red"]
 position = Vector2(351, 159)
 
@@ -557,6 +586,9 @@ animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Red/Door"]
 shape = SubResource("RectangleShape2D_38igl")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Red/Door"]
+stream = ExtResource("9_tvung")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Red"]
 position = Vector2(351, 135)
@@ -584,6 +616,9 @@ animation = &"on"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Purple/Button1"]
 shape = SubResource("RectangleShape2D_enmhl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Purple/Button1"]
+stream = ExtResource("9_tvung")
+
 [node name="Button2" type="Area2D" parent="Purple"]
 position = Vector2(594, 147)
 script = ExtResource("4_wgdog")
@@ -595,6 +630,9 @@ animation = &"on"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Purple/Button2"]
 shape = SubResource("RectangleShape2D_enmhl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Purple/Button2"]
+stream = ExtResource("9_tvung")
+
 [node name="Door" type="StaticBody2D" parent="Purple"]
 position = Vector2(207, 31)
 
@@ -604,6 +642,9 @@ animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Purple/Door"]
 shape = SubResource("RectangleShape2D_60eof")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Purple/Door"]
+stream = ExtResource("9_tvung")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Purple"]
 position = Vector2(207, 7)

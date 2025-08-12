@@ -1,4 +1,4 @@
-[gd_scene load_steps=112 format=3 uid="uid://johqtjkra235"]
+[gd_scene load_steps=117 format=3 uid="uid://johqtjkra235"]
 
 [ext_resource type="Script" uid="uid://5fg68ib70w5w" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://d06erd7h2r2p1" path="res://assets/animations/Running_Down.png" id="2_qjkh3"]
@@ -15,6 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://b4iwfqq4l3hi7" path="res://assets/animations/Throwing_Side.png" id="12_kb6p2"]
 [ext_resource type="Texture2D" uid="uid://b1q7coy7bp0i6" path="res://assets/animations/Throwing_Upp.png" id="13_wodsf"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="13_yllr7"]
+[ext_resource type="AudioStream" uid="uid://8sijf5ntruwj" path="res://assets/sfx/Throw Bomb SFX.wav" id="16_tqiix"]
+[ext_resource type="AudioStream" uid="uid://cxcpo4e05dtjd" path="res://assets/sfx/Moving SFX.wav" id="17_e7oew"]
+[ext_resource type="AudioStream" uid="uid://7n4t7ot1vpmf" path="res://assets/sfx/Put Bomb in Trashcan SFX.wav" id="18_e7oew"]
+[ext_resource type="AudioStream" uid="uid://dxqtg8u737ysy" path="res://assets/sfx/Place Down Bomb Sfx.wav" id="19_c35mf"]
+[ext_resource type="AudioStream" uid="uid://sp404c3paoq6" path="res://assets/sfx/Hurt SFX.wav" id="20_65viv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tqiix"]
 atlas = ExtResource("2_qjkh3")
@@ -766,5 +771,20 @@ animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_wodsf")
+
+[node name="Throw" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_tqiix")
+
+[node name="Walk" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_e7oew")
+
+[node name="Trashcan" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_e7oew")
+
+[node name="Drop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_c35mf")
+
+[node name="Hurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_65viv")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

@@ -32,6 +32,8 @@ func _physics_process(delta):
 	
 	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
 		update_animation()
+		if not $Walk.playing:
+			$Walk.play()
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
 		
@@ -52,9 +54,11 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
 		can_throw = false
 		holds_bomb = false
+		$Drop.play()
 		get_parent().get_parent().drop_bomb()
 		
 	if Input.is_action_just_pressed("throw") and is_active_player and holds_bomb and can_throw and not movement_input_disabled:
+		$Walk.stop()
 		can_throw = false
 		holds_bomb = false
 		_throw_bomb()
@@ -76,6 +80,7 @@ func update_animation():
 				sprite.play("up_bomb")
 		else: # If you don't move
 			if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
+				$Walk.stop()
 				sprite.stop()
 	else:	
 		if horizontal_direction != 0: # Moving left or right
@@ -92,6 +97,7 @@ func update_animation():
 				sprite.play("up")
 		
 		if vertical_direction == 0 and horizontal_direction == 0:
+			$Walk.stop()
 			sprite.play("idle")
 
 
@@ -102,23 +108,27 @@ func _throw_bomb():
 		movement_input_disabled = true # makes sure you can't move while the throwing happens
 		sprite.stop()
 
-	
 	# Gets the direction you're throwing towards
 	# The direction is the parent node of the throwing zone
 	if direction == %Down:
 		sprite.play("throwing_down")
 		throw_offset = Vector2(0, 9)
+		$Throw.play()
 	elif direction == %Up:
 		throw_offset = Vector2(0, -39)
 		sprite.play("throwing_up")
+		$Throw.play()
 	elif direction == %Left:
 		sprite.flip_h = true
 		throw_offset = Vector2(-31, -16)
 		sprite.play("throwing_side")
+		$Throw.play()
 	elif direction == %Right:
 		throw_offset = Vector2(31, -16)
 		sprite.play("throwing_side")
+		$Throw.play()
 	elif direction == %Trashcan: # If the parent is the trashcan node it means it's the end of the level
+		$Trashcan.play()
 		active_manager.play_end()
 	
 	

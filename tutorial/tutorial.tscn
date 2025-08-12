@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=4 uid="uid://um3mbmjam38p"]
+[gd_scene load_steps=42 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Script" uid="uid://brvv4p1rt2egt" path="res://tutorial/tutorial.gd" id="1_ridmi"]
@@ -12,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="7_nrgr8"]
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="8_rcm07"]
 [ext_resource type="Texture2D" uid="uid://bf7xld3loosgw" path="res://assets/Door_Open_Sprite.png" id="9_t57g5"]
+[ext_resource type="AudioStream" uid="uid://cii6wvnoekjxk" path="res://assets/sfx/Door Open sfx.wav" id="12_nrgr8"]
 [ext_resource type="AudioStream" uid="uid://cq3vbhkfnsc5x" path="res://assets/musics/Dokibird-tutorial-Level.wav" id="13_3e0vf"]
+[ext_resource type="AudioStream" uid="uid://cd11is7wjhqn4" path="res://assets/sfx/pressure plate sfx.wav" id="14_00b0i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_burua"]
 texture = ExtResource("1_kcami")
@@ -387,6 +389,9 @@ shape = SubResource("RectangleShape2D_811q2")
 sprite_frames = SubResource("SpriteFrames_e8ato")
 animation = &"close"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Door"]
+stream = ExtResource("12_nrgr8")
+
 [node name="Bomb" parent="." instance=ExtResource("7_811q2")]
 visible = false
 
@@ -404,6 +409,9 @@ animation = &"off"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Button"]
 shape = SubResource("RectangleShape2D_p47bv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button"]
+stream = ExtResource("14_00b0i")
 
 [node name="Label" type="Label" parent="."]
 visible = false

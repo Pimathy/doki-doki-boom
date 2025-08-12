@@ -18,6 +18,7 @@ func _set_active_player(player):
 	current_player.holds_bomb = false
 	current_player.can_throw = false
 	current_player.sprite.z_index = 0
+	current_player.get_node("Walk").stop()
 	
 	current_player = player
 	current_player.is_active_player = true

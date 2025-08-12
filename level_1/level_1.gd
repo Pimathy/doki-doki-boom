@@ -12,9 +12,14 @@ func _ready():
 		obstacle.get_node("Button").get_node("AnimatedSprite2D").play("off")
 
 func _on_button_pressed(body, sender):
+	sender.get_node("AnimatedSprite2D").play("on")
+	if not sender.already_pressed:
+		sender.get_node("AudioStreamPlayer").play()
+	await get_tree().create_timer(0.5).timeout
+	if not sender.already_pressed:
+		sender.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
 	sender.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
 	sender.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
-	sender.get_node("AnimatedSprite2D").play("on")
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:

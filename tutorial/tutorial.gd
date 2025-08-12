@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var player = $ActiveManager.current_player
+var door_open = false
 
 func _ready():
 	get_parent().max_time = 40 # Sets the timer for this level
@@ -18,9 +19,14 @@ func get_bomb():
 
 ## when the player steps on the button, the door opens
 func _on_button_body_entered(body: Node2D) -> void:
-	$Button/AnimatedSprite2D.play("on")
-	$Door/AnimatedSprite2D.play("open")
-	$Door/CollisionShape2D.set_deferred("disabled", true)
+	if not door_open:
+		$Button/AnimatedSprite2D.play("on")
+		$Button/AudioStreamPlayer.play()
+		await get_tree().create_timer(0.5).timeout
+		$Door/AnimatedSprite2D.play("open")
+		$Door/CollisionShape2D.set_deferred("disabled", true)
+		$Door/AudioStreamPlayer.play()
+		door_open = true
 
 ## When the player enters a throwing zone
 func _on_character_entered(body: Node2D, sender: Area2D) -> void:
