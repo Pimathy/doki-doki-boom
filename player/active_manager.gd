@@ -9,7 +9,7 @@ func _ready():
 	current_player.holds_bomb = true
 	current_player.sprite.play("down_bomb")
 	
-	current_player.sprite.z_index = 30
+	current_player.sprite.z_index = 26
 	
 
 ## Switch which character is the active one

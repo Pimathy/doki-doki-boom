@@ -8,7 +8,7 @@ const TITLE_SCREEN = preload("res://title/title.tscn")
 const TUTORIAL = preload("res://tutorial/tutorial.tscn")
 const LEVEL_1 = preload("res://level_1/level_1.tscn")
 const LEVEL_2 = preload("res://level_2/level_2.tscn")
-const LEVEL_3 = null
+const LEVEL_3 = preload("res://level_3/level_3.tscn")
 const LEVEL_4 = null
 const LEVEL_5 = null
 
@@ -28,14 +28,8 @@ func _ready():
 	print("ready")
 	#bar.visible = false
 	
-	title = LEVEL_2.instantiate()
+	title = LEVEL_3.instantiate()
 	add_child(title)
-	
-	bar.visible = true
-	time.wait_time = max_time # The timer's total time that's going to be counted down
-	bar.max_value = max_time # Total time for the bar
-	bar.value = max_time # The timer's bar starts at this value
-	time.start()
 	
 	#await get_tree().create_timer(5.0).timeout
 	#switch_level()

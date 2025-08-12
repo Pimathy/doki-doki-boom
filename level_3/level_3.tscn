@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://0wtmcryxk0v4"]
+
+[ext_resource type="Script" uid="uid://rd0bhebh21t4" path="res://player/active_manager.gd" id="1_igcmi"]
+[ext_resource type="PackedScene" uid="uid://johqtjkra235" path="res://player/player.tscn" id="2_dsovv"]
+[ext_resource type="PackedScene" uid="uid://vo0wx4271c8l" path="res://danger_zone/danger_zone.tscn" id="3_ittb1"]
+
+[node name="Level3" type="Node2D"]
+
+[node name="ActiveManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_igcmi")
+
+[node name="Player1" parent="ActiveManager" instance=ExtResource("2_dsovv")]
+z_index = 0
+position = Vector2(25, 17)
+
+[node name="DangerZone" parent="." instance=ExtResource("3_ittb1")]
+position = Vector2(93, 31)
