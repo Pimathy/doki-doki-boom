@@ -387,7 +387,7 @@ shape = SubResource("RectangleShape2D_811q2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Door"]
 sprite_frames = SubResource("SpriteFrames_e8ato")
-animation = &"close"
+animation = &"open"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Door"]
 stream = ExtResource("12_nrgr8")

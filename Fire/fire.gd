@@ -8,5 +8,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.get_node("Hurt").playing:
 		body.get_node("Hurt").play()
 	await get_tree().create_timer(1.0).timeout
+	body.get_node("Hurt").stop()
 	if overlaps_body(body) and get_parent().get_parent().time.time_left >= 0.0:
 		_on_body_entered(body)
