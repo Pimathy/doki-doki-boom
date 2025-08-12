@@ -9,7 +9,7 @@ func _ready():
 	$Label.visible = false
 	$Label2.visible = false
 	$AudioStreamPlayer.play()
-	get_parent().max_time = 80
+	get_parent().max_time = 120
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	
 	for double_buttons in [$Orange, $Blue, $Purple]:

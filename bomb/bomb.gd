@@ -18,8 +18,10 @@ func _on_body_entered(body: Node2D) -> void:
 	player = %ActiveManager.current_player
 	if body == player: # Makes sure the player is the one picking it up so that it doesn't interact with the floor
 		if first_time_pickup:
-			await get_tree().create_timer(1.0).timeout # Allows for a short cooldown to not pick up the bomb as soon as it's down
 			first_time_pickup = false
+			await get_tree().create_timer(1.0).timeout # Allows for a short cooldown to not pick up the bomb as soon as it's down
+			if overlaps_body(body):
+				_on_body_entered(body)
 		else :
 			emit_signal("character_entered_bomb", body, self)
 			first_time_pickup = true

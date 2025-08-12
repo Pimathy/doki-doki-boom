@@ -748,7 +748,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgyib"]
-size = Vector2(22, 23)
+size = Vector2(20, 21)
 
 [node name="Player" type="CharacterBody2D"]
 z_index = 25
@@ -762,10 +762,10 @@ texture = ExtResource("13_yllr7")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.94, 1)
 sprite_frames = SubResource("SpriteFrames_boad6")
-animation = &"left_bomb"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 0.5)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_rgyib")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

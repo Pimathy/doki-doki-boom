@@ -44,7 +44,6 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
 	if sender.overlaps_body(body) and not player.holds_bomb:
 		player.holds_bomb = true
-		player.can_throw = false
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
 		player.update_animation()

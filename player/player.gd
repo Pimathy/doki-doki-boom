@@ -19,7 +19,7 @@ var vertical_direction = 0
 @export var acceleration = 0.8
 
 func _ready():
-	holds_bomb = true
+	holds_bomb = false
 	can_throw = false
 	sprite.play("down")
 	var level = get_parent().get_parent()
@@ -38,7 +38,7 @@ func _physics_process(delta):
 		velocity.x = lerp(velocity.x, horizontal_direction * speed * inversed_controls, acceleration)		
 		velocity.y = lerp(velocity.y, vertical_direction * (speed-20) * inversed_controls, acceleration)
 		
-		# Diagonal speed not twice as fast
+		# Try to fix diagonal speed
 		if velocity.length() > 0: 
 			velocity.normalized()
 		
@@ -50,9 +50,13 @@ func _physics_process(delta):
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
+		can_throw = false
+		holds_bomb = false
 		get_parent().get_parent().drop_bomb()
 		
 	if Input.is_action_just_pressed("throw") and is_active_player and holds_bomb and can_throw and not movement_input_disabled:
+		can_throw = false
+		holds_bomb = false
 		_throw_bomb()
 
 func update_animation():
