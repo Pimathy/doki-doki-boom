@@ -26,12 +26,19 @@ var max_time
 
 func _ready():
 	print("ready")
-	bar.visible = false
-	title = TITLE_SCREEN.instantiate()
+	#bar.visible = false
+	
+	title = LEVEL_2.instantiate()
 	add_child(title)
 	
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
+	bar.visible = true
+	time.wait_time = max_time # The timer's total time that's going to be counted down
+	bar.max_value = max_time # Total time for the bar
+	bar.value = max_time # The timer's bar starts at this value
+	time.start()
+	
+	#await get_tree().create_timer(5.0).timeout
+	#switch_level()
 	
 
 func switch_level():

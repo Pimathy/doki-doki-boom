@@ -42,19 +42,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2fdqi"]
 size = Vector2(26, 28)
 
-[node name="Fire" type="Node2D"]
+[node name="Fire" type="Area2D"]
 script = ExtResource("1_1v20w")
 
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 120
 sprite_frames = SubResource("SpriteFrames_3a23p")
 animation = &"fire"
 frame = 1
 frame_progress = 0.666556
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_2fdqi")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
