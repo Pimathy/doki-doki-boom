@@ -1,7 +1,7 @@
 [gd_scene load_steps=24 format=3 uid="uid://c16w6xlxckv3b"]
 
-[ext_resource type="Script" uid="uid://d1y0v3v650jgc" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://c8co3evr0gnq4" path="res://assets/animations/Background.png" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
 [ext_resource type="AudioStream" uid="uid://di6bdotbnbjqt" path="res://assets/musics/Dokidoki Boom - Gameover.wav" id="2_feb5d"]
 [ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
 

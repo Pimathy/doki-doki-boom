@@ -98,19 +98,37 @@ func update_animation():
 				if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
 					$Walk.stop()
 					sprite.stop()
+	
 	else:	
-		if horizontal_direction != 0: # Moving left or right
-			if horizontal_direction < 0:
-				sprite.flip_h = true
-				sprite.play("side")
-			else:
-				sprite.flip_h = false
-				sprite.play("side")
-		elif vertical_direction != 0: # Moving up and down
-			if vertical_direction > 0:
-				sprite.play("down")
-			else:
-				sprite.play("up")
+		if inversed_controls == -1:
+			if horizontal_direction != 0: # Moving left or right
+				if horizontal_direction < 0:
+					sprite.flip_h = false
+					sprite.play("side")
+				else:
+					sprite.flip_h = true
+					sprite.play("side")
+			elif vertical_direction != 0: # Moving up and down
+			
+				if vertical_direction > 0:
+					sprite.play("up")
+				else:
+					sprite.play("down")
+		else:
+			if horizontal_direction != 0: # Moving left or right
+				if horizontal_direction < 0:
+					sprite.flip_h = true
+					sprite.play("side")
+				else:
+					sprite.flip_h = false
+					sprite.play("side")
+			elif vertical_direction != 0: # Moving up and down
+			
+				if vertical_direction > 0:
+					sprite.play("down")
+				else:
+					sprite.play("up")
+			
 		
 		if vertical_direction == 0 and horizontal_direction == 0:
 			$Walk.stop()

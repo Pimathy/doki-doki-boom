@@ -20,11 +20,17 @@ func _set_active_player(player):
 	current_player.sprite.z_index = 0
 	current_player.get_node("Walk").stop()
 	
+	var inversed = (current_player.inversed_controls == -1)
+	if inversed:
+		current_player.inversed_controls = 1
+	
 	current_player = player
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
 	current_player.can_throw = true
 	current_player.sprite.z_index = 30
+	if inversed:
+		current_player.inversed_controls = -1
 	
 
 func _set_animation_player(player):
