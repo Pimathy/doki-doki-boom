@@ -1,8 +1,8 @@
 [gd_scene load_steps=47 format=3 uid="uid://vo0wx4271c8l"]
 
-[ext_resource type="Script" uid="uid://dtbedkjl13mrp" path="res://danger_zone/danger_zone.gd" id="1_r83sg"]
-[ext_resource type="Texture2D" uid="uid://bops3si7xtrys" path="res://assets/animations/danger_zone.png" id="2_e2oa8"]
-[ext_resource type="AudioStream" uid="uid://ce6aa68oi76qs" path="res://assets/sfx/Explosion.wav" id="3_e2oa8"]
+[ext_resource type="Script" uid="uid://6du7irdh2fiq" path="res://danger_zone/danger_zone.gd" id="1_r83sg"]
+[ext_resource type="Texture2D" uid="uid://bmhpprbq1hqeu" path="res://assets/animations/danger_zone.png" id="2_e2oa8"]
+[ext_resource type="AudioStream" uid="uid://4gnb4cheg5sw" path="res://assets/sfx/Explosion.wav" id="3_e2oa8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vvug"]
 atlas = ExtResource("2_e2oa8")
@@ -313,6 +313,8 @@ script = ExtResource("1_r83sg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_f1cnf")
 animation = &"kaboom"
+frame = 12
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_ijrce")
@@ -325,4 +327,4 @@ stream = ExtResource("3_e2oa8")
 volume_db = -12.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_time_timeout"]
