@@ -1,7 +1,8 @@
-[gd_scene load_steps=46 format=3 uid="uid://vo0wx4271c8l"]
+[gd_scene load_steps=47 format=3 uid="uid://vo0wx4271c8l"]
 
 [ext_resource type="Script" uid="uid://dtbedkjl13mrp" path="res://danger_zone/danger_zone.gd" id="1_r83sg"]
 [ext_resource type="Texture2D" uid="uid://bops3si7xtrys" path="res://assets/animations/danger_zone.png" id="2_e2oa8"]
+[ext_resource type="AudioStream" uid="uid://ce6aa68oi76qs" path="res://assets/sfx/Explosion.wav" id="3_e2oa8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vvug"]
 atlas = ExtResource("2_e2oa8")
@@ -300,7 +301,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"kaboom",
-"speed": 5.0
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijrce"]
@@ -318,6 +319,9 @@ shape = SubResource("RectangleShape2D_ijrce")
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 5.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_e2oa8")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

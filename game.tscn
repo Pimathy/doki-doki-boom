@@ -1,7 +1,9 @@
-[gd_scene load_steps=22 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=24 format=3 uid="uid://c16w6xlxckv3b"]
 
 [ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
+[ext_resource type="AudioStream" uid="uid://di6bdotbnbjqt" path="res://assets/musics/Dokidoki Boom - Gameover.wav" id="2_feb5d"]
+[ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -179,11 +181,33 @@ text = "This is just a placeholder screen
 There is no win for now, just a game over when timer  ends 
 If you wait a few seconds the next level should start"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver"]
+stream = ExtResource("2_feb5d")
+
 [node name="Background" type="AnimatedSprite2D" parent="."]
 process_mode = 1
 position = Vector2(320, 180)
 sprite_frames = SubResource("SpriteFrames_feb5d")
 animation = &"background"
 metadata/_edit_lock_ = true
+
+[node name="Victory" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Victory"]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.729412)
+
+[node name="Label" type="Label" parent="Victory"]
+offset_left = 92.0
+offset_top = 144.0
+offset_right = 585.0
+offset_bottom = 219.0
+text = "This is a placeholder victory screen
+If you wait a few seconds the next level should start"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory"]
+stream = ExtResource("4_fc0e3")
 
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]

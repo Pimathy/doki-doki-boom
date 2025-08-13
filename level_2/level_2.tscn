@@ -759,11 +759,11 @@ shape = SubResource("RectangleShape2D_cjp30")
 unique_name_in_owner = true
 
 [node name="Area2D" type="Area2D" parent="Trashcan"]
-position = Vector2(272, 16)
+position = Vector2(271, 21)
 script = ExtResource("12_n3u2w")
 
 [node name="Sprite2D" type="Sprite2D" parent="Trashcan/Area2D"]
-position = Vector2(7.62939e-06, 14)
+position = Vector2(-0.999992, 13)
 scale = Vector2(1.3125, 1)
 texture = ExtResource("13_cjp30")
 
@@ -783,6 +783,7 @@ shape = SubResource("RectangleShape2D_tvung")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_2aad0")
+volume_db = -6.0
 
 [node name="Label" type="Label" parent="."]
 offset_left = 117.0

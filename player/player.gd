@@ -32,7 +32,7 @@ func _physics_process(delta):
 	
 	if is_active_player and not movement_input_disabled and not Input.is_action_just_pressed("throw"):
 		update_animation()
-		if not $Walk.playing:
+		if not $Walk.playing and (Input.is_action_just_pressed("down") or Input.is_action_just_pressed("up") or Input.is_action_just_pressed("right") or Input.is_action_just_pressed("left")):
 			$Walk.play()
 		horizontal_direction = Input.get_axis("left", "right")
 		vertical_direction = Input.get_axis("up", "down")
@@ -54,6 +54,7 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
 		can_throw = false
 		holds_bomb = false
+		$Walk.stop()
 		$Drop.play()
 		get_parent().get_parent().drop_bomb()
 		
@@ -68,20 +69,36 @@ func update_animation():
 		if sprite.flip_h: # Disables the flip that happens when you pick up the bomb
 			sprite.flip_h = false
 		
-		if horizontal_direction != 0: # Moving left or right
-			if horizontal_direction < 0:
-				sprite.play("left_bomb")
-			else:
-				sprite.play("right_bomb")
-		elif vertical_direction != 0: # Moving up and down
-			if vertical_direction > 0:
-				sprite.play("down_bomb")
-			else:
-				sprite.play("up_bomb")
-		else: # If you don't move
-			if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
-				$Walk.stop()
-				sprite.stop()
+		if inversed_controls == -1:
+			if horizontal_direction != 0: # Moving left or right
+				if horizontal_direction < 0:
+					sprite.play("right_bomb")
+				else:
+					sprite.play("left_bomb")
+			elif vertical_direction != 0: # Moving up and down
+				if vertical_direction > 0:
+					sprite.play("up_bomb")
+				else:
+					sprite.play("down_bomb")
+			else: # If you don't move
+				if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
+					$Walk.stop()
+					sprite.stop()
+		else:
+			if horizontal_direction != 0: # Moving left or right
+				if horizontal_direction < 0:
+					sprite.play("left_bomb")
+				else:
+					sprite.play("right_bomb")
+			elif vertical_direction != 0: # Moving up and down
+				if vertical_direction > 0:
+					sprite.play("down_bomb")
+				else:
+					sprite.play("up_bomb")
+			else: # If you don't move
+				if sprite.animation in ["down_bomb", "up_bomb", "left_bomb", "right_bomb"]:
+					$Walk.stop()
+					sprite.stop()
 	else:	
 		if horizontal_direction != 0: # Moving left or right
 			if horizontal_direction < 0:
@@ -142,3 +159,10 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		active_manager.get_closest_character() 
 	
 	return
+
+
+func _on_trashcan_finished() -> void:
+	print(get_parent().get_parent().get_parent())
+	# I'm sorry for this monstrosity
+	get_parent().get_parent().get_parent().get_node("Victory").get_node("AudioStreamPlayer").play()
+	get_tree().paused = true

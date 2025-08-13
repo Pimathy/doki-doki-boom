@@ -28,8 +28,14 @@ func _ready():
 	print("ready")
 	#bar.visible = false
 	
-	title = LEVEL_3.instantiate()
+	title = LEVEL_2.instantiate()
 	add_child(title)
+	
+	bar.visible = true
+	time.wait_time = max_time # The timer's total time that's going to be counted down
+	bar.max_value = max_time # Total time for the bar
+	bar.value = max_time # The timer's bar starts at this value
+	time.start()
 	
 	#await get_tree().create_timer(5.0).timeout
 	#switch_level()
@@ -50,10 +56,10 @@ func switch_level():
 			remove_child(lvl1)
 			lvl2 = LEVEL_2.instantiate()
 			add_child(lvl2)
-		#3:
-			#remove_child(lvl2)
-			#lvl3 = LEVEL_3.instantiate()
-			#add_child(lvl3)
+		3:
+			remove_child(lvl2)
+			lvl3 = LEVEL_3.instantiate()
+			add_child(lvl3)
 		#4:
 			#remove_child(lvl3)
 			#lvl4 = LEVEL_4.instantiate()
@@ -102,20 +108,23 @@ func _on_timer_timeout() -> void:
 			lvl1.get_node("AudioStreamPlayer").stop()
 		2:
 			lvl2.get_node("AudioStreamPlayer").stop()
-		#3:
-			#lvl3.get_node("AudioStreamPlayer").stop()
+		3:
+			lvl3.get_node("AudioStreamPlayer").stop()
 		#4:
 			#lvl4.get_node("AudioStreamPlayer").stop()
 		#5:
 			#lvl5.get_node("AudioStreamPlayer").stop()
 	
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
-	$GameOver.visible = false
-	get_tree().paused = false
+	#await get_tree().create_timer(5.0).timeout
+	#switch_level()
+	#$GameOver.visible = false
+	#get_tree().paused = false
 
 func remove_time(seconds):
 	if time.time_left > seconds :
 		time.start(time.time_left - seconds)
 	else:
-		time.start(0.5)
+		end_timer()
+
+func end_timer():
+	time.start(0.1)
