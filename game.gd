@@ -28,17 +28,12 @@ func _ready():
 	print("ready")
 	bar.visible = false
 	
-	title = LEVEL_4.instantiate()
+	title = TITLE_SCREEN.instantiate()
 	add_child(title)
 	
-	bar.visible = true
-	time.wait_time = max_time # The timer's total time that's going to be counted down
-	bar.max_value = max_time # Total time for the bar
-	bar.value = max_time # The timer's bar starts at this value
-	time.start()
 	
-	#await get_tree().create_timer(5.0).timeout
-	#switch_level()
+	await get_tree().create_timer(5.0).timeout
+	switch_level()
 	
 
 func switch_level():
@@ -73,7 +68,7 @@ func switch_level():
 	
 	if current_scene > 5:
 			current_scene = 0
-			lvl3.queue_free()
+			lvl4.queue_free()
 			title = TITLE_SCREEN.instantiate()
 			add_child(title)
 			
@@ -102,16 +97,16 @@ func _on_timer_timeout() -> void:
 	$GameOver.visible = true # Shows game over screen
 	get_tree().paused = true # The rest of the game is paused
 	
-	match current_scene:
-		1:
-			tuto.get_node("AudioStreamPlayer").stop()
-		2:
-			lvl1.get_node("AudioStreamPlayer").stop()
-		2:
-			lvl2.get_node("AudioStreamPlayer").stop()
-		3:
-			lvl3.get_node("AudioStreamPlayer").stop()
+	#match current_scene:
+		#2:
+			#tuto.get_node("AudioStreamPlayer").stop()
+		#3:
+			#lvl1.get_node("AudioStreamPlayer").stop()
 		#4:
+			#lvl2.get_node("AudioStreamPlayer").stop()
+		#5:
+			#lvl3.get_node("AudioStreamPlayer").stop()
+		#0:
 			#lvl4.get_node("AudioStreamPlayer").stop()
 		#5:
 			#lvl5.get_node("AudioStreamPlayer").stop()
