@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d07bt6uf5lkex"
+path="res://.godot/imported/Dokidoki Boom - Victory Jingle.wav-549f2bcc6094f72ec4564cbe4b980169.sample"
+
+[deps]
+
+source_file="res://assets/musics/Dokidoki Boom - Victory Jingle.wav"
+dest_files=["res://.godot/imported/Dokidoki Boom - Victory Jingle.wav-549f2bcc6094f72ec4564cbe4b980169.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
