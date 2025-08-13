@@ -52,7 +52,7 @@ func get_closest_character():
 func play_end():
 	%Trashcan/Area2D/AnimatedSprite2D.play("full") # Closes the trashcan
 	get_parent().get_node("AudioStreamPlayer").stop()
-	get_parent().get_parent().time.paused = true
+	get_parent().get_parent().time.stop()
 	get_parent().get_parent().get_node("Victory").visible = true
 	for p in players:
 		p.movement_input_disabled = true # Makes sure no one can move

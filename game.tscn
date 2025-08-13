@@ -177,8 +177,7 @@ offset_left = 92.0
 offset_top = 144.0
 offset_right = 585.0
 offset_bottom = 219.0
-text = "This is just a placeholder screen
-There is no win for now, just a game over when timer  ends 
+text = "This is just a placeholder game over screen
 If you wait a few seconds the next level should start"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver"]
