@@ -6,7 +6,7 @@ var sender_button2
 @onready var player = $ActiveManager.current_player
 
 func _ready():
-	get_parent().max_time = 35
+	get_parent().max_time = 45
 	$AudioStreamPlayer.play()
 	$Blue/Button/AnimatedSprite2D.play("off")
 	$Blue/Door/AnimatedSprite2D.play("close")
@@ -17,7 +17,7 @@ func _ready():
 	$Red/Door/CollisionShape2D.set_deferred("disabled", false)
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 
-func _on_button_left(body, sender):
+func _on_button_left(_body, sender):
 	if sender == sender_button1:
 		sender_button1.is_on = false
 		sender_button1 = null
@@ -57,7 +57,7 @@ func check_two_buttons():
 		sender_button2 = null
 	
 	
-func _on_simple_button_pressed(body, sender):
+func _on_simple_button_pressed(_body, sender):
 	sender.get_node("AnimatedSprite2D").play("on")
 	if not sender.already_pressed:
 		sender.get_node("AudioStreamPlayer").play()
@@ -86,7 +86,7 @@ func drop_bomb():
 	player.update_animation()
 
 
-func _on_area_2d_body_exited(body: Node2D) -> void:
+func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = $ActiveManager.current_player
 	player.can_throw = false
 

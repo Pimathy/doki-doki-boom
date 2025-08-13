@@ -1,8 +1,8 @@
 [gd_scene load_steps=14 format=3 uid="uid://keaon8jg4vhr"]
 
-[ext_resource type="Script" uid="uid://cs3hp3blbcr0f" path="res://bomb/bomb.gd" id="1_en0bh"]
-[ext_resource type="Texture2D" uid="uid://dytxjj54opkmg" path="res://assets/animations/Bomb.png" id="1_fduqh"]
-[ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="2_f3ig0"]
+[ext_resource type="Script" uid="uid://dyodg0bwsr6gp" path="res://bomb/bomb.gd" id="1_en0bh"]
+[ext_resource type="Texture2D" uid="uid://chfulgfuosi62" path="res://assets/animations/Bomb.png" id="1_fduqh"]
+[ext_resource type="Texture2D" uid="uid://hql3mmjbmel2" path="res://assets/Small_Shadow.png" id="2_f3ig0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_en0bh"]
 atlas = ExtResource("1_fduqh")

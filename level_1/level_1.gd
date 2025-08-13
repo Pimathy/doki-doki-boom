@@ -11,7 +11,7 @@ func _ready():
 		obstacle.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
 		obstacle.get_node("Button").get_node("AnimatedSprite2D").play("off")
 
-func _on_button_pressed(body, sender):
+func _on_button_pressed(_body, sender):
 	sender.get_node("AnimatedSprite2D").play("on")
 	if not sender.already_pressed:
 		sender.get_node("AudioStreamPlayer").play()
@@ -22,7 +22,7 @@ func _on_button_pressed(body, sender):
 	sender.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
 
 
-func _on_area_2d_body_exited(body: Node2D) -> void:
+func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = $ActiveManager.current_player
 	player.can_throw = false
 

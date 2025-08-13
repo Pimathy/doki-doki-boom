@@ -22,9 +22,8 @@ func _ready():
 	holds_bomb = false
 	can_throw = false
 	sprite.play("down")
-	var level = get_parent().get_parent()
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if movement_input_disabled:
 		sprite.position = throw_offset
 	else:
@@ -50,7 +49,7 @@ func _physics_process(delta):
 	elif not is_active_player and not sprite.animation == "happy":
 		sprite.play("idle")
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("drop") and holds_bomb:
 		can_throw = false
 		holds_bomb = false

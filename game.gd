@@ -9,7 +9,7 @@ const TUTORIAL = preload("res://tutorial/tutorial.tscn")
 const LEVEL_1 = preload("res://level_1/level_1.tscn")
 const LEVEL_2 = preload("res://level_2/level_2.tscn")
 const LEVEL_3 = preload("res://level_3/level_3.tscn")
-const LEVEL_4 = null
+const LEVEL_4 = preload("res://level_4/level_4.tscn")
 const LEVEL_5 = null
 
 var current_scene = 0
@@ -28,11 +28,17 @@ func _ready():
 	print("ready")
 	bar.visible = false
 	
-	title = TITLE_SCREEN.instantiate()
+	title = LEVEL_4.instantiate()
 	add_child(title)
-
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
+	
+	bar.visible = true
+	time.wait_time = max_time # The timer's total time that's going to be counted down
+	bar.max_value = max_time # Total time for the bar
+	bar.value = max_time # The timer's bar starts at this value
+	time.start()
+	
+	#await get_tree().create_timer(5.0).timeout
+	#switch_level()
 	
 
 func switch_level():
@@ -54,10 +60,10 @@ func switch_level():
 			remove_child(lvl2)
 			lvl3 = LEVEL_3.instantiate()
 			add_child(lvl3)
-		#4:
-			#remove_child(lvl3)
-			#lvl4 = LEVEL_4.instantiate()
-			#add_child(lvl4)
+		4:
+			remove_child(lvl3)
+			lvl4 = LEVEL_4.instantiate()
+			add_child(lvl4)
 		#5:
 			#remove_child(lvl4)
 			#lvl5 = LEVEL_5.instantiate()
@@ -65,7 +71,7 @@ func switch_level():
 	
 	current_scene += 1
 	
-	if current_scene > 4:
+	if current_scene > 5:
 			current_scene = 0
 			lvl3.queue_free()
 			title = TITLE_SCREEN.instantiate()
@@ -83,7 +89,7 @@ func switch_level():
 		await get_tree().create_timer(5.0).timeout
 		switch_level()
 
-func _process(delta):
+func _process(_delta):
 	if not time.is_stopped():
 		bar.value = time.time_left # every second the bar's value is updated
 		
