@@ -25,7 +25,6 @@ var lvl5
 var max_time
 
 func _ready():
-	print("ready")
 	bar.visible = false
 	
 	title = TITLE_SCREEN.instantiate()
