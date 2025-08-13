@@ -26,9 +26,9 @@ var max_time
 
 func _ready():
 	print("ready")
-	#bar.visible = false
+	bar.visible = false
 	
-	title = LEVEL_2.instantiate()
+	title = TITLE_SCREEN.instantiate()
 	add_child(title)
 
 	await get_tree().create_timer(5.0).timeout

@@ -188,6 +188,8 @@ process_mode = 1
 position = Vector2(320, 180)
 sprite_frames = SubResource("SpriteFrames_feb5d")
 animation = &"background"
+frame = 13
+frame_progress = 0.857906
 metadata/_edit_lock_ = true
 
 [node name="Victory" type="CanvasLayer" parent="."]
