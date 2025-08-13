@@ -9,6 +9,19 @@ func _ready():
 	player.inversed_controls = -1
 	get_parent().max_time = 90
 
+	%Trashcan/Area2D/AnimatedSprite2D.play("empty")
+	
+	$Red/Door/AnimatedSprite2D.play("close")
+	$Red/Door/AnimatedSprite2D2.play("close")
+	$Red/Door/CollisionShape2D.set_deferred("disabled", false)
+	$Red/Door/CollisionShape2D2.set_deferred("disabled", false)
+	$Red/Button1/AnimatedSprite2D.play("off")
+	$Red/Button2/AnimatedSprite2D.play("off")
+	
+	$Blue/Door/AnimatedSprite2D.play("close")
+	$Blue/Door/CollisionShape2D.set_deferred("disabled", false)
+	$Blue/Button/AnimatedSprite2D.play("off")
+
 func _on_button_left(_body, sender):
 	if sender == sender_button1:
 		sender_button1.is_on = false
@@ -40,7 +53,9 @@ func check_two_buttons():
 	if sender_button1.get_parent() == sender_button2.get_parent():
 		sender_button1.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
 		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
+		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D2").play("open")
 		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
+		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D2").set_deferred("disabled", true)
 		sender_button1.get_node("AnimatedSprite2D").play("on")
 		sender_button2.get_node("AnimatedSprite2D").play("on")
 		sender_button1.is_on = true
