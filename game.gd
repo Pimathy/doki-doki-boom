@@ -28,9 +28,9 @@ func _ready():
 	print("ready")
 	#bar.visible = false
 	
-	title = TITLE_SCREEN.instantiate()
+	title = LEVEL_2.instantiate()
 	add_child(title)
-		
+
 	await get_tree().create_timer(5.0).timeout
 	switch_level()
 	
