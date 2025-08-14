@@ -4,6 +4,8 @@ extends Node
 @onready var current_player = $Player1 # The character that can be moved
 @onready var players = get_children() # All characters on screen
 
+var first_throw = true # is only used showing a label in level 4
+
 func _ready():
 	current_player.is_active_player = true
 	current_player.holds_bomb = true
@@ -19,6 +21,11 @@ func _set_active_player(player):
 	current_player.can_throw = false
 	current_player.sprite.z_index = 0
 	current_player.get_node("Walk").stop()
+	
+	if first_throw and get_parent().get_parent().current_scene == 5:
+		first_throw = false
+		get_parent().get_node("Label").visible = true
+		
 	
 	var inversed = (current_player.inversed_controls == -1)
 	if inversed:
