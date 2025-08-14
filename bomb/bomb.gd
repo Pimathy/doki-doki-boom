@@ -6,8 +6,8 @@ extends Area2D
 # When the player enters the bomb, it sends itself and the player
 signal character_entered_bomb(body, sender)
 
-# Fixes a glitch that doesn't allow to pick up the bomb
-var first_time_pickup = true 
+# Makes it so that when the player drops the bomb they don't immediately pick it up
+var just_dropped = true 
 
 func _ready() -> void:
 	var level = get_parent()
@@ -17,11 +17,11 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	player = %ActiveManager.current_player
 	if body == player: # Makes sure the player is the one picking it up so that it doesn't interact with the floor
-		if first_time_pickup:
-			first_time_pickup = false
+		if just_dropped:
+			just_dropped = false
 			await get_tree().create_timer(1.0).timeout # Allows for a short cooldown to not pick up the bomb as soon as it's down
 		else :
 			emit_signal("character_entered_bomb", body, self)
-			first_time_pickup = true
+			just_dropped = true
 			global_position = get_parent().global_position
 	

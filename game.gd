@@ -10,7 +10,7 @@ const LEVEL_1 = preload("res://level_1/level_1.tscn")
 const LEVEL_2 = preload("res://level_2/level_2.tscn")
 const LEVEL_3 = preload("res://level_3/level_3.tscn")
 const LEVEL_4 = preload("res://level_4/level_4.tscn")
-const LEVEL_5 = null
+const LEVEL_5 = preload("res://level_5/level_5.tscn")
 
 var current_scene = 0
 
@@ -27,12 +27,12 @@ var max_time
 func _ready():
 	bar.visible = false
 	
-	title = TITLE_SCREEN.instantiate()
+	title = LEVEL_5.instantiate()
 	add_child(title)
 	
 	
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
+	#await get_tree().create_timer(5.0).timeout
+	#switch_level()
 	
 
 func switch_level():

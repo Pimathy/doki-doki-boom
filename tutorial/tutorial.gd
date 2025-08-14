@@ -5,6 +5,10 @@ var door_open = false
 
 func _ready():
 	get_parent().max_time = 40 # Sets the timer for this level
+	player.inversed_controls = 1
+	
+	$Bomb.visible = false
+	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
 	
 	$AudioStreamPlayer.play()
 	
@@ -51,6 +55,7 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
 	if sender.overlaps_body(body) and not player.holds_bomb:
 		player.holds_bomb = true
+		$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
 		player.update_animation()
@@ -58,6 +63,7 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 func drop_bomb():
 	player = $ActiveManager.current_player
 	$Bomb.global_position = player.global_position
+	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", false)
 	$Bomb.visible = true
 	$Bomb.sprite.play("default")
 	player.holds_bomb = false

@@ -6,10 +6,17 @@ var sender_button2
 @onready var player = $ActiveManager.current_player
 
 func _ready():
+	player.inversed_controls = 1
+	
+	$Bomb.visible = false
+	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
+	
 	$Label.visible = false
 	$Label2.visible = false
+	
 	$AudioStreamPlayer.play()
 	get_parent().max_time = 120
+	
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	
 	for double_buttons in [$Orange, $Blue, $Purple]:
@@ -84,11 +91,13 @@ func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 		player.can_throw = false
 		$Bomb.sprite.stop()
 		$Bomb.visible = false
+		$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
 		player.update_animation()
 
 func drop_bomb():
 	player = $ActiveManager.current_player
 	$Bomb.global_position = player.global_position
+	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", false)
 	$Bomb.visible = true
 	$Bomb.sprite.play("default")
 	player.holds_bomb = false
