@@ -7,6 +7,12 @@ var already_enterred = false # Checks if the first zone has already been enterre
 func _ready() -> void:
 	var level = get_parent().get_parent()
 	connect("character_entered", level._on_character_entered) # Links the level's treatment for the player entering the throwing zone
+	
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for overlap in get_overlapping_bodies():
+		if overlap.get_parent() == %ActiveManager:
+			overlap.direction = get_parent()
 
 ## Checks what enterred and sends a signal if what enterred is the player or the bomb 
 func _on_body_entered(body: Node2D) -> void:	

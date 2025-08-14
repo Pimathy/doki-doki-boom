@@ -339,6 +339,7 @@ shape = SubResource("RectangleShape2D_7d2fe")
 metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+visible = false
 z_index = 25
 metadata/_edit_lock_ = true
 
@@ -375,7 +376,7 @@ position = Vector2(102, 277)
 position = Vector2(529, 273)
 
 [node name="Player2" parent="ActiveManager" instance=ExtResource("3_5mrt3")]
-position = Vector2(256, 256)
+position = Vector2(253, 256)
 
 [node name="Door" type="StaticBody2D" parent="."]
 z_index = 25

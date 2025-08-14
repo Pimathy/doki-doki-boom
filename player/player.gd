@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 @onready var active_manager = get_parent() #the thing that says which character should move
 @onready var sprite = $AnimatedSprite2D
-@onready var direction = null
 
 var is_active_player = false # is what says which character is controlled
 var movement_input_disabled = false # disables the movement inputs when at true
@@ -10,6 +9,7 @@ var holds_bomb = false # decides which animation is played
 var can_throw = false # has to be in a throwing zone and hold the bomb
 var inversed_controls = 1 # set to 1 means normal, set to -1 means inversed
 var throw_offset = Vector2.ZERO
+var direction = null
 
 var horizontal_direction = 0
 var vertical_direction = 0
@@ -57,7 +57,7 @@ func _input(_event: InputEvent) -> void:
 		$Drop.play()
 		get_parent().get_parent().drop_bomb()
 		
-	if Input.is_action_just_pressed("throw") and is_active_player and holds_bomb and can_throw and not movement_input_disabled:
+	if Input.is_action_just_pressed("throw") and is_active_player and holds_bomb and can_throw and not movement_input_disabled and direction:
 		$Walk.stop()
 		can_throw = false
 		holds_bomb = false

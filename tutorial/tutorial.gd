@@ -12,6 +12,7 @@ func _ready():
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
+	
 
 # Allows other nodes to get the bomb easily
 func get_bomb():
