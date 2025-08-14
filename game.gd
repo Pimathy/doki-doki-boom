@@ -27,20 +27,24 @@ var max_time
 func _ready():
 	bar.visible = false
 	
-	title = LEVEL_5.instantiate()
+	title = TITLE_SCREEN.instantiate()
 	add_child(title)
 	
 	
-	#await get_tree().create_timer(5.0).timeout
-	#switch_level()
+	await get_tree().create_timer(5.0).timeout
+	switch_level()
 	
 
 func switch_level():
+	print($Time/ProgressBar.rotation)
 	match current_scene:
 		0:
 			if title:
 				title.queue_free()
 			tuto = TUTORIAL.instantiate()
+			if $Time/ProgressBar.rotation != deg_to_rad(0):
+				$Time/ProgressBar.rotation = deg_to_rad(0)
+			$Time/ProgressBar.global_position = Vector2(7,5)
 			add_child(tuto)
 		1:
 			tuto.queue_free()
@@ -58,16 +62,19 @@ func switch_level():
 			remove_child(lvl3)
 			lvl4 = LEVEL_4.instantiate()
 			add_child(lvl4)
-		#5:
-			#remove_child(lvl4)
-			#lvl5 = LEVEL_5.instantiate()
-			#add_child(lvl5)
+		5:
+			remove_child(lvl4)
+			lvl5 = LEVEL_5.instantiate()
+			add_child(lvl5)
+			$Time/ProgressBar.rotation = deg_to_rad(-90)
+			$Time/ProgressBar.global_position = Vector2(3, 212)
 	
 	current_scene += 1
 	
-	if current_scene > 5:
+	if current_scene > 6:
+			$Time/ProgressBar.visible = false
 			current_scene = 0
-			lvl4.queue_free()
+			lvl5.queue_free()
 			title = TITLE_SCREEN.instantiate()
 			add_child(title)
 			
@@ -95,20 +102,6 @@ func _on_timer_timeout() -> void:
 	time.stop()
 	$GameOver.visible = true # Shows game over screen
 	get_tree().paused = true # The rest of the game is paused
-	
-	#match current_scene:
-		#2:
-			#tuto.get_node("AudioStreamPlayer").stop()
-		#3:
-			#lvl1.get_node("AudioStreamPlayer").stop()
-		#4:
-			#lvl2.get_node("AudioStreamPlayer").stop()
-		#5:
-			#lvl3.get_node("AudioStreamPlayer").stop()
-		#0:
-			#lvl4.get_node("AudioStreamPlayer").stop()
-		#5:
-			#lvl5.get_node("AudioStreamPlayer").stop()
 	
 	await get_tree().create_timer(5.0).timeout
 	$GameOver/AudioStreamPlayer.stop()
