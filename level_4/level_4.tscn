@@ -470,6 +470,9 @@ animation = &"close"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blue/Door"]
 shape = SubResource("RectangleShape2D_xrumj")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Blue/Door"]
+stream = ExtResource("13_877pw")
+
 [node name="Trashcan" type="Node" parent="."]
 unique_name_in_owner = true
 

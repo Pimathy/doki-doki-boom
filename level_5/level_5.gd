@@ -42,12 +42,13 @@ func check_two_buttons():
 	if not sender_button1.is_on or not sender_button2.is_on:
 		return
 	
-	if sender_button1.get_parent() == sender_button2.get_parent():
+	if sender_button1.get_parent() == sender_button2.get_parent() and sender_button1.get_parent() == $Orange2:
+		%ActiveManager.current_player.inversed_controls = -1
+	
+	elif sender_button1.get_parent() == sender_button2.get_parent():
 		sender_button1.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
 		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
-		sender_button1.get_parent().get_node("Door").get_node("AnimatedSprite2D2").play("open")
 		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
-		sender_button1.get_parent().get_node("Door").get_node("CollisionShape2D2").set_deferred("disabled", true)
 		sender_button1.get_node("AnimatedSprite2D").play("on")
 		sender_button2.get_node("AnimatedSprite2D").play("on")
 		sender_button1.is_on = true
@@ -57,6 +58,9 @@ func check_two_buttons():
 	
 	
 func _on_simple_button_pressed(_body, sender):
+	if sender.get_parent() == $Orange1:
+		%ActiveManager.current_player.inversed_controls = -1
+	
 	sender.get_node("AnimatedSprite2D").play("on")
 	if not sender.already_pressed:
 		sender.get_node("AudioStreamPlayer").play()
