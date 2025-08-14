@@ -19,7 +19,7 @@ mono_crash.*.json
 
 *.import
 !assets/musics/*.import
-!assets/font/*.import
+!assets/font/Press_Start_2P/*.import
 index.*
 doki_doki_boom.*
 *.uid
