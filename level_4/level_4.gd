@@ -10,6 +10,9 @@ func _ready():
 	
 	$Bomb.visible = false
 	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
+	$Label.visible = false
+	
+	$AudioStreamPlayer.play()
 	
 	get_parent().max_time = 90
 

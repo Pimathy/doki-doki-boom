@@ -7,10 +7,10 @@ func _ready():
 	
 	$Bomb.visible = false
 	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
-	
 	$AudioStreamPlayer.play()
 	get_parent().max_time = 50
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
+	$Label.visible = false
 	for obstacle in [$Orange, $Red, $Blue, $Green]:
 		obstacle.get_node("Door").get_node("AnimatedSprite2D").play("close")
 		obstacle.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
@@ -18,6 +18,10 @@ func _ready():
 
 func _on_button_pressed(_body, sender):
 	sender.get_node("AnimatedSprite2D").play("on")
+	
+	if sender.get_parent() == $Red:
+		$Label.visible = true
+		
 	if not sender.already_pressed:
 		sender.get_node("AudioStreamPlayer").play()
 	await get_tree().create_timer(0.5).timeout

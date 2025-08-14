@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://0wtmcryxk0v4"]
+[gd_scene load_steps=48 format=4 uid="uid://0wtmcryxk0v4"]
 
 [ext_resource type="Script" uid="uid://fff5yd5k0e4y" path="res://level_3/level_3.gd" id="1_8krta"]
 [ext_resource type="Script" uid="uid://rd0bhebh21t4" path="res://player/active_manager.gd" id="1_igcmi"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://d2dufxoy74j5i" path="res://area_2d.gd" id="17_17coe"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="17_75llo"]
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="18_17coe"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="20_1xo5m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8krta"]
 texture = ExtResource("1_wa4e0")
@@ -455,6 +456,15 @@ shape = SubResource("RectangleShape2D_xyugn")
 
 [node name="Fire4" parent="." instance=ExtResource("16_ixkim")]
 position = Vector2(262, 127)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 348.0
+offset_top = 325.0
+offset_right = 612.0
+offset_bottom = 348.0
+theme_override_fonts/font = ExtResource("20_1xo5m")
+theme_override_font_sizes/font_size = 8
+text = "Be careful of the bombs falling !"
 
 [connection signal="body_entered" from="Blue/Button" to="Blue/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Red/Button1" to="Red/Button1" method="_on_body_entered"]

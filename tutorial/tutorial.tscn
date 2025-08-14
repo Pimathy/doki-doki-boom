@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://um3mbmjam38p"]
+[gd_scene load_steps=43 format=4 uid="uid://um3mbmjam38p"]
 
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_kcami"]
 [ext_resource type="Script" uid="uid://brvv4p1rt2egt" path="res://tutorial/tutorial.gd" id="1_ridmi"]
@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://cii6wvnoekjxk" path="res://assets/sfx/Door Open sfx.wav" id="12_nrgr8"]
 [ext_resource type="AudioStream" uid="uid://cq3vbhkfnsc5x" path="res://assets/musics/Dokibird-tutorial-Level.wav" id="13_3e0vf"]
 [ext_resource type="AudioStream" uid="uid://cd11is7wjhqn4" path="res://assets/sfx/pressure plate sfx.wav" id="14_00b0i"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="16_lvqxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_burua"]
 texture = ExtResource("1_kcami")
@@ -414,24 +415,35 @@ shape = SubResource("RectangleShape2D_p47bv")
 stream = ExtResource("14_00b0i")
 
 [node name="Label" type="Label" parent="."]
-visible = false
 offset_left = 119.0
 offset_top = 169.0
 offset_right = 202.0
 offset_bottom = 203.0
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("16_lvqxb")
+theme_override_font_sizes/font_size = 8
 text = "Press \"SPACE\" to 
 throw the bomb"
 
 [node name="Label2" type="Label" parent="."]
-visible = false
-offset_left = 239.0
+offset_left = 207.0
 offset_top = 113.0
-offset_right = 332.0
+offset_right = 351.0
 offset_bottom = 144.0
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("16_lvqxb")
+theme_override_font_sizes/font_size = 8
 text = "Walk on the button
  to open the door"
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 349.0
+offset_top = 65.0
+offset_right = 533.0
+offset_bottom = 95.0
+theme_override_fonts/font = ExtResource("16_lvqxb")
+theme_override_font_sizes/font_size = 8
+text = "You can now throw the 
+bomb in the bomb-proof 
+trashcan with \"SPACE\""
 
 [connection signal="body_entered" from="Trashcan/Area2D" to="Trashcan/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Trashcan/Area2D" to="." method="_on_area_2d_body_exited"]

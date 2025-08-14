@@ -13,6 +13,9 @@ func _ready():
 	$AudioStreamPlayer.play()
 	
 	# Resets the animations
+	$Label.visible = false
+	$Label2.visible = false
+	$Label3.visible = false
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	$Button/AnimatedSprite2D.play("off")
 	$Door/AnimatedSprite2D.play("close")
@@ -36,6 +39,8 @@ func _on_button_body_entered(_body: Node2D) -> void:
 ## When the player enters a throwing zone
 func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player
+	if sender.get_parent() == %Trashcan:
+		$Label3.visible = true
 	if sender.overlaps_body(body) and player.holds_bomb:
 		player.direction = sender.get_parent()
 		player.can_throw = true

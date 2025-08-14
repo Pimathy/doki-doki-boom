@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=4 uid="uid://c4uwcr83foj41"]
+[gd_scene load_steps=55 format=4 uid="uid://c4uwcr83foj41"]
 
 [ext_resource type="Script" uid="uid://dxtqa8x8w13bk" path="res://level_4/level_4.gd" id="1_ggjsr"]
 [ext_resource type="Texture2D" uid="uid://cpuhyaphi7wup" path="res://assets/floor.png" id="1_hd00v"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://h1ec6q5k8l5g" path="res://assets/Bomb_Proof_Trashcan.png" id="16_k6ulq"]
 [ext_resource type="Texture2D" uid="uid://btl8s08ln0rx7" path="res://assets/Small_Shadow.png" id="17_6e7o1"]
 [ext_resource type="AudioStream" uid="uid://c18j8v3k3mrd2" path="res://assets/musics/Dokidoki-Boom-Level-Theme.wav" id="19_xmboi"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="20_wf4ks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ggjsr"]
 texture = ExtResource("1_hd00v")
@@ -584,6 +585,18 @@ shape = SubResource("RectangleShape2D_xmboi")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("19_xmboi")
 volume_db = -6.0
+
+[node name="Label" type="Label" parent="."]
+offset_left = 405.0
+offset_top = 16.0
+offset_right = 629.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("20_wf4ks")
+theme_override_font_sizes/font_size = 8
+text = "Oh no ! D.A.D sent a weird
+ signal and now you're a 
+bit confused with directions"
 
 [connection signal="body_entered" from="Red/Button1" to="Red/Button1" method="_on_body_entered"]
 [connection signal="body_exited" from="Red/Button1" to="Red/Button1" method="_on_body_exited"]
