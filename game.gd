@@ -36,7 +36,6 @@ func _ready():
 	
 
 func switch_level():
-	print($Time/ProgressBar.rotation)
 	match current_scene:
 		0:
 			if title:
@@ -97,24 +96,26 @@ func _process(_delta):
 
 
 func _on_timer_timeout() -> void:
-	$GameOver/AudioStreamPlayer.play()
-	bar.visible = false
-	time.stop()
-	$GameOver.visible = true # Shows game over screen
-	get_tree().paused = true # The rest of the game is paused
-	
-	await get_tree().create_timer(5.0).timeout
-	$GameOver/AudioStreamPlayer.stop()
-	switch_level()
-	$GameOver.visible = false
-	get_tree().paused = false
+	if not $Victory.visible:
+		$GameOver/AudioStreamPlayer.play()
+		bar.visible = false
+		time.stop()
+		$GameOver.visible = true # Shows game over screen
+		get_tree().paused = true # The rest of the game is paused
+		
+		await get_tree().create_timer(5.0).timeout
+		$GameOver/AudioStreamPlayer.stop()
+		switch_level()
+		$GameOver.visible = false
+		get_tree().paused = false
 
 func victory():
-	await get_tree().create_timer(5.0).timeout
-	$Victory/AudioStreamPlayer.stop()
-	switch_level()
-	$Victory.visible = false
-	get_tree().paused = false
+	if not $GameOver.visible:
+		await get_tree().create_timer(5.0).timeout
+		$Victory/AudioStreamPlayer.stop()
+		switch_level()
+		$Victory.visible = false
+		get_tree().paused = false
 
 func remove_time(seconds):
 	if time.time_left > seconds :

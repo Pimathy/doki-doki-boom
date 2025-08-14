@@ -308,6 +308,7 @@ animations = [{
 size = Vector2(62, 62)
 
 [node name="DangerZone" type="Area2D"]
+process_mode = 1
 script = ExtResource("1_r83sg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

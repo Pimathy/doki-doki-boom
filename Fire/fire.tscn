@@ -43,6 +43,7 @@ animations = [{
 size = Vector2(26, 28)
 
 [node name="Fire" type="Area2D"]
+process_mode = 1
 script = ExtResource("1_1v20w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
