@@ -32,6 +32,8 @@ func _ready():
 	
 	$GameOver.visible = false
 	$Victory.visible = false
+	$Intro.visible = false
+	$Outro.visible = false
 	
 
 func switch_level():
@@ -42,9 +44,15 @@ func switch_level():
 	get_tree().paused = false
 		
 	match current_scene:
+		-1:
+			title = TITLE_SCREEN.instantiate()
+			add_child(title)
 		0:
 			if title:
 				title.queue_free()
+			$Intro.visible = true
+			await get_tree().create_timer(5.0).timeout
+			$Intro.visible = false
 			tuto = TUTORIAL.instantiate()
 			if $Time/ProgressBar.rotation != deg_to_rad(0):
 				$Time/ProgressBar.rotation = deg_to_rad(0)
@@ -154,6 +162,14 @@ func _on_retry_pressed() -> void:
 
 func _on_next_pressed() -> void:	
 	if current_scene > 5:
-		current_scene = 0
+		current_scene = -1
 	
 	switch_level()
+
+func play_outro():
+	lvl5.queue_free()
+	bar.visible = false
+	$Outro.visible = true
+	await get_tree().create_timer(5.0).timeout
+	$Outro.visible = false
+	_on_next_pressed()

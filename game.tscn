@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=34 format=3 uid="uid://c16w6xlxckv3b"]
 
 [ext_resource type="Script" uid="uid://d1y0v3v650jgc" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://c8co3evr0gnq4" path="res://assets/animations/Background.png" id="2_e2o6t"]
@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://bm83g0xunxuqt" path="res://assets/play.png" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://djmdwfwoi73ow" path="res://assets/victory.png" id="8_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://p7eghdh8jxd6" path="res://assets/Retry.png" id="8_vef74"]
+[ext_resource type="Texture2D" uid="uid://o5cpv6pgg7ic" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://g8p1jv86ggnm" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
+[ext_resource type="Texture2D" uid="uid://ur3pxbo3klgx" path="res://assets/BD/End.png" id="12_iotsf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -173,6 +176,7 @@ show_percentage = false
 
 [node name="GameOver" type="CanvasLayer" parent="."]
 process_mode = 3
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="GameOver"]
 offset_right = 640.0
@@ -282,6 +286,26 @@ vertical_alignment = 1
 [node name="Sprite2D" type="Sprite2D" parent="Victory"]
 position = Vector2(324, 118)
 texture = ExtResource("8_j5wjh")
+
+[node name="Intro" type="CanvasLayer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Intro"]
+position = Vector2(232.25, 179.5)
+scale = Vector2(0.296094, 0.334259)
+texture = ExtResource("10_mfdv2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Intro"]
+position = Vector2(442, 179)
+scale = Vector2(0.33125, 0.331481)
+texture = ExtResource("11_iotsf")
+
+[node name="Outro" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="End" type="Sprite2D" parent="Outro"]
+position = Vector2(327.5, 179.5)
+scale = Vector2(0.423437, 0.332407)
+texture = ExtResource("12_iotsf")
 
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="GameOver/Retry" to="." method="_on_retry_pressed"]
