@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://vo0wx4271c8l"]
+[gd_scene load_steps=45 format=3 uid="uid://vo0wx4271c8l"]
 
 [ext_resource type="Script" uid="uid://dtbedkjl13mrp" path="res://danger_zone/danger_zone.gd" id="1_r83sg"]
 [ext_resource type="Texture2D" uid="uid://bops3si7xtrys" path="res://assets/animations/danger_zone.png" id="2_e2oa8"]
@@ -160,14 +160,6 @@ region = Rect2(1472, 0, 64, 64)
 atlas = ExtResource("2_e2oa8")
 region = Rect2(1536, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xltun"]
-atlas = ExtResource("2_e2oa8")
-region = Rect2(1600, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wrhxj"]
-atlas = ExtResource("2_e2oa8")
-region = Rect2(1664, 0, 64, 64)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_f1cnf"]
 animations = [{
 "frames": [{
@@ -292,12 +284,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_34m1l")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xltun")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wrhxj")
 }],
 "loop": false,
 "name": &"kaboom",
