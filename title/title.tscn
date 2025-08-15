@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://wdlaya1jtjyo"]
 
-[ext_resource type="Script" uid="uid://ba5ty6u7c4drk" path="res://title/title.gd" id="1_nx56k"]
-[ext_resource type="Texture2D" uid="uid://bvowjrffugsyt" path="res://assets/title_screen.png" id="2_0tjwc"]
+[ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
+[ext_resource type="Texture2D" uid="uid://b2ibkpmg6tmc4" path="res://assets/title_screen.png" id="2_0tjwc"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
-[ext_resource type="Texture2D" uid="uid://bm83g0xunxuqt" path="res://assets/play.png" id="4_64gp6"]
+[ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="4_64gp6"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
-[ext_resource type="Texture2D" uid="uid://c3gxysnjjixu6" path="res://assets/credits.png" id="6_grl6k"]
+[ext_resource type="Texture2D" uid="uid://busqakvncgkcr" path="res://assets/credits.png" id="6_grl6k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
 

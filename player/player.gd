@@ -15,8 +15,8 @@ var horizontal_direction = 0
 var vertical_direction = 0
 
 
-@export var speed = 110
-@export var acceleration = 0.8
+var speed = 110
+var acceleration = 0.8
 
 func _ready():
 	holds_bomb = false

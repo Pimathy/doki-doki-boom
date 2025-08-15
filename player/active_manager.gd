@@ -26,7 +26,6 @@ func _set_active_player(player):
 		first_throw = false
 		get_parent().get_node("Label").visible = true
 		
-	
 	var inversed = (current_player.inversed_controls == -1)
 	if inversed:
 		current_player.inversed_controls = 1
@@ -37,8 +36,7 @@ func _set_active_player(player):
 	current_player.sprite.z_index = 30
 	
 	# this checks every throwing zone for the direction of the player to check if they should be allowed to throw or not
-	# this is bad need to fix but for now it works
-	if get_parent().get_parent().current_scene < 6:
+	if current_player.direction:
 		for area in current_player.direction.get_children(): 
 			area._on_body_entered(current_player)
 	

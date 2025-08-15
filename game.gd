@@ -54,7 +54,7 @@ func switch_level():
 			
 			$Intro.visible = true
 			$Intro/AudioStreamPlayer.play()
-			await get_tree().create_timer(5.0).timeout
+			await get_tree().create_timer(7.0).timeout
 			$Intro.visible = false
 			$Intro/AudioStreamPlayer.stop()
 		
@@ -196,3 +196,6 @@ func _input(_event: InputEvent) -> void:
 		time.paused = not time.paused
 		$Pause.visible = not $Pause.visible
 		get_tree().paused = not get_tree().paused
+	
+	if Input.is_action_just_pressed("debug"):
+		_on_next_pressed()

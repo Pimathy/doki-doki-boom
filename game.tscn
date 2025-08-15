@@ -1,18 +1,18 @@
 [gd_scene load_steps=36 format=3 uid="uid://c16w6xlxckv3b"]
 
-[ext_resource type="Script" uid="uid://d1y0v3v650jgc" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://c8co3evr0gnq4" path="res://assets/animations/Background.png" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
 [ext_resource type="AudioStream" uid="uid://di6bdotbnbjqt" path="res://assets/musics/Dokidoki Boom - Gameover.wav" id="2_feb5d"]
-[ext_resource type="Texture2D" uid="uid://c1rwv2t13swul" path="res://assets/lose.png" id="3_ryrav"]
+[ext_resource type="Texture2D" uid="uid://bdfagrj2t2hx7" path="res://assets/lose.png" id="3_ryrav"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="4_eow3j"]
 [ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
-[ext_resource type="Texture2D" uid="uid://bm83g0xunxuqt" path="res://assets/play.png" id="5_eow3j"]
-[ext_resource type="Texture2D" uid="uid://djmdwfwoi73ow" path="res://assets/victory.png" id="8_j5wjh"]
-[ext_resource type="Texture2D" uid="uid://p7eghdh8jxd6" path="res://assets/Retry.png" id="8_vef74"]
-[ext_resource type="Texture2D" uid="uid://o5cpv6pgg7ic" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
-[ext_resource type="Texture2D" uid="uid://g8p1jv86ggnm" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
-[ext_resource type="Texture2D" uid="uid://ur3pxbo3klgx" path="res://assets/BD/End.png" id="12_iotsf"]
-[ext_resource type="AudioStream" uid="uid://ruvxbkl2qyg2" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="5_eow3j"]
+[ext_resource type="Texture2D" uid="uid://bntvldvcf34uj" path="res://assets/victory.png" id="8_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://xtbtl7wlqgsy" path="res://assets/Retry.png" id="8_vef74"]
+[ext_resource type="Texture2D" uid="uid://w4uftiju8nu3" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://bcqvilm6c8rf" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
+[ext_resource type="Texture2D" uid="uid://ddp5uxhdm11ot" path="res://assets/BD/End.png" id="12_iotsf"]
+[ext_resource type="AudioStream" uid="uid://bgmih3m6ei0xx" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -20,16 +20,16 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(1, 0.956863, 0.580392, 1)
+border_color = Color(0, 0, 0, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
-bg_color = Color(1, 0.454902, 0.611765, 1)
+bg_color = Color(1, 0.611765, 0.141176, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(1, 0.956863, 0.580392, 1)
+border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eow3j"]
 
@@ -319,6 +319,7 @@ scale = Vector2(0.423437, 0.332407)
 texture = ExtResource("12_iotsf")
 
 [node name="Pause" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Pause"]
 offset_right = 640.0
