@@ -141,7 +141,3 @@ func _on_character_entered(body: Node2D, sender: Area2D) -> void:
 	if sender.overlaps_body(body) and player.holds_bomb:
 		player.direction = sender.get_parent()
 		player.can_throw = true
-
-
-func _on_button_body_exited(body: Node2D) -> void:
-	pass # Replace with function body.
