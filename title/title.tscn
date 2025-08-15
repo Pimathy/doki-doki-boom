@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=10 format=3 uid="uid://wdlaya1jtjyo"]
 
 [ext_resource type="Script" uid="uid://ba5ty6u7c4drk" path="res://title/title.gd" id="1_nx56k"]
 [ext_resource type="Texture2D" uid="uid://bvowjrffugsyt" path="res://assets/title_screen.png" id="2_0tjwc"]
@@ -10,6 +10,8 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64gp6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4bwyn"]
 
 [node name="Title" type="Node2D"]
 process_mode = 1
@@ -64,4 +66,53 @@ text = "Credits"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Credits" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Credits"]
+offset_right = 674.0
+offset_bottom = 382.0
+color = Color(0.0605303, 0.0605303, 0.0605303, 1)
+
+[node name="Back" type="Button" parent="Credits"]
+offset_left = 145.0
+offset_top = 50.0
+offset_right = 258.0
+offset_bottom = 87.0
+rotation = 3.14137
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
+icon = ExtResource("4_64gp6")
+flat = true
+
+[node name="Label" type="Label" parent="Credits/Back"]
+layout_mode = 0
+offset_left = 89.993
+offset_top = 31.0204
+offset_right = 172.993
+offset_bottom = 56.0204
+rotation = -3.14208
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Credits"]
+offset_left = 39.0
+offset_top = 43.0
+offset_right = 628.0
+offset_bottom = 351.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Level designer : StarBrightUser01, 
+Peacefulorenz
+
+Artists : Beelszebub, Peacefulorenz
+
+Composer : Peacefulorenz
+
+Developper : Pim109"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Credits/Back" to="." method="_on_back_pressed"]
