@@ -30,12 +30,17 @@ func _ready():
 	title = TITLE_SCREEN.instantiate()
 	add_child(title)
 	
-	
-	await get_tree().create_timer(5.0).timeout
-	switch_level()
+	$GameOver.visible = false
+	$Victory.visible = false
 	
 
 func switch_level():
+	$GameOver/AudioStreamPlayer.stop()
+	$Victory/AudioStreamPlayer.stop()
+	$GameOver.visible = false
+	$Victory.visible = false
+	get_tree().paused = false
+		
 	match current_scene:
 		0:
 			if title:
@@ -50,33 +55,25 @@ func switch_level():
 			lvl1 = LEVEL_1.instantiate()
 			add_child(lvl1)
 		2:
-			remove_child(lvl1)
+			lvl1.queue_free()
 			lvl2 = LEVEL_2.instantiate()
 			add_child(lvl2)
 		3:
-			remove_child(lvl2)
+			lvl2.queue_free()
 			lvl3 = LEVEL_3.instantiate()
 			add_child(lvl3)
 		4:
-			remove_child(lvl3)
+			lvl3.queue_free()
 			lvl4 = LEVEL_4.instantiate()
 			add_child(lvl4)
 		5:
-			remove_child(lvl4)
+			lvl4.queue_free()
 			lvl5 = LEVEL_5.instantiate()
 			add_child(lvl5)
 			$Time/ProgressBar.rotation = deg_to_rad(-90)
 			$Time/ProgressBar.global_position = Vector2(3, 212)
 	
 	current_scene += 1
-	
-	if current_scene > 6:
-			$Time/ProgressBar.visible = false
-			current_scene = 0
-			lvl5.queue_free()
-			title = TITLE_SCREEN.instantiate()
-			add_child(title)
-			
 	$Background.play("background")
 	
 	if current_scene != 0:
@@ -85,15 +82,54 @@ func switch_level():
 		bar.max_value = max_time # Total time for the bar
 		bar.value = max_time # The timer's bar starts at this value
 		time.start()
-	else:
-		await get_tree().create_timer(5.0).timeout
-		switch_level()
 
 func _process(_delta):
 	if not time.is_stopped():
 		bar.value = time.time_left # every second the bar's value is updated
 		
 
+func retry():
+	$GameOver/AudioStreamPlayer.stop()
+	$Victory/AudioStreamPlayer.stop()
+	$GameOver.visible = false
+	$Victory.visible = false
+	get_tree().paused = false
+	bar.visible = false
+		
+	match current_scene:
+		1:
+			tuto.queue_free()
+			tuto = TUTORIAL.instantiate()
+			add_child(tuto)
+		2:
+			lvl1.queue_free()
+			lvl1 = LEVEL_1.instantiate()
+			add_child(lvl1)
+		3:
+			lvl2.queue_free()
+			lvl2 = LEVEL_2.instantiate()
+			add_child(lvl2)	
+		4:
+			lvl3.queue_free()
+			lvl3 = LEVEL_3.instantiate()
+			add_child(lvl3)
+		5:
+			lvl4.queue_free()
+			lvl4 = LEVEL_4.instantiate()
+			add_child(lvl4)
+		6:
+			lvl5.queue_free()
+			lvl5 = LEVEL_5.instantiate()
+			add_child(lvl5)
+	
+	$Background.play("background")
+	
+	if current_scene != 0:
+		bar.visible = true
+		time.wait_time = max_time # The timer's total time that's going to be counted down
+		bar.max_value = max_time # Total time for the bar
+		bar.value = max_time # The timer's bar starts at this value
+		time.start()
 
 func _on_timer_timeout() -> void:
 	if not $Victory.visible:
@@ -102,20 +138,6 @@ func _on_timer_timeout() -> void:
 		time.stop()
 		$GameOver.visible = true # Shows game over screen
 		get_tree().paused = true # The rest of the game is paused
-		
-		await get_tree().create_timer(5.0).timeout
-		$GameOver/AudioStreamPlayer.stop()
-		switch_level()
-		$GameOver.visible = false
-		get_tree().paused = false
-
-func victory():
-	if not $GameOver.visible:
-		await get_tree().create_timer(5.0).timeout
-		$Victory/AudioStreamPlayer.stop()
-		switch_level()
-		$Victory.visible = false
-		get_tree().paused = false
 
 func remove_time(seconds):
 	if time.time_left > seconds :
@@ -125,3 +147,13 @@ func remove_time(seconds):
 
 func end_timer():
 	time.start(0.1)
+
+
+func _on_retry_pressed() -> void:
+	retry()
+
+func _on_next_pressed() -> void:	
+	if current_scene > 5:
+		current_scene = 0
+	
+	switch_level()

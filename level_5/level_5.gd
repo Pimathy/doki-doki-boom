@@ -27,10 +27,12 @@ func _ready():
 		i.get_node("Button").get_node("AnimatedSprite2D").play("off")
 		i.get_node("Door").get_node("AnimatedSprite2D").play("close")
 		i.get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", false)
-		i.get_node("Door2").get_node("AnimatedSprite2D").play("open")
-		i.get_node("Door2").get_node("CollisionShape2D").set_deferred("disabled", true)
-		i.get_node("Door3").get_node("AnimatedSprite2D").play("open")
-		i.get_node("Door3").get_node("CollisionShape2D").set_deferred("disabled", true)
+		i.get_node("Door2").get_node("AnimatedSprite2D").play("close")
+		i.get_node("Door2").get_node("CollisionShape2D").set_deferred("disabled", false)
+		i.get_node("Door3").get_node("AnimatedSprite2D").play("close")
+		i.get_node("Door3").get_node("CollisionShape2D").set_deferred("disabled", false)
+		i.get_node("Door4").get_node("AnimatedSprite2D").play("close")
+		i.get_node("Door4").get_node("CollisionShape2D").set_deferred("disabled", false)
 	
 	get_parent().max_time = 90
 	
@@ -81,35 +83,60 @@ func check_two_buttons():
 func _on_simple_button_pressed(_body, sender):
 	if sender.get_parent() == $Orange1:
 		%ActiveManager.current_player.inversed_controls = -1
-		
-	if sender.get_parent() == $Red2 and $Orange1/Door2/AnimatedSprite2D.animation == "open":
-		$Red2/Door2/CollisionShape2D.set_deferred("disabled", false)
-		$Red2/Door2/AnimatedSprite2D.play("close")
-		$Red2/Door3/CollisionShape2D.set_deferred("disabled", false)
-		$Red2/Door3/AnimatedSprite2D.play("close")
-		$Orange1/Door/CollisionShape2D.set_deferred("disabled", false)
-		$Orange1/Door/AnimatedSprite2D.play("close")
-		await get_tree().create_timer(0.5).timeout
-		$Red2/Door2/AudioStreamPlayer.play()
-		
-	elif sender.get_parent() == $Orange1 and $Red2/Door2/AnimatedSprite2D.animation == "open":
-		$Orange1/Door2/CollisionShape2D.set_deferred("disabled", false)
-		$Orange1/Door2/AnimatedSprite2D.play("close")
-		$Orange1/Door3/CollisionShape2D.set_deferred("disabled", false)
-		$Orange1/Door3/AnimatedSprite2D.play("close")
-		$Red2/Door/CollisionShape2D.set_deferred("disabled", false)
-		$Red2/Door/AnimatedSprite2D.play("close")
-		await get_tree().create_timer(0.5).timeout
-		$Orange1/Door2/AudioStreamPlayer.play()
 	
 	sender.get_node("AnimatedSprite2D").play("on")
 	if not sender.already_pressed:
 		sender.get_node("AudioStreamPlayer").play()
 	await get_tree().create_timer(0.5).timeout
-	if not sender.already_pressed:
-		sender.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
-	sender.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
-	sender.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
+	if not sender.get_parent() == $Red2 and not sender.get_parent() == $Orange1:
+		if not sender.already_pressed:
+			sender.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
+		sender.get_parent().get_node("Door").get_node("AnimatedSprite2D").play("open")
+		sender.get_parent().get_node("Door").get_node("CollisionShape2D").set_deferred("disabled", true)
+	
+	if sender.get_parent() == $Red2 and $Orange1/Door2/AnimatedSprite2D.animation == "close":
+		$Red2/Door3/CollisionShape2D.set_deferred("disabled", true)
+		$Red2/Door3/AnimatedSprite2D.play("open")
+		$Red2/Door2/CollisionShape2D.set_deferred("disabled", true)
+		$Red2/Door2/AnimatedSprite2D.play("open")
+		$Red2/Door/CollisionShape2D.set_deferred("disabled", true)
+		$Red2/Door/AnimatedSprite2D.play("open")
+		$Red2/Door4/CollisionShape2D.set_deferred("disabled", true)
+		$Red2/Door4/AnimatedSprite2D.play("open")
+		
+		$Orange1/Door3/CollisionShape2D.set_deferred("disabled", false)
+		$Orange1/Door3/AnimatedSprite2D.play("close")
+		$Orange1/Door2/CollisionShape2D.set_deferred("disabled", false)
+		$Orange1/Door2/AnimatedSprite2D.play("close")
+		$Orange1/Door/CollisionShape2D.set_deferred("disabled", false)
+		$Orange1/Door/AnimatedSprite2D.play("close")
+		$Orange1/Door4/CollisionShape2D.set_deferred("disabled", false)
+		$Orange1/Door4/AnimatedSprite2D.play("close")
+		
+		await get_tree().create_timer(0.5).timeout
+		$Red2/Door2/AudioStreamPlayer.play()
+		
+	elif sender.get_parent() == $Orange1 and $Red2/Door2/AnimatedSprite2D.animation == "close":
+		$Orange1/Door3/CollisionShape2D.set_deferred("disabled", true)
+		$Orange1/Door3/AnimatedSprite2D.play("open")
+		$Orange1/Door2/CollisionShape2D.set_deferred("disabled", true)
+		$Orange1/Door2/AnimatedSprite2D.play("open")
+		$Orange1/Door/CollisionShape2D.set_deferred("disabled", true)
+		$Orange1/Door/AnimatedSprite2D.play("open")
+		$Orange1/Door4/CollisionShape2D.set_deferred("disabled", true)
+		$Orange1/Door4/AnimatedSprite2D.play("open")
+		
+		$Red2/Door3/CollisionShape2D.set_deferred("disabled", false)
+		$Red2/Door3/AnimatedSprite2D.play("close")
+		$Red2/Door2/CollisionShape2D.set_deferred("disabled", false)
+		$Red2/Door2/AnimatedSprite2D.play("close")
+		$Red2/Door/CollisionShape2D.set_deferred("disabled", false)
+		$Red2/Door/AnimatedSprite2D.play("close")
+		$Orange1/Door4/CollisionShape2D.set_deferred("disabled", true)
+		$Orange1/Door4/AnimatedSprite2D.play("open")
+		
+		await get_tree().create_timer(0.5).timeout
+		$Orange1/Door2/AudioStreamPlayer.play()
 	
 func _on_character_entered_bomb(body: Node2D, sender: Area2D) -> void:
 	player = $ActiveManager.current_player

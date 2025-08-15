@@ -181,4 +181,3 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func _on_trashcan_finished() -> void:
 	get_parent().get_parent().get_parent().get_node("Victory").get_node("AudioStreamPlayer").play()
 	get_tree().paused = true
-	get_parent().get_parent().get_parent().victory()

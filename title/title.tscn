@@ -1,8 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=9 format=3 uid="uid://wdlaya1jtjyo"]
 
-[ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
-[ext_resource type="Texture2D" uid="uid://dnxep85vcaqsc" path="res://assets/Dokidokiboom_title_screen_1.png" id="1_yx5l7"]
+[ext_resource type="Script" uid="uid://ba5ty6u7c4drk" path="res://title/title.gd" id="1_nx56k"]
+[ext_resource type="Texture2D" uid="uid://bvowjrffugsyt" path="res://assets/title_screen.png" id="2_0tjwc"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
+[ext_resource type="Texture2D" uid="uid://bm83g0xunxuqt" path="res://assets/play.png" id="4_64gp6"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
+[ext_resource type="Texture2D" uid="uid://c3gxysnjjixu6" path="res://assets/credits.png" id="6_grl6k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64gp6"]
 
 [node name="Title" type="Node2D"]
 process_mode = 1
@@ -11,17 +18,50 @@ script = ExtResource("1_nx56k")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(320, 180)
 scale = Vector2(0.666667, 0.666667)
-texture = ExtResource("1_yx5l7")
+texture = ExtResource("2_0tjwc")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_crako")
 
-[node name="Label" type="Label" parent="."]
-offset_left = 84.0
-offset_top = 57.0
-offset_right = 560.0
-offset_bottom = 106.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "No those buttons are not real, this is just a placeholder image
-Wait a few seconds and game will start"
+[node name="Button" type="Button" parent="."]
+offset_left = 144.0
+offset_top = 293.0
+offset_right = 257.0
+offset_bottom = 330.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0tjwc")
+icon = ExtResource("4_64gp6")
+flat = true
+
+[node name="Label" type="Label" parent="Button"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 6.0
+offset_right = 85.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 393.0
+offset_top = 292.0
+offset_right = 506.0
+offset_bottom = 329.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_64gp6")
+icon = ExtResource("6_grl6k")
+flat = true
+
+[node name="Label" type="Label" parent="Button2"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 10
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

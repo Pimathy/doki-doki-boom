@@ -1,9 +1,14 @@
-[gd_scene load_steps=24 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=31 format=3 uid="uid://c16w6xlxckv3b"]
 
-[ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://d1y0v3v650jgc" path="res://game.gd" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://c8co3evr0gnq4" path="res://assets/animations/Background.png" id="2_e2o6t"]
 [ext_resource type="AudioStream" uid="uid://di6bdotbnbjqt" path="res://assets/musics/Dokidoki Boom - Gameover.wav" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://c1rwv2t13swul" path="res://assets/lose.png" id="3_ryrav"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="4_eow3j"]
 [ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://bm83g0xunxuqt" path="res://assets/play.png" id="5_eow3j"]
+[ext_resource type="Texture2D" uid="uid://djmdwfwoi73ow" path="res://assets/victory.png" id="8_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://p7eghdh8jxd6" path="res://assets/Retry.png" id="8_vef74"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -21,6 +26,8 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 0.956863, 0.580392, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eow3j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7d2fe"]
 atlas = ExtResource("2_e2o6t")
@@ -142,6 +149,8 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j5wjh"]
+
 [node name="Game" type="Node2D"]
 process_mode = 3
 script = ExtResource("1_e2o6t")
@@ -164,23 +173,49 @@ show_percentage = false
 
 [node name="GameOver" type="CanvasLayer" parent="."]
 process_mode = 3
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="GameOver"]
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.729412)
 
-[node name="Label" type="Label" parent="GameOver"]
-offset_left = 92.0
-offset_top = 144.0
-offset_right = 585.0
-offset_bottom = 219.0
-text = "This is just a placeholder game over screen
-If you wait a few seconds the next level should start"
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver"]
 stream = ExtResource("2_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="GameOver"]
+position = Vector2(320, 180)
+scale = Vector2(1.66667, 1.66667)
+texture = ExtResource("3_ryrav")
+
+[node name="Label" type="Label" parent="GameOver"]
+offset_left = 34.0
+offset_top = 96.0
+offset_right = 527.0
+offset_bottom = 171.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eow3j")
+text = "You lose..."
+
+[node name="Retry" type="Button" parent="GameOver"]
+offset_left = 42.0
+offset_top = 210.0
+offset_right = 155.0
+offset_bottom = 247.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
+icon = ExtResource("8_vef74")
+flat = true
+
+[node name="Label" type="Label" parent="GameOver/Retry"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 88.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 14
+text = "Retry"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Background" type="AnimatedSprite2D" parent="."]
 process_mode = 1
@@ -198,16 +233,57 @@ visible = false
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.729412)
-
-[node name="Label" type="Label" parent="Victory"]
-offset_left = 92.0
-offset_top = 144.0
-offset_right = 585.0
-offset_bottom = 219.0
-text = "This is a placeholder victory screen
-If you wait a few seconds the next level should start"
+metadata/_edit_lock_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory"]
 stream = ExtResource("4_fc0e3")
 
+[node name="Next" type="Button" parent="Victory"]
+offset_left = 266.0
+offset_top = 201.0
+offset_right = 379.0
+offset_bottom = 238.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j5wjh")
+icon = ExtResource("5_eow3j")
+flat = true
+
+[node name="Label" type="Label" parent="Victory/Next"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 6.0
+offset_right = 84.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="Victory"]
+offset_left = 266.0
+offset_top = 243.0
+offset_right = 379.0
+offset_bottom = 280.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
+icon = ExtResource("8_vef74")
+flat = true
+
+[node name="Label" type="Label" parent="Victory/Retry"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 88.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 14
+text = "Retry"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Victory"]
+position = Vector2(324, 118)
+texture = ExtResource("8_j5wjh")
+
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="GameOver/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Victory/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Victory/Retry" to="." method="_on_retry_pressed"]

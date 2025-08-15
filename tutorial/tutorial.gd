@@ -4,7 +4,7 @@ extends Node2D
 var door_open = false
 
 func _ready():
-	get_parent().max_time = 40 # Sets the timer for this level
+	get_parent().max_time = 30 # Sets the timer for this level
 	player.inversed_controls = 1
 	
 	$Bomb.visible = false
