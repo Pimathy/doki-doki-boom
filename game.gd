@@ -34,6 +34,7 @@ func _ready():
 	$Victory.visible = false
 	$Intro.visible = false
 	$Outro.visible = false
+	$Pause.visible = false
 	
 
 func switch_level():
@@ -162,6 +163,10 @@ func end_timer():
 
 
 func _on_retry_pressed() -> void:
+	if $Pause.visible:
+		time.paused = false
+		$Pause.visible = false
+		get_tree().paused = false
 	retry()
 
 func _on_next_pressed() -> void:	
@@ -179,3 +184,15 @@ func play_outro():
 	$Outro.visible = false
 	$Outro/AudioStreamPlayer.stop()
 	_on_next_pressed()
+
+
+func _on_continue_pressed() -> void:
+	time.paused = false
+	$Pause.visible = false
+	get_tree().paused = false
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("pause") and current_scene > 0:
+		time.paused = not time.paused
+		$Pause.visible = not $Pause.visible
+		get_tree().paused = not get_tree().paused

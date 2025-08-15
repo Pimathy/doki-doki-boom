@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=36 format=3 uid="uid://c16w6xlxckv3b"]
 
 [ext_resource type="Script" uid="uid://d1y0v3v650jgc" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://c8co3evr0gnq4" path="res://assets/animations/Background.png" id="2_e2o6t"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://o5cpv6pgg7ic" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
 [ext_resource type="Texture2D" uid="uid://g8p1jv86ggnm" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
 [ext_resource type="Texture2D" uid="uid://ur3pxbo3klgx" path="res://assets/BD/End.png" id="12_iotsf"]
+[ext_resource type="AudioStream" uid="uid://ruvxbkl2qyg2" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -154,6 +155,8 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j5wjh"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iotsf"]
+
 [node name="Game" type="Node2D"]
 process_mode = 3
 script = ExtResource("1_e2o6t")
@@ -173,6 +176,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_e2o6t")
 theme_override_styles/fill = SubResource("StyleBoxFlat_feb5d")
 max_value = 0.0
 show_percentage = false
+metadata/_edit_use_anchors_ = true
 
 [node name="GameOver" type="CanvasLayer" parent="."]
 process_mode = 3
@@ -288,6 +292,7 @@ position = Vector2(324, 118)
 texture = ExtResource("8_j5wjh")
 
 [node name="Intro" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Intro"]
 position = Vector2(232.25, 179.5)
@@ -300,18 +305,82 @@ scale = Vector2(0.33125, 0.331481)
 texture = ExtResource("11_iotsf")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro"]
+stream = ExtResource("12_lc2xo")
 
 [node name="Outro" type="CanvasLayer" parent="."]
 visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Outro"]
+stream = ExtResource("12_lc2xo")
 
 [node name="End" type="Sprite2D" parent="Outro"]
 position = Vector2(327.5, 179.5)
 scale = Vector2(0.423437, 0.332407)
 texture = ExtResource("12_iotsf")
 
+[node name="Pause" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Pause"]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.729412)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="Pause"]
+offset_left = 199.0
+offset_top = 57.0
+offset_right = 449.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 50
+text = "PAUSE"
+
+[node name="Retry" type="Button" parent="Pause"]
+offset_left = 266.0
+offset_top = 208.0
+offset_right = 379.0
+offset_bottom = 245.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
+icon = ExtResource("8_vef74")
+flat = true
+
+[node name="Label" type="Label" parent="Pause/Retry"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 88.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 14
+text = "Retry"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Continue" type="Button" parent="Pause"]
+offset_left = 265.0
+offset_top = 163.0
+offset_right = 378.0
+offset_bottom = 200.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iotsf")
+icon = ExtResource("5_eow3j")
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Pause/Continue"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 90.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 10
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="GameOver/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="Victory/Next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="Victory/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Pause/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Pause/Continue" to="." method="_on_continue_pressed"]
