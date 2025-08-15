@@ -1,15 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=11 format=3 uid="uid://wdlaya1jtjyo"]
 
 [ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
 [ext_resource type="Texture2D" uid="uid://b2ibkpmg6tmc4" path="res://assets/title_screen.png" id="2_0tjwc"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
 [ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="4_64gp6"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
-[ext_resource type="Texture2D" uid="uid://busqakvncgkcr" path="res://assets/credits.png" id="6_grl6k"]
+[ext_resource type="Texture2D" uid="uid://busqakvncgkcr" path="res://assets/controls.png" id="6_grl6k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64gp6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grl6k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4bwyn"]
 
@@ -21,14 +23,15 @@ script = ExtResource("1_nx56k")
 position = Vector2(320, 180)
 scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("2_0tjwc")
+metadata/_edit_lock_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_crako")
 
 [node name="Button" type="Button" parent="."]
-offset_left = 144.0
+offset_left = 102.0
 offset_top = 293.0
-offset_right = 257.0
+offset_right = 215.0
 offset_bottom = 330.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_0tjwc")
 icon = ExtResource("4_64gp6")
@@ -41,17 +44,17 @@ offset_top = 6.0
 offset_right = 85.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 12
 text = "Play"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button2" type="Button" parent="."]
-offset_left = 393.0
+offset_left = 426.0
 offset_top = 292.0
-offset_right = 506.0
+offset_right = 539.0
 offset_bottom = 329.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_64gp6")
-icon = ExtResource("6_grl6k")
 flat = true
 
 [node name="Label" type="Label" parent="Button2"]
@@ -61,8 +64,29 @@ offset_top = 6.0
 offset_right = 80.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("5_4bwyn")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 264.0
+offset_top = 293.0
+offset_right = 377.0
+offset_bottom = 330.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_grl6k")
+icon = ExtResource("6_grl6k")
+flat = true
+
+[node name="Label" type="Label" parent="Button3"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 86.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 9
+text = "Controls"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -113,6 +137,53 @@ Developper : Pim109"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Controls" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Controls"]
+offset_right = 674.0
+offset_bottom = 382.0
+color = Color(0.0605303, 0.0605303, 0.0605303, 1)
+
+[node name="Back" type="Button" parent="Controls"]
+offset_left = 145.0
+offset_top = 50.0
+offset_right = 258.0
+offset_bottom = 87.0
+rotation = 3.14137
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
+icon = ExtResource("4_64gp6")
+flat = true
+
+[node name="Label" type="Label" parent="Controls/Back"]
+layout_mode = 0
+offset_left = 89.993
+offset_top = 31.0204
+offset_right = 172.993
+offset_bottom = 56.0204
+rotation = -3.14208
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Controls"]
+offset_left = 31.0
+offset_top = 79.0
+offset_right = 637.0
+offset_bottom = 330.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Movement : ZQSD / AWSD / Arrows
+
+
+Throwing : SPACE
+
+
+Dropping the bomb on the ground : E"
+vertical_alignment = 1
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="Credits/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Controls/Back" to="." method="_on_back_pressed"]
