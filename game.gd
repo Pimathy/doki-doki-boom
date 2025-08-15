@@ -191,7 +191,7 @@ func _on_continue_pressed() -> void:
 	$Pause.visible = false
 	get_tree().paused = false
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause") and current_scene > 0:
 		time.paused = not time.paused
 		$Pause.visible = not $Pause.visible
