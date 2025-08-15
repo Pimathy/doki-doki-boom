@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=38 format=3 uid="uid://c16w6xlxckv3b"]
 
 [ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
@@ -7,6 +7,8 @@
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="4_eow3j"]
 [ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="5_eow3j"]
+[ext_resource type="Script" uid="uid://07i7isklbjur" path="res://options.gd" id="6_215e1"]
+[ext_resource type="AudioStream" uid="uid://lqh8dxnbmprp" path="res://assets/sfx/Crunch.wav" id="7_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://bntvldvcf34uj" path="res://assets/victory.png" id="8_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://xtbtl7wlqgsy" path="res://assets/Retry.png" id="8_vef74"]
 [ext_resource type="Texture2D" uid="uid://w4uftiju8nu3" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
@@ -212,6 +214,7 @@ offset_bottom = 247.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
+script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="GameOver/Retry"]
 layout_mode = 0
@@ -224,6 +227,9 @@ theme_override_font_sizes/font_size = 14
 text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver/Retry"]
+stream = ExtResource("7_7sc4i")
 
 [node name="Background" type="AnimatedSprite2D" parent="."]
 process_mode = 1
@@ -254,6 +260,7 @@ offset_bottom = 238.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_j5wjh")
 icon = ExtResource("5_eow3j")
 flat = true
+script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="Victory/Next"]
 layout_mode = 0
@@ -266,6 +273,9 @@ text = "Next"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Next"]
+stream = ExtResource("7_7sc4i")
+
 [node name="Retry" type="Button" parent="Victory"]
 offset_left = 266.0
 offset_top = 243.0
@@ -274,6 +284,7 @@ offset_bottom = 280.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
+script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="Victory/Retry"]
 layout_mode = 0
@@ -286,6 +297,9 @@ theme_override_font_sizes/font_size = 14
 text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Retry"]
+stream = ExtResource("7_7sc4i")
 
 [node name="Sprite2D" type="Sprite2D" parent="Victory"]
 position = Vector2(324, 118)
@@ -344,6 +358,7 @@ offset_bottom = 245.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
+script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="Pause/Retry"]
 layout_mode = 0
@@ -357,6 +372,9 @@ text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Retry"]
+stream = ExtResource("7_7sc4i")
+
 [node name="Continue" type="Button" parent="Pause"]
 offset_left = 265.0
 offset_top = 163.0
@@ -365,6 +383,7 @@ offset_bottom = 200.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_iotsf")
 icon = ExtResource("5_eow3j")
 flat = true
+script = ExtResource("6_215e1")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Pause/Continue"]
@@ -379,9 +398,22 @@ text = "Continue"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Continue"]
+stream = ExtResource("7_7sc4i")
+
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]
+[connection signal="mouse_entered" from="GameOver/Retry" to="GameOver/Retry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="GameOver/Retry" to="GameOver/Retry" method="_on_mouse_exited"]
 [connection signal="pressed" from="GameOver/Retry" to="." method="_on_retry_pressed"]
+[connection signal="mouse_entered" from="Victory/Next" to="Victory/Next" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Victory/Next" to="Victory/Next" method="_on_mouse_exited"]
 [connection signal="pressed" from="Victory/Next" to="." method="_on_next_pressed"]
+[connection signal="mouse_entered" from="Victory/Retry" to="Victory/Retry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Victory/Retry" to="Victory/Retry" method="_on_mouse_exited"]
 [connection signal="pressed" from="Victory/Retry" to="." method="_on_retry_pressed"]
+[connection signal="mouse_entered" from="Pause/Retry" to="Pause/Retry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Pause/Retry" to="Pause/Retry" method="_on_mouse_exited"]
 [connection signal="pressed" from="Pause/Retry" to="." method="_on_retry_pressed"]
+[connection signal="mouse_entered" from="Pause/Continue" to="Pause/Continue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Pause/Continue" to="Pause/Continue" method="_on_mouse_exited"]
 [connection signal="pressed" from="Pause/Continue" to="." method="_on_continue_pressed"]

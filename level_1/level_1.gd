@@ -8,7 +8,7 @@ func _ready():
 	$Bomb.visible = false
 	$Bomb.get_node("CollisionShape2D").set_deferred("disabled", true)
 	$AudioStreamPlayer.play()
-	get_parent().max_time = 50
+	get_parent().max_time = 35
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	$Label.visible = false
 	for obstacle in [$Orange, $Red, $Blue, $Green]:

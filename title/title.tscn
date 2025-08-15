@@ -1,12 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=14 format=3 uid="uid://wdlaya1jtjyo"]
 
 [ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
 [ext_resource type="Texture2D" uid="uid://b2ibkpmg6tmc4" path="res://assets/title_screen.png" id="2_0tjwc"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
 [ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="4_64gp6"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
+[ext_resource type="Script" uid="uid://07i7isklbjur" path="res://options.gd" id="5_grl6k"]
 [ext_resource type="Texture2D" uid="uid://1qc3m4gwgmqu" path="res://assets/Credits.png" id="6_64gp6"]
 [ext_resource type="Texture2D" uid="uid://busqakvncgkcr" path="res://assets/controls.png" id="6_grl6k"]
+[ext_resource type="AudioStream" uid="uid://lqh8dxnbmprp" path="res://assets/sfx/Crunch.wav" id="7_grl6k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
 
@@ -37,6 +39,7 @@ offset_bottom = 330.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_0tjwc")
 icon = ExtResource("4_64gp6")
 flat = true
+script = ExtResource("5_grl6k")
 
 [node name="Label" type="Label" parent="Button"]
 layout_mode = 0
@@ -50,6 +53,9 @@ text = "Play"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button"]
+stream = ExtResource("7_grl6k")
+
 [node name="Button2" type="Button" parent="."]
 offset_left = 426.0
 offset_top = 292.0
@@ -58,6 +64,7 @@ offset_bottom = 329.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_64gp6")
 icon = ExtResource("6_64gp6")
 flat = true
+script = ExtResource("5_grl6k")
 
 [node name="Label" type="Label" parent="Button2"]
 layout_mode = 0
@@ -71,6 +78,9 @@ text = "Credits"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button2"]
+stream = ExtResource("7_grl6k")
+
 [node name="Button3" type="Button" parent="."]
 offset_left = 264.0
 offset_top = 293.0
@@ -79,6 +89,7 @@ offset_bottom = 330.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_grl6k")
 icon = ExtResource("6_grl6k")
 flat = true
+script = ExtResource("5_grl6k")
 
 [node name="Label" type="Label" parent="Button3"]
 layout_mode = 0
@@ -91,6 +102,9 @@ theme_override_font_sizes/font_size = 9
 text = "Controls"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button3"]
+stream = ExtResource("7_grl6k")
 
 [node name="Credits" type="CanvasLayer" parent="."]
 visible = false
@@ -109,6 +123,7 @@ rotation = 3.14137
 theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
 icon = ExtResource("4_64gp6")
 flat = true
+script = ExtResource("5_grl6k")
 
 [node name="Label" type="Label" parent="Credits/Back"]
 layout_mode = 0
@@ -121,6 +136,9 @@ theme_override_fonts/font = ExtResource("5_4bwyn")
 text = "Back"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Credits/Back"]
+stream = ExtResource("7_grl6k")
 
 [node name="Label" type="Label" parent="Credits"]
 offset_left = 39.0
@@ -140,6 +158,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Controls" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Controls"]
 offset_right = 674.0
@@ -155,6 +174,7 @@ rotation = 3.14137
 theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
 icon = ExtResource("4_64gp6")
 flat = true
+script = ExtResource("5_grl6k")
 
 [node name="Label" type="Label" parent="Controls/Back"]
 layout_mode = 0
@@ -167,6 +187,9 @@ theme_override_fonts/font = ExtResource("5_4bwyn")
 text = "Back"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Controls/Back"]
+stream = ExtResource("7_grl6k")
 
 [node name="Label" type="Label" parent="Controls"]
 offset_left = 31.0
@@ -186,8 +209,18 @@ Dropping the bomb on the ground : E
 Pause menu : TAB"
 vertical_alignment = 1
 
+[connection signal="mouse_entered" from="Button" to="Button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="Button" method="_on_mouse_exited"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="Button2" to="Button2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button2" to="Button2" method="_on_mouse_exited"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="mouse_entered" from="Button3" to="Button3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button3" to="Button3" method="_on_mouse_exited"]
 [connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="mouse_entered" from="Credits/Back" to="Credits/Back" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Credits/Back" to="Credits/Back" method="_on_mouse_exited"]
 [connection signal="pressed" from="Credits/Back" to="." method="_on_back_pressed"]
+[connection signal="mouse_entered" from="Controls/Back" to="Controls/Back" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Controls/Back" to="Controls/Back" method="_on_mouse_exited"]
 [connection signal="pressed" from="Controls/Back" to="." method="_on_back_pressed"]

@@ -360,7 +360,9 @@ shape = SubResource("RectangleShape2D_5mrt3")
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
-polygon = PackedVector2Array(336, 0, 336, 64, 592, 64, 592, 256, 560, 256, 560, 224, 528, 224, 528, 256, 320, 256, 320, 240, 304, 240, 304, 144, 256, 144, 256, 240, 176, 240, 176, 208, 64, 208, 64, 304, 176, 304, 176, 272, 256, 272, 256, 288, 624, 288, 624, 0, 336, 0, 336, -16, 640, -16, 640, 360, 0, 360, 0, 0)
+position = Vector2(2, -1)
+polygon = PackedVector2Array(334, 3, 334, 65, 590, 65, 590, 257, 558, 257, 558, 225, 526, 225, 526, 257, 318, 257, 318, 241, 302, 241, 302, 145, 254, 145, 254, 241, 174, 241, 174, 209, 62, 209, 62, 305, 174, 305, 174, 273, 254, 273, 254, 289, 622, 289, 622, 4, 334, 3, 334, -16, 640, -16, 640, 360, 0, 360, 0, 0)
+metadata/_edit_lock_ = true
 
 [node name="ActiveManager" type="Node" parent="."]
 unique_name_in_owner = true
