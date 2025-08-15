@@ -1168,7 +1168,6 @@ position = Vector2(482, 270)
 [connection signal="body_entered" from="Blue1/Button" to="Blue1/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Blue2/Button" to="Blue2/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Red/Button" to="Red/Button" method="_on_body_entered"]
-[connection signal="body_exited" from="Red/Button" to="." method="_on_button_body_exited"]
 [connection signal="body_entered" from="Red2/Button" to="Red2/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Orange1/Button" to="Orange1/Button" method="_on_body_entered"]
 [connection signal="body_entered" from="Orange2/Button1" to="Orange2/Button1" method="_on_body_entered"]
