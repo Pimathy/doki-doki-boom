@@ -25,6 +25,8 @@ buses/default_bus_layout=""
 window/size/viewport_width=640
 window/size/viewport_height=360
 window/stretch/mode="canvas_items"
+mouse_cursor/name="Doki-Doki Boom!"
+mouse_cursor/description="Bombs are falling from the sky ! Help the dragoons save Doki City from exploding !"
 
 [input]
 
