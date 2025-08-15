@@ -192,7 +192,7 @@ func _on_continue_pressed() -> void:
 	get_tree().paused = false
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("pause") and current_scene > 0:
+	if Input.is_action_just_pressed("pause") and current_scene > 0 and not $GameOver.visible and not $Victory.visible:
 		time.paused = not time.paused
 		$Pause.visible = not $Pause.visible
 		get_tree().paused = not get_tree().paused
