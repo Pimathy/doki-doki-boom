@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="doki doki boom"
+config/name="Doki-Doki Boom!"
+config/description="Bombs are falling from the sky ! Help the dragoons save Doki City from exploding !"
 run/main_scene="uid://c16w6xlxckv3b"
 config/features=PackedStringArray("4.4", "Mobile")
-config/icon="uid://dy33hdhw6dpar"
+config/icon="uid://b0e88a6iqhrel"
 
 [audio]
 
