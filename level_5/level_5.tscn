@@ -857,6 +857,7 @@ shape = SubResource("RectangleShape2D_q7mc2")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("19_u6bbr")
+volume_db = -6.0
 
 [node name="Up" type="Node" parent="."]
 unique_name_in_owner = true
