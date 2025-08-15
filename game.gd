@@ -50,9 +50,13 @@ func switch_level():
 		0:
 			if title:
 				title.queue_free()
+			
 			$Intro.visible = true
+			$Intro/AudioStreamPlayer.play()
 			await get_tree().create_timer(5.0).timeout
 			$Intro.visible = false
+			$Intro/AudioStreamPlayer.stop()
+		
 			tuto = TUTORIAL.instantiate()
 			if $Time/ProgressBar.rotation != deg_to_rad(0):
 				$Time/ProgressBar.rotation = deg_to_rad(0)
@@ -170,6 +174,8 @@ func play_outro():
 	lvl5.queue_free()
 	bar.visible = false
 	$Outro.visible = true
+	$Outro/AudioStreamPlayer.play()
 	await get_tree().create_timer(5.0).timeout
 	$Outro.visible = false
+	$Outro/AudioStreamPlayer.stop()
 	_on_next_pressed()

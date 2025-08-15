@@ -299,8 +299,12 @@ position = Vector2(442, 179)
 scale = Vector2(0.33125, 0.331481)
 texture = ExtResource("11_iotsf")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro"]
+
 [node name="Outro" type="CanvasLayer" parent="."]
 visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Outro"]
 
 [node name="End" type="Sprite2D" parent="Outro"]
 position = Vector2(327.5, 179.5)
