@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://wdlaya1jtjyo"]
+[gd_scene load_steps=12 format=3 uid="uid://wdlaya1jtjyo"]
 
 [ext_resource type="Script" uid="uid://bgxufl2npfsg8" path="res://title/title.gd" id="1_nx56k"]
 [ext_resource type="Texture2D" uid="uid://b2ibkpmg6tmc4" path="res://assets/title_screen.png" id="2_0tjwc"]
 [ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
 [ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="4_64gp6"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
+[ext_resource type="Texture2D" uid="uid://1qc3m4gwgmqu" path="res://assets/Credits.png" id="6_64gp6"]
 [ext_resource type="Texture2D" uid="uid://busqakvncgkcr" path="res://assets/controls.png" id="6_grl6k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
@@ -55,6 +56,7 @@ offset_top = 292.0
 offset_right = 539.0
 offset_bottom = 329.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_64gp6")
+icon = ExtResource("6_64gp6")
 flat = true
 
 [node name="Label" type="Label" parent="Button2"]
