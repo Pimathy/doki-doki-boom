@@ -140,7 +140,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Controls" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Controls"]
 offset_right = 674.0
@@ -181,7 +180,10 @@ text = "Movement : ZQSD / AWSD / Arrows
 Throwing : SPACE
 
 
-Dropping the bomb on the ground : E"
+Dropping the bomb on the ground : E
+
+
+Pause menu : TAB"
 vertical_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
