@@ -445,6 +445,17 @@ text = "You can now throw the
 bomb in the bomb-proof 
 trashcan with \"SPACE\""
 
+[node name="Label4" type="Label" parent="."]
+offset_left = 6.0
+offset_top = 36.0
+offset_right = 182.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("16_lvqxb")
+theme_override_font_sizes/font_size = 8
+text = "Bring the bomb to the 
+trashcan before the 
+end of the timer !"
+
 [connection signal="body_entered" from="Trashcan/Area2D" to="Trashcan/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Trashcan/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Left/Area2D" to="Left/Area2D" method="_on_body_entered"]
