@@ -470,7 +470,7 @@ position = Vector2(33, 15)
 position = Vector2(47, 243)
 
 [node name="Player11" parent="ActiveManager" instance=ExtResource("6_8vw0s")]
-position = Vector2(105, 125)
+position = Vector2(121, 125)
 
 [node name="Player12" parent="ActiveManager" instance=ExtResource("6_8vw0s")]
 position = Vector2(144, 216)
