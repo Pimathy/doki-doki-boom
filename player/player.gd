@@ -145,8 +145,7 @@ func _throw_bomb():
 	# Gets the direction you're throwing towards
 	# The direction is the parent node of the throwing zone
 	if direction == %Down:
-		sprite.play("throwing_down")
-		throw_offset = Vector2(0, 9)
+		sprite.play("throwing_down_test")
 		$Throw.play()
 	elif direction == %Up:
 		throw_offset = Vector2(0, -39)
