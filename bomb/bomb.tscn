@@ -72,6 +72,7 @@ animations = [{
 size = Vector2(10, 10)
 
 [node name="Bomb" type="Area2D"]
+process_mode = 1
 z_index = 25
 script = ExtResource("1_en0bh")
 

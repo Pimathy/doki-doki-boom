@@ -218,8 +218,8 @@ script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="GameOver/Retry"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 7.0
+offset_left = 7.0
+offset_top = 6.0
 offset_right = 88.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("4_eow3j")
@@ -288,8 +288,8 @@ script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="Victory/Retry"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 7.0
+offset_left = 7.0
+offset_top = 6.0
 offset_right = 88.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("4_eow3j")
@@ -320,12 +320,14 @@ texture = ExtResource("11_iotsf")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro"]
 stream = ExtResource("12_lc2xo")
+volume_db = -6.0
 
 [node name="Outro" type="CanvasLayer" parent="."]
 visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Outro"]
 stream = ExtResource("12_lc2xo")
+volume_db = -6.0
 
 [node name="End" type="Sprite2D" parent="Outro"]
 position = Vector2(327.5, 179.5)
@@ -362,8 +364,8 @@ script = ExtResource("6_215e1")
 
 [node name="Label" type="Label" parent="Pause/Retry"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 7.0
+offset_left = 7.0
+offset_top = 6.0
 offset_right = 88.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("4_eow3j")
@@ -393,7 +395,7 @@ offset_top = 6.0
 offset_right = 90.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("4_eow3j")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Continue"
 horizontal_alignment = 1
 vertical_alignment = 1

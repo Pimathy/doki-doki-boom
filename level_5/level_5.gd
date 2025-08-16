@@ -34,7 +34,7 @@ func _ready():
 		i.get_node("Door4").get_node("AnimatedSprite2D").play("close")
 		i.get_node("Door4").get_node("CollisionShape2D").set_deferred("disabled", false)
 	
-	get_parent().max_time = 90
+	get_parent().max_time = 50
 	
 
 func _on_button_left(_body, sender):
