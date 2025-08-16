@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=4 uid="uid://ym7ek6b0esio"]
+[gd_scene load_steps=72 format=4 uid="uid://ym7ek6b0esio"]
 
 [ext_resource type="Script" uid="uid://lrxeam08vfdk" path="res://level_2/level_2.gd" id="1_nd0fu"]
 [ext_resource type="Texture2D" uid="uid://deu6vv65chbqi" path="res://assets/Door_closed_sprite.png" id="2_hs8la"]
@@ -373,6 +373,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60eof"]
 size = Vector2(4, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8l6e5"]
+size = Vector2(672, 25)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q0u48"]
 size = Vector2(14, 32)
 
@@ -681,13 +684,16 @@ position = Vector2(300, 159)
 position = Vector2(224, 51)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 polygon = PackedVector2Array(48, 64, 144, 64, 144, 48, 208, 48, 208, 64, 240, 64, 240, 48, 288, 48, 288, 16, 352, 16, 352, 128, 320, 128, 320, 144, 288, 144, 288, 175, 624, 176, 624, 224, 352, 224, 352, 272, 336, 272, 336, 288, 320, 288, 320, 320, 640, 320, 640, 360, 288, 360, 288, 288, 240, 288, 240, 272, 144, 272, 144, 240, 112, 240, 112, 272, 48, 272, 48, 192, 112, 192, 112, 208, 144, 208, 144, 192, 240, 192, 240, 176, 256, 176, 256, 144, 240, 144, 240, 96, 208, 96, 208, 128, 48, 128)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D"]
 polygon = PackedVector2Array(240, 10, 240, 15, 256, 15, 256, 10, 288, 10, 288, 16, 624, 16, 624, 319, 624, 320, 640, 320, 640, -6, 0, -6, 0, 360, 288, 360, 288, 320, 48, 320, 48, 272, 48, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(326, 2.5)
+shape = SubResource("RectangleShape2D_8l6e5")
 
 [node name="Right" type="Node" parent="."]
 unique_name_in_owner = true

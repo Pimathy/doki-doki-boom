@@ -9,6 +9,6 @@ func _ready() -> void:
 
 ## Checks what enterred and sends a signal if what enterred is the player or the bomb 
 func _on_body_entered(body: Node2D) -> void:	
-	if body.get_parent() == %ActiveManager and (body == %ActiveManager.current_player or body == get_parent().get_parent().get_node("Bomb")):
+	if %ActiveManager and body.get_parent() == %ActiveManager and (body == %ActiveManager.current_player or body == get_parent().get_parent().get_node("Bomb")):
 		emit_signal("simple_button_pressed", body, self)
 		already_pressed = true

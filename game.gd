@@ -170,6 +170,7 @@ func _on_retry_pressed() -> void:
 	retry()
 
 func _on_next_pressed() -> void:	
+	$Victory/AnimatedSprite2D.stop()
 	if current_scene > 5:
 		current_scene = -1
 	

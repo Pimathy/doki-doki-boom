@@ -76,5 +76,6 @@ func play_end():
 	
 	if get_parent().get_parent().current_scene < 6:
 		get_parent().get_parent().get_node("Victory").visible = true
+		get_parent().get_parent().get_node("Victory").get_node("AnimatedSprite2D").play("victory")
 	else:
 		get_parent().get_parent().play_outro()

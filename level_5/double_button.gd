@@ -29,7 +29,7 @@ func _on_body_exited(body: Node2D) -> void:
 		if is_on and get_parent().get_node("Button1").is_on:
 			return
 	
-	if body == %ActiveManager.current_player or body == bomb:
+	if %ActiveManager and body == %ActiveManager.current_player or body == bomb:
 		emit_signal("button_left", body, self)
 		$AnimatedSprite2D.play("off")
 		is_on = false
