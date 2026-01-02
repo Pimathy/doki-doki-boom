@@ -25,6 +25,7 @@ func _set_active_player(player):
 	if first_throw and get_parent().get_parent().current_scene == 5:
 		first_throw = false
 		get_parent().get_node("Label").visible = true
+		get_parent().get_parent().get_node("Warning").visible = true
 		
 	var inversed = (current_player.inversed_controls == -1)
 	if inversed:

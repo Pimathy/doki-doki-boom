@@ -14,7 +14,7 @@ func _ready():
 	
 	$AudioStreamPlayer.play()
 	
-	get_parent().max_time = 80
+	get_parent().max_time = 40
 
 	%Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	

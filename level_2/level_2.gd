@@ -15,7 +15,7 @@ func _ready():
 	$Label2.visible = false
 	
 	$AudioStreamPlayer.play()
-	get_parent().max_time = 55
+	get_parent().max_time = 65
 	
 	$Trashcan/Area2D/AnimatedSprite2D.play("empty")
 	

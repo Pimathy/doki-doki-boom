@@ -989,7 +989,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_65viv"]
-radius = 4.0
+radius = 5.0
 height = 18.0
 
 [node name="Player" type="CharacterBody2D"]
@@ -1008,7 +1008,7 @@ sprite_frames = SubResource("SpriteFrames_boad6")
 animation = &"throwing_down_test"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 5)
+position = Vector2(0, 4)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_65viv")
 

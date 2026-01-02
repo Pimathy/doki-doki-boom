@@ -35,6 +35,8 @@ func _ready():
 	$Intro.visible = false
 	$Outro.visible = false
 	$Pause.visible = false
+	$Warning.visible = false
+	$Warning/Label.visible = true
 	
 
 func switch_level():
@@ -42,6 +44,8 @@ func switch_level():
 	$Victory/AudioStreamPlayer.stop()
 	$GameOver.visible = false
 	$Victory.visible = false
+	$Warning.visible = false
+	$Warning/Label.visible = true
 	get_tree().paused = false
 		
 	match current_scene:
@@ -54,7 +58,7 @@ func switch_level():
 			
 			$Intro.visible = true
 			$Intro/AudioStreamPlayer.play()
-			await get_tree().create_timer(7.0).timeout
+			await get_tree().create_timer(10.0).timeout
 			$Intro.visible = false
 			$Intro/AudioStreamPlayer.stop()
 		
@@ -62,6 +66,7 @@ func switch_level():
 			if $Time/ProgressBar.rotation != deg_to_rad(0):
 				$Time/ProgressBar.rotation = deg_to_rad(0)
 			$Time/ProgressBar.global_position = Vector2(7,5)
+			$Warning.global_position = Vector2(151, 13)
 			add_child(tuto)
 		1:
 			tuto.queue_free()
@@ -85,6 +90,7 @@ func switch_level():
 			add_child(lvl5)
 			$Time/ProgressBar.rotation = deg_to_rad(-90)
 			$Time/ProgressBar.global_position = Vector2(3, 212)
+			$Warning.global_position = Vector2(16, 232)
 	
 	current_scene += 1
 	$Background.play("background")
@@ -106,6 +112,8 @@ func retry():
 	$Victory/AudioStreamPlayer.stop()
 	$GameOver.visible = false
 	$Victory.visible = false
+	$Warning.visible = false
+	$Warning/Label.visible = true
 	get_tree().paused = false
 	bar.visible = false
 		
@@ -181,7 +189,7 @@ func play_outro():
 	bar.visible = false
 	$Outro.visible = true
 	$Outro/AudioStreamPlayer.play()
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(10.0).timeout
 	$Outro.visible = false
 	$Outro/AudioStreamPlayer.stop()
 	_on_next_pressed()
@@ -193,10 +201,10 @@ func _on_continue_pressed() -> void:
 	get_tree().paused = false
 
 func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("debug"):
+		switch_level()
+	
 	if Input.is_action_just_pressed("pause") and current_scene > 0 and not $GameOver.visible and not $Victory.visible:
 		time.paused = not time.paused
 		$Pause.visible = not $Pause.visible
 		get_tree().paused = not get_tree().paused
-	
-	if Input.is_action_just_pressed("debug"):
-		_on_next_pressed()

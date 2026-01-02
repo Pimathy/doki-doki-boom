@@ -67,6 +67,8 @@ func check_two_buttons():
 	
 	if sender_button1.get_parent() == sender_button2.get_parent() and sender_button1.get_parent() == $Orange2:
 		%ActiveManager.current_player.inversed_controls = -1
+		get_parent().get_node("Warning").visible = true
+		get_parent().get_node("Warning").get_node("Label").visible = false
 	
 	elif sender_button1.get_parent() == sender_button2.get_parent():
 		sender_button1.get_parent().get_node("Door").get_node("AudioStreamPlayer").play()
@@ -83,6 +85,8 @@ func check_two_buttons():
 func _on_simple_button_pressed(_body, sender):
 	if sender.get_parent() == $Orange1:
 		%ActiveManager.current_player.inversed_controls = -1
+		get_parent().get_node("Warning").visible = true
+		get_parent().get_node("Warning").get_node("Label").visible = false
 	
 	sender.get_node("AnimatedSprite2D").play("on")
 	if not sender.already_pressed:

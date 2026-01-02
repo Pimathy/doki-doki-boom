@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene load_steps=62 format=3 uid="uid://c16w6xlxckv3b"]
 
 [ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://p5o1wtr3oif" path="res://assets/animations/Victory.png" id="12_80cx4"]
 [ext_resource type="Texture2D" uid="uid://ddp5uxhdm11ot" path="res://assets/BD/End.png" id="12_iotsf"]
 [ext_resource type="AudioStream" uid="uid://bgmih3m6ei0xx" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://bw8jdgeqn7es8" path="res://assets/warning_sign.png" id="17_e8heu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -27,7 +28,7 @@ border_color = Color(0, 0, 0, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
-bg_color = Color(1, 0.611765, 0.141176, 1)
+bg_color = Color(0.746543, 1, 0.664499, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -308,6 +309,9 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iotsf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvswv"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Game" type="Node2D"]
 process_mode = 3
 script = ExtResource("1_e2o6t")
@@ -456,7 +460,8 @@ position = Vector2(324, 118)
 texture = ExtResource("8_j5wjh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Victory"]
-position = Vector2(322, 118)
+position = Vector2(320, 117)
+scale = Vector2(1.667, 1.667)
 sprite_frames = SubResource("SpriteFrames_iu0sx")
 animation = &"victory"
 
@@ -477,6 +482,17 @@ texture = ExtResource("11_iotsf")
 stream = ExtResource("12_lc2xo")
 volume_db = -6.0
 
+[node name="Label" type="Label" parent="Intro"]
+offset_left = 546.0
+offset_top = 316.0
+offset_right = 674.0
+offset_bottom = 351.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 8
+text = "Wait for 
+the game 
+to start..."
+
 [node name="Outro" type="CanvasLayer" parent="."]
 visible = false
 
@@ -488,6 +504,16 @@ volume_db = -6.0
 position = Vector2(327.5, 179.5)
 scale = Vector2(0.423437, 0.332407)
 texture = ExtResource("12_iotsf")
+
+[node name="Label" type="Label" parent="Outro"]
+offset_left = 451.0
+offset_top = 313.0
+offset_right = 633.0
+offset_bottom = 342.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 13
+text = "Thank you
+ for playing !"
 
 [node name="Pause" type="CanvasLayer" parent="."]
 visible = false
@@ -557,6 +583,24 @@ vertical_alignment = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Continue"]
 stream = ExtResource("7_7sc4i")
+
+[node name="Warning" type="Sprite2D" parent="."]
+position = Vector2(151, 13)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("17_e8heu")
+
+[node name="Label" type="Label" parent="Warning"]
+offset_left = 400.0
+offset_top = -80.0
+offset_right = 2400.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("4_eow3j")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_rvswv")
+text = "When this sign appears,
+the controls are inversed"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Time/Timer" to="." method="_on_timer_timeout"]
 [connection signal="mouse_entered" from="GameOver/Retry" to="GameOver/Retry" method="_on_mouse_entered"]
