@@ -43,3 +43,6 @@ You need to carry the bomb from the start to the bomb-proof trashcan to protect 
 * The timer is on top left for all the levels except the last one. It's on the middle left side of the screen.
 * The intro comics timer might be too short for some people. Ideally we want to make it so that the player can skip it whenever they want. However, it's not currently possible with the way our game is made, so if you didn't have time to read it, you can look at the "Intro comics" section above.
 * On the contrary it might be too long for some people, sorry about that !
+* Game may crash when the bomb is dropped
+
+Those issues may not ever be fixed
