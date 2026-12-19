@@ -1,22 +1,22 @@
-[gd_scene load_steps=62 format=3 uid="uid://c16w6xlxckv3b"]
+[gd_scene format=3 uid="uid://c16w6xlxckv3b"]
 
-[ext_resource type="Script" uid="uid://c06ka10wqv4vd" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://cx0j3timxj7fu" path="res://assets/animations/Background.png" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://cgrsqu585x7sc" path="res://scripts/game.gd" id="1_e8heu"]
+[ext_resource type="Texture2D" uid="uid://r33fbj3qi5xh" path="res://assets/animations/Background.png" id="2_e2o6t"]
 [ext_resource type="AudioStream" uid="uid://di6bdotbnbjqt" path="res://assets/musics/Dokidoki Boom - Gameover.wav" id="2_feb5d"]
-[ext_resource type="Texture2D" uid="uid://bdfagrj2t2hx7" path="res://assets/lose.png" id="3_ryrav"]
+[ext_resource type="Texture2D" uid="uid://2qola40pxrbk" path="res://assets/lose.png" id="3_ryrav"]
 [ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="4_eow3j"]
 [ext_resource type="AudioStream" uid="uid://d07bt6uf5lkex" path="res://assets/musics/Dokidoki Boom - Victory Jingle.wav" id="4_fc0e3"]
-[ext_resource type="Texture2D" uid="uid://b48hil841odjd" path="res://assets/play.png" id="5_eow3j"]
-[ext_resource type="Script" uid="uid://07i7isklbjur" path="res://options.gd" id="6_215e1"]
-[ext_resource type="AudioStream" uid="uid://lqh8dxnbmprp" path="res://assets/sfx/Crunch.wav" id="7_7sc4i"]
-[ext_resource type="Texture2D" uid="uid://bntvldvcf34uj" path="res://assets/victory.png" id="8_j5wjh"]
-[ext_resource type="Texture2D" uid="uid://xtbtl7wlqgsy" path="res://assets/Retry.png" id="8_vef74"]
-[ext_resource type="Texture2D" uid="uid://w4uftiju8nu3" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
-[ext_resource type="Texture2D" uid="uid://bcqvilm6c8rf" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
-[ext_resource type="Texture2D" uid="uid://p5o1wtr3oif" path="res://assets/animations/Victory.png" id="12_80cx4"]
-[ext_resource type="Texture2D" uid="uid://ddp5uxhdm11ot" path="res://assets/BD/End.png" id="12_iotsf"]
-[ext_resource type="AudioStream" uid="uid://bgmih3m6ei0xx" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
-[ext_resource type="Texture2D" uid="uid://bw8jdgeqn7es8" path="res://assets/warning_sign.png" id="17_e8heu"]
+[ext_resource type="Texture2D" uid="uid://bm4j12r6qakbt" path="res://assets/play.png" id="5_eow3j"]
+[ext_resource type="Script" uid="uid://dyoeoxu1dumnb" path="res://scripts/options.gd" id="6_e8heu"]
+[ext_resource type="AudioStream" uid="uid://exop4t7ewc40" path="res://assets/sfx/Crunch.wav" id="7_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://dgintxtjurc86" path="res://assets/victory.png" id="8_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://c8a1pn528yvot" path="res://assets/Retry.png" id="8_vef74"]
+[ext_resource type="Texture2D" uid="uid://dyfvek53gwf06" path="res://assets/BD/Comic_Intro.png" id="10_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://djv8xv0uvjre8" path="res://assets/BD/INTRO_2.png" id="11_iotsf"]
+[ext_resource type="Texture2D" uid="uid://7scef028ikmc" path="res://assets/animations/Victory.png" id="12_80cx4"]
+[ext_resource type="Texture2D" uid="uid://cwotml3fijcqh" path="res://assets/BD/End.png" id="12_iotsf"]
+[ext_resource type="AudioStream" uid="uid://dxbsh11qnd8s8" path="res://assets/BD/Jingle Comic.wav" id="12_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://bj4aoli6xxm5" path="res://assets/warning_sign.png" id="17_e8heu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -152,7 +152,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jf5h8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"background",
 "speed": 6.0
 }]
@@ -302,7 +302,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aa0lp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"victory",
 "speed": 10.0
 }]
@@ -312,16 +312,16 @@ animations = [{
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvswv"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" unique_id=769529203]
 process_mode = 3
-script = ExtResource("1_e2o6t")
+script = ExtResource("1_e8heu")
 
-[node name="Time" type="Node" parent="."]
+[node name="Time" type="Node" parent="." unique_id=910123663]
 
-[node name="Timer" type="Timer" parent="Time"]
+[node name="Timer" type="Timer" parent="Time" unique_id=404455466]
 wait_time = 30.0
 
-[node name="ProgressBar" type="ProgressBar" parent="Time"]
+[node name="ProgressBar" type="ProgressBar" parent="Time" unique_id=610937288]
 offset_left = 7.0
 offset_top = 5.0
 offset_right = 133.0
@@ -333,24 +333,24 @@ max_value = 0.0
 show_percentage = false
 metadata/_edit_use_anchors_ = true
 
-[node name="GameOver" type="CanvasLayer" parent="."]
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=2136183509]
 process_mode = 3
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="GameOver"]
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=838133866]
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.729412)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver" unique_id=1882968926]
 stream = ExtResource("2_feb5d")
 
-[node name="Sprite2D" type="Sprite2D" parent="GameOver"]
+[node name="Sprite2D" type="Sprite2D" parent="GameOver" unique_id=748586335]
 position = Vector2(320, 180)
 scale = Vector2(1.66667, 1.66667)
 texture = ExtResource("3_ryrav")
 
-[node name="Label" type="Label" parent="GameOver"]
+[node name="Label" type="Label" parent="GameOver" unique_id=1041298896]
 offset_left = 34.0
 offset_top = 96.0
 offset_right = 527.0
@@ -359,7 +359,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_eow3j")
 text = "You lose..."
 
-[node name="Retry" type="Button" parent="GameOver"]
+[node name="Retry" type="Button" parent="GameOver" unique_id=503835064]
 offset_left = 42.0
 offset_top = 210.0
 offset_right = 155.0
@@ -367,9 +367,9 @@ offset_bottom = 247.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
-script = ExtResource("6_215e1")
+script = ExtResource("6_e8heu")
 
-[node name="Label" type="Label" parent="GameOver/Retry"]
+[node name="Label" type="Label" parent="GameOver/Retry" unique_id=1000209207]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
@@ -381,10 +381,10 @@ text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver/Retry"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver/Retry" unique_id=1100853379]
 stream = ExtResource("7_7sc4i")
 
-[node name="Background" type="AnimatedSprite2D" parent="."]
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1068267473]
 process_mode = 1
 position = Vector2(320, 180)
 sprite_frames = SubResource("SpriteFrames_feb5d")
@@ -393,19 +393,19 @@ frame = 13
 frame_progress = 0.857906
 metadata/_edit_lock_ = true
 
-[node name="Victory" type="CanvasLayer" parent="."]
+[node name="Victory" type="CanvasLayer" parent="." unique_id=1222800530]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Victory"]
+[node name="ColorRect" type="ColorRect" parent="Victory" unique_id=843001824]
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.847059)
 metadata/_edit_lock_ = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory" unique_id=1511935240]
 stream = ExtResource("4_fc0e3")
 
-[node name="Next" type="Button" parent="Victory"]
+[node name="Next" type="Button" parent="Victory" unique_id=82729659]
 offset_left = 266.0
 offset_top = 201.0
 offset_right = 379.0
@@ -413,9 +413,9 @@ offset_bottom = 238.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_j5wjh")
 icon = ExtResource("5_eow3j")
 flat = true
-script = ExtResource("6_215e1")
+script = ExtResource("6_e8heu")
 
-[node name="Label" type="Label" parent="Victory/Next"]
+[node name="Label" type="Label" parent="Victory/Next" unique_id=162699970]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 6.0
@@ -426,10 +426,10 @@ text = "Next"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Next"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Next" unique_id=172372375]
 stream = ExtResource("7_7sc4i")
 
-[node name="Retry" type="Button" parent="Victory"]
+[node name="Retry" type="Button" parent="Victory" unique_id=1258824609]
 offset_left = 266.0
 offset_top = 243.0
 offset_right = 379.0
@@ -437,9 +437,9 @@ offset_bottom = 280.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
-script = ExtResource("6_215e1")
+script = ExtResource("6_e8heu")
 
-[node name="Label" type="Label" parent="Victory/Retry"]
+[node name="Label" type="Label" parent="Victory/Retry" unique_id=1262160488]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
@@ -451,38 +451,38 @@ text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Retry"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Victory/Retry" unique_id=224509847]
 stream = ExtResource("7_7sc4i")
 
-[node name="Sprite2D" type="Sprite2D" parent="Victory"]
+[node name="Sprite2D" type="Sprite2D" parent="Victory" unique_id=1708072859]
 visible = false
 position = Vector2(324, 118)
 texture = ExtResource("8_j5wjh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Victory"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Victory" unique_id=1519999192]
 position = Vector2(320, 117)
 scale = Vector2(1.667, 1.667)
 sprite_frames = SubResource("SpriteFrames_iu0sx")
 animation = &"victory"
 
-[node name="Intro" type="CanvasLayer" parent="."]
+[node name="Intro" type="CanvasLayer" parent="." unique_id=194116253]
 visible = false
 
-[node name="Sprite2D" type="Sprite2D" parent="Intro"]
+[node name="Sprite2D" type="Sprite2D" parent="Intro" unique_id=307765362]
 position = Vector2(232.25, 179.5)
 scale = Vector2(0.296094, 0.334259)
 texture = ExtResource("10_mfdv2")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Intro"]
+[node name="Sprite2D2" type="Sprite2D" parent="Intro" unique_id=946825040]
 position = Vector2(442, 179)
 scale = Vector2(0.33125, 0.331481)
 texture = ExtResource("11_iotsf")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro" unique_id=339602824]
 stream = ExtResource("12_lc2xo")
 volume_db = -6.0
 
-[node name="Label" type="Label" parent="Intro"]
+[node name="Label" type="Label" parent="Intro" unique_id=13976292]
 offset_left = 546.0
 offset_top = 316.0
 offset_right = 674.0
@@ -493,19 +493,19 @@ text = "Wait for
 the game 
 to start..."
 
-[node name="Outro" type="CanvasLayer" parent="."]
+[node name="Outro" type="CanvasLayer" parent="." unique_id=2119713495]
 visible = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Outro"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Outro" unique_id=1819238737]
 stream = ExtResource("12_lc2xo")
 volume_db = -6.0
 
-[node name="End" type="Sprite2D" parent="Outro"]
+[node name="End" type="Sprite2D" parent="Outro" unique_id=716618459]
 position = Vector2(327.5, 179.5)
 scale = Vector2(0.423437, 0.332407)
 texture = ExtResource("12_iotsf")
 
-[node name="Label" type="Label" parent="Outro"]
+[node name="Label" type="Label" parent="Outro" unique_id=987692198]
 offset_left = 451.0
 offset_top = 313.0
 offset_right = 633.0
@@ -515,16 +515,16 @@ theme_override_font_sizes/font_size = 13
 text = "Thank you
  for playing !"
 
-[node name="Pause" type="CanvasLayer" parent="."]
+[node name="Pause" type="CanvasLayer" parent="." unique_id=417558891]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Pause"]
+[node name="ColorRect" type="ColorRect" parent="Pause" unique_id=47814254]
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.729412)
 metadata/_edit_lock_ = true
 
-[node name="Label" type="Label" parent="Pause"]
+[node name="Label" type="Label" parent="Pause" unique_id=1379529419]
 offset_left = 199.0
 offset_top = 57.0
 offset_right = 449.0
@@ -533,7 +533,7 @@ theme_override_fonts/font = ExtResource("4_eow3j")
 theme_override_font_sizes/font_size = 50
 text = "PAUSE"
 
-[node name="Retry" type="Button" parent="Pause"]
+[node name="Retry" type="Button" parent="Pause" unique_id=1832325604]
 offset_left = 266.0
 offset_top = 208.0
 offset_right = 379.0
@@ -541,9 +541,9 @@ offset_bottom = 245.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eow3j")
 icon = ExtResource("8_vef74")
 flat = true
-script = ExtResource("6_215e1")
+script = ExtResource("6_e8heu")
 
-[node name="Label" type="Label" parent="Pause/Retry"]
+[node name="Label" type="Label" parent="Pause/Retry" unique_id=2083613872]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
@@ -555,10 +555,10 @@ text = "Retry"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Retry"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Retry" unique_id=12751446]
 stream = ExtResource("7_7sc4i")
 
-[node name="Continue" type="Button" parent="Pause"]
+[node name="Continue" type="Button" parent="Pause" unique_id=997491906]
 offset_left = 265.0
 offset_top = 163.0
 offset_right = 378.0
@@ -566,10 +566,10 @@ offset_bottom = 200.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_iotsf")
 icon = ExtResource("5_eow3j")
 flat = true
-script = ExtResource("6_215e1")
+script = ExtResource("6_e8heu")
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Pause/Continue"]
+[node name="Label" type="Label" parent="Pause/Continue" unique_id=861691908]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
@@ -581,15 +581,15 @@ text = "Continue"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Continue"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause/Continue" unique_id=869744317]
 stream = ExtResource("7_7sc4i")
 
-[node name="Warning" type="Sprite2D" parent="."]
+[node name="Warning" type="Sprite2D" parent="." unique_id=1701441278]
 position = Vector2(151, 13)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("17_e8heu")
 
-[node name="Label" type="Label" parent="Warning"]
+[node name="Label" type="Label" parent="Warning" unique_id=1117808080]
 offset_left = 400.0
 offset_top = -80.0
 offset_right = 2400.0
