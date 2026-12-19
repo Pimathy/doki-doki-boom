@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://wdlaya1jtjyo"]
+
+[ext_resource type="Script" uid="uid://buacfe8pl3blp" path="res://scripts/title.gd" id="1_hiwto"]
+[ext_resource type="Texture2D" uid="uid://cjmu6w8v4ogjl" path="res://assets/title_screen.png" id="2_0tjwc"]
+[ext_resource type="AudioStream" uid="uid://dqgu1on5se5ox" path="res://assets/musics/DokiDoki Boom Title BGM.wav" id="2_crako"]
+[ext_resource type="Texture2D" uid="uid://bm4j12r6qakbt" path="res://assets/play.png" id="4_64gp6"]
+[ext_resource type="FontFile" uid="uid://c67npu16x2d3d" path="res://assets/font/Press_Start_2P/PressStart2P-Regular.ttf" id="5_4bwyn"]
+[ext_resource type="Script" uid="uid://dyoeoxu1dumnb" path="res://scripts/options.gd" id="5_grl6k"]
+[ext_resource type="Texture2D" uid="uid://d4akdid046a4v" path="res://assets/Credits.png" id="6_64gp6"]
+[ext_resource type="Texture2D" uid="uid://cgc8arjfesodj" path="res://assets/controls.png" id="6_grl6k"]
+[ext_resource type="AudioStream" uid="uid://exop4t7ewc40" path="res://assets/sfx/Crunch.wav" id="7_grl6k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tjwc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64gp6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grl6k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4bwyn"]
+
+[node name="Title" type="Node2D" unique_id=235715421]
+process_mode = 1
+script = ExtResource("1_hiwto")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598410361]
+position = Vector2(320, 180)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("2_0tjwc")
+metadata/_edit_lock_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=633183311]
+stream = ExtResource("2_crako")
+volume_db = -2.0
+
+[node name="Button" type="Button" parent="." unique_id=1514665347]
+offset_left = 102.0
+offset_top = 293.0
+offset_right = 215.0
+offset_bottom = 330.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0tjwc")
+icon = ExtResource("4_64gp6")
+flat = true
+script = ExtResource("5_grl6k")
+
+[node name="Label" type="Label" parent="Button" unique_id=1629423326]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 6.0
+offset_right = 85.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 12
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button" unique_id=1638517244]
+stream = ExtResource("7_grl6k")
+
+[node name="Button2" type="Button" parent="." unique_id=272797239]
+offset_left = 426.0
+offset_top = 292.0
+offset_right = 539.0
+offset_bottom = 329.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_64gp6")
+icon = ExtResource("6_64gp6")
+flat = true
+script = ExtResource("5_grl6k")
+
+[node name="Label" type="Label" parent="Button2" unique_id=1966751763]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 9
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button2" unique_id=1374808390]
+stream = ExtResource("7_grl6k")
+
+[node name="Button3" type="Button" parent="." unique_id=1144539033]
+offset_left = 264.0
+offset_top = 293.0
+offset_right = 377.0
+offset_bottom = 330.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_grl6k")
+icon = ExtResource("6_grl6k")
+flat = true
+script = ExtResource("5_grl6k")
+
+[node name="Label" type="Label" parent="Button3" unique_id=2123479339]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 86.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+theme_override_font_sizes/font_size = 8
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button3" unique_id=808355796]
+stream = ExtResource("7_grl6k")
+
+[node name="Credits" type="CanvasLayer" parent="." unique_id=799642932]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Credits" unique_id=2079519731]
+offset_right = 674.0
+offset_bottom = 382.0
+color = Color(0.0605303, 0.0605303, 0.0605303, 1)
+
+[node name="Back" type="Button" parent="Credits" unique_id=1582062849]
+offset_left = 145.0
+offset_top = 50.0
+offset_right = 258.0
+offset_bottom = 87.0
+rotation = 3.14137
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
+icon = ExtResource("4_64gp6")
+flat = true
+script = ExtResource("5_grl6k")
+
+[node name="Label" type="Label" parent="Credits/Back" unique_id=703282565]
+layout_mode = 0
+offset_left = 89.993
+offset_top = 31.0204
+offset_right = 172.993
+offset_bottom = 56.0204
+rotation = -3.14208
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Credits/Back" unique_id=1272792759]
+stream = ExtResource("7_grl6k")
+
+[node name="Label" type="Label" parent="Credits" unique_id=1426904717]
+offset_left = 39.0
+offset_top = 43.0
+offset_right = 628.0
+offset_bottom = 351.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Level designers : StarBrightUser01, 
+Peacefulorenz
+
+Artists : Beelszebub, Peacefulorenz
+
+Composer : Peacefulorenz
+
+Developer : Pim109"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=23041263]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Controls" unique_id=910689522]
+offset_right = 674.0
+offset_bottom = 382.0
+color = Color(0.0605303, 0.0605303, 0.0605303, 1)
+
+[node name="Back" type="Button" parent="Controls" unique_id=534723784]
+offset_left = 145.0
+offset_top = 50.0
+offset_right = 258.0
+offset_bottom = 87.0
+rotation = 3.14137
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4bwyn")
+icon = ExtResource("4_64gp6")
+flat = true
+script = ExtResource("5_grl6k")
+
+[node name="Label" type="Label" parent="Controls/Back" unique_id=1646416710]
+layout_mode = 0
+offset_left = 89.993
+offset_top = 31.0204
+offset_right = 172.993
+offset_bottom = 56.0204
+rotation = -3.14208
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Controls/Back" unique_id=1967690974]
+stream = ExtResource("7_grl6k")
+
+[node name="Label" type="Label" parent="Controls" unique_id=1512463779]
+offset_left = 31.0
+offset_top = 79.0
+offset_right = 637.0
+offset_bottom = 330.0
+theme_override_fonts/font = ExtResource("5_4bwyn")
+text = "Movement : ZQSD / AWSD / Arrows
+
+
+Throwing : SPACE
+
+
+Dropping the bomb on the ground : E
+
+
+Pause menu : TAB"
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Button" to="Button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="Button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="Button2" to="Button2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button2" to="Button2" method="_on_mouse_exited"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="mouse_entered" from="Button3" to="Button3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button3" to="Button3" method="_on_mouse_exited"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="mouse_entered" from="Credits/Back" to="Credits/Back" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Credits/Back" to="Credits/Back" method="_on_mouse_exited"]
+[connection signal="pressed" from="Credits/Back" to="." method="_on_back_pressed"]
+[connection signal="mouse_entered" from="Controls/Back" to="Controls/Back" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Controls/Back" to="Controls/Back" method="_on_mouse_exited"]
+[connection signal="pressed" from="Controls/Back" to="." method="_on_back_pressed"]
