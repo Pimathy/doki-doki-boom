@@ -30,13 +30,13 @@ You need to carry the bomb from the start to the bomb-proof trashcan to protect 
 * Developer : [Pim109](https://pim109.itch.io/)
 
 ## Screenshots
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/65204464-63c5-495c-aa28-743a6a7a9168" />
+<img width="1919" height="1079" alt="Title Screen" src="https://github.com/user-attachments/assets/65204464-63c5-495c-aa28-743a6a7a9168" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/dcf6c12c-3b16-46f3-8bcc-d673829a4dda" />
+<img width="1919" height="1079" alt="Gameplay" src="https://github.com/user-attachments/assets/dcf6c12c-3b16-46f3-8bcc-d673829a4dda" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/b043b02b-a536-4b33-8865-cdae3bb216e2" />
+<img width="1919" height="1079" alt="Game Over" src="https://github.com/user-attachments/assets/b043b02b-a536-4b33-8865-cdae3bb216e2" />
 
-<img width="1280" height="1080" alt="image" src="https://github.com/user-attachments/assets/0cf1170c-33d5-458d-aa6d-4fa13e7a91bf" />
+<img width="1280" height="1080" alt="Intro Comic" src="https://github.com/user-attachments/assets/0cf1170c-33d5-458d-aa6d-4fa13e7a91bf" />
 
 ## Known Issues
 * If the game lags or no background appears, make sure the setting "Use graphics acceleration when available" is on.
